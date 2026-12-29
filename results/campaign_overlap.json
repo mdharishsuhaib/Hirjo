@@ -1,14 +1,14 @@
 {
-  "campaign_count": 15,
-  "case_count": 16,
+  "campaign_count": 14,
+  "case_count": 14,
   "overlap_errors": [],
   "ready_for_split_assignment": true,
   "campaigns": [
     {
-      "campaign_id": "campaign-aai-madurai-paid-jobs-2026",
+      "campaign_id": "camp-airasia-aircraft-engineer-offer-fee-2023",
       "case_count": 1,
       "case_ids": [
-        "RW-P-0005"
+        "RW-P-0010"
       ],
       "splits": [
         "holdout"
@@ -17,7 +17,7 @@
       "kept_together": true
     },
     {
-      "campaign_id": "campaign-ftc-federal-jobs-legitimate-process",
+      "campaign_id": "camp-barclays-india-intern-onboarding-2023",
       "case_count": 1,
       "case_ids": [
         "RW-P-0016"
@@ -29,140 +29,7 @@
       "kept_together": true
     },
     {
-      "campaign_id": "campaign-ftc-nanny-fake-check-scams",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0015"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ftc-reshipping-job-scams",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0014"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ftc-work-from-home-job-scams",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0013"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-i4c-fake-job-sms-2022",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0001"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-indiapost-fake-selection-2023",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0006"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-labour-fake-pmvbry-portals-2025",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0008"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-mea-yangon-fake-overseas-jobs-2024",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0002"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-mohua-fake-recruitment-2026",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0007"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ncs-fee-and-impersonation-warning",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0009"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ncs-legitimate-free-service",
-      "case_count": 2,
-      "case_ids": [
-        "RW-P-0010",
-        "RW-P-0011"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 2,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ntpc-fake-interview-refundable-fee",
-      "case_count": 1,
-      "case_ids": [
-        "RW-P-0003"
-      ],
-      "splits": [
-        "holdout"
-      ],
-      "source_count": 1,
-      "kept_together": true
-    },
-    {
-      "campaign_id": "campaign-ntpc-legitimate-recruitment-notice",
+      "campaign_id": "camp-hcl-firstcareers-security-deposit-2022",
       "case_count": 1,
       "case_ids": [
         "RW-P-0012"
@@ -174,10 +41,130 @@
       "kept_together": true
     },
     {
-      "campaign_id": "campaign-ntpc-mouda-fake-appointment-2026",
+      "campaign_id": "camp-indigo-groundstaff-fee-sms-2024",
       "case_count": 1,
       "case_ids": [
         "RW-P-0004"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-infosys-offer-docs-and-doj-updates-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0014"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-infosys-virtual-onboarding-2021",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0015"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-kashmir-maleeha-whatsapp-rating-task-2024",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0009"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-ludhiana-amazon-workfromhome-sms-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0001"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-mumbai-bankmanager-parttime-investment-ad-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0006"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-mumbai-postgrad-online-store-task-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0005"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-noida-personal-assistant-recruiter-misconduct-2025",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0013"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-parveen-kaswan-unsolicited-resume-sms-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0002"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-pmkvjy-fake-selection-sms-bengaluru-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0003"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "camp-tata-motors-appointment-fee-2014",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0011"
       ],
       "splits": [
         "holdout"

@@ -9,7 +9,7 @@
 
 *Every warning sign shown. No offer declared safe.*
 
-**Local:** [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
+**Live site:** [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/)
 
 ![Python](https://img.shields.io/badge/Language-Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Framework-Flask_3.1-000000?style=flat-square&logo=flask&logoColor=white)
@@ -24,9 +24,9 @@
 
 ## About the Project
 
-Hirjo is a job offer checker. You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs.
+Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs.
 
-It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text.
+It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text. Pasted text is sent to the hosted checker for that request only.
 
 Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 is non-live. Real-world fraud-detection performance has **not** been measured.
 
@@ -60,7 +60,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 
 ## Overview
 
-1. You open the checker in a browser. There is no public user account. Submitted offer text is checked in memory and is not stored.
+1. You open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) in a browser. There is no public user account. Submitted offer text is sent to the checker for that request, checked in memory, and is not stored.
 2. You paste a job offer or recruiter message, up to 30,000 characters.
 3. **Redact:** emails, phones, UPI IDs, government IDs, account numbers, URLs and secrets are masked before display, graph use, retrieval or export.
 4. **Rules:** Detector V1 looks for harmful demands such as fees, deposits, OTP or password requests, identity-document asks, QR payments, software installs and money-mule transfers.
@@ -75,7 +75,7 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 
 ## Key Features
 
-- **Public checker** — anyone with the site URL can paste an offer. Submitted offer text is not stored.
+- **Public checker** — anyone can open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) and paste an offer. Submitted offer text is not stored.
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
@@ -128,9 +128,9 @@ flowchart TD
 ```
 
 - **Frontend** — static HTML, CSS and JavaScript served by Flask. The checker, evidence-review page and status page all run from the same process.
-- **Backend** — Flask API. `/api/inspect` runs the live pipeline. Offer text is processed in memory and is not written to the database.
+- **Backend** — Flask API on PythonAnywhere. `/api/inspect` runs the live pipeline. Offer text is processed in memory and is not written to the database.
 - **Models** — live ranking uses `artifacts/bigram/`. BERT artifacts in `artifacts/bert_tuned/` are available for research inference. The live dense index is FAISS over SVD character n-grams.
-- **Local store** — SQLite holds reviewer accounts and audit events only. Offer text is not stored.
+- **Reviewer store** — SQLite holds reviewer accounts and audit events only. Offer text is not stored.
 
 ### Project Pipeline
 
@@ -204,11 +204,15 @@ Hirjo/
 └── tests/                       # Automated tests
 ```
 
-`data/`, `backups/`, `data/hirjo.db` and `data/session.key` stay local. They are runtime or downloadable inputs, not public source files.
+`data/`, `backups/`, `data/hirjo.db` and `data/session.key` stay off GitHub. They are runtime or downloadable inputs, not public source files. On the live site they are created on the PythonAnywhere account.
 
 ---
 
 ## Prerequisites
+
+To use the checker, open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) in a browser. No install is required.
+
+To run or develop the project from source:
 
 - **64-bit Python 3.13**. This project was tested on Python 3.13.5, Windows, CPU.
 - About 8 GB RAM is enough for the live checker. BERT training and generative research use more memory.
@@ -219,6 +223,17 @@ Hirjo/
 
 ## Quick Start
 
+Open the live checker:
+
+- Checker: [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/)
+- Evidence review: [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review)
+- Validation status: [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status)
+- Health: [https://mdharis.pythonanywhere.com/api/health](https://mdharis.pythonanywhere.com/api/health)
+
+Paste a job offer or recruiter message, then choose **Analyze offer**. Remove personal details before checking. The checker receives the text for that request and does not store it.
+
+### Run from source
+
 From the project root:
 
 ```powershell
@@ -228,14 +243,7 @@ python -m pip install -r requirements.txt
 python -m recruitshield.web
 ```
 
-Open:
-
-- Checker: [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
-- Evidence review: [http://127.0.0.1:8765/evidence-review](http://127.0.0.1:8765/evidence-review)
-- Validation status: [http://127.0.0.1:8765/status](http://127.0.0.1:8765/status)
-- Health: [http://127.0.0.1:8765/api/health](http://127.0.0.1:8765/api/health)
-
-Paste a job offer or recruiter message, then choose **Analyze offer**.
+Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
 
 ### Terminal check
 
@@ -259,13 +267,15 @@ Only `recruitshield.fetch` accesses the network, and only to download the public
 
 ## Backend Setup
 
-The backend is the Flask app in `recruitshield/web.py`. The UI and API run in the same process.
+The backend is the Flask app in `recruitshield/web.py`. The UI and API run in the same process. The public site is served by PythonAnywhere through `wsgi.py`.
+
+For a source run:
 
 ```powershell
 python -m recruitshield.web
 ```
 
-The server binds to `127.0.0.1:8765` only. On first start it creates `data/hirjo.db` and `data/session.key` if they are missing. Keep both files local.
+That development server binds to `127.0.0.1:8765`. On first start it creates `data/hirjo.db` and `data/session.key` if they are missing. Keep both files private.
 
 Optional research commands, after the package is installed:
 
@@ -285,11 +295,11 @@ Neural retrieval needs `data/bert-small/`. Generative research also needs a loca
 
 No separate frontend install is required. Flask serves `recruitshield/static/`.
 
-| Page | Path | Purpose |
+| Page | Live URL | Purpose |
 |---|---|---|
-| Checker | `/` | Paste an offer, view the result, export a dossier |
-| Evidence review | `/evidence-review` | Two-person labelling of collected public cases |
-| Status | `/status` | Current validation counts. Does not claim completion |
+| Checker | [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) | Paste an offer, view the result, export a dossier |
+| Evidence review | [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review) | Two-person labelling of collected public cases |
+| Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Current validation counts. Does not claim completion |
 
 The checker keeps the pasted text in the browser until you start a new case. It does not keep an offer-history database.
 
@@ -297,7 +307,7 @@ The checker keeps the pasted text in the browser until you start a new case. It 
 
 ## API Reference
 
-Local base URL: `http://127.0.0.1:8765`. The public site uses the PythonAnywhere URL. Inspect requests are rate limited.
+Public base URL: `https://mdharis.pythonanywhere.com`. A source run uses `http://127.0.0.1:8765`. Inspect requests are rate limited.
 
 ### `GET /api/health`
 
@@ -311,7 +321,7 @@ Returns synthetic-case counts, collected public cases, reviewer-label progress a
 
 ### `GET /api/monitor`
 
-Local request counts. Offer text is not stored.
+Request counts for the running checker. Offer text is not stored.
 
 ### `POST /api/inspect`
 
@@ -335,12 +345,12 @@ The response includes `risk`, `status_label`, `evidence`, `review_signals`, `inv
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/api/evidence/login` | Create or resume a local reviewer session |
+| `POST` | `/api/evidence/login` | Create or resume a reviewer session |
 | `POST` | `/api/evidence/logout` | End the reviewer session |
 | `GET` | `/api/evidence/inbox` | List collected public cases. Other labels stay hidden |
 | `POST` | `/api/evidence/review` | Record one reviewer label. Requires sign-in |
 | `POST` | `/api/evidence/adjudicate` | Record an independent adjudication. Requires sign-in |
-| `POST` | `/api/evidence/backup` | Copy the local review database and inbox. Requires sign-in |
+| `POST` | `/api/evidence/backup` | Copy the review database and inbox. Requires sign-in |
 
 Allowed reviewer labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. A reviewer identifier must be 3 to 60 characters. A passphrase must be at least 8 characters.
 
@@ -354,7 +364,7 @@ Allowed reviewer labels are `high_risk`, `suspicious`, `legitimate` and `unresol
 **Example:**
 
 ```powershell
-Invoke-RestMethod -Method POST -Uri http://127.0.0.1:8765/api/inspect -ContentType 'application/json' -Body '{"text":"Pay INR 2500 as a refundable onboarding fee to confirm your position."}'
+Invoke-RestMethod -Method POST -Uri https://mdharis.pythonanywhere.com/api/inspect -ContentType 'application/json' -Body '{"text":"Pay INR 2500 as a refundable onboarding fee to confirm your position."}'
 ```
 
 Reviewer labels are never generated by the application. A signed-in session is required before a label or backup can be saved.
@@ -363,13 +373,13 @@ Reviewer labels are never generated by the application. A signed-in session is r
 
 ## Database Schema
 
-Hirjo has a small local SQLite database for reviewer workflow only. Submitted offer text is not stored.
+Hirjo has a small SQLite database for reviewer workflow only. Submitted offer text is not stored. On the live site this database is created on the PythonAnywhere account.
 
 | Store | Purpose and key fields |
 |---|---|
 | `data/hirjo.db` → `reviewers` | `reviewer_id`, `salt`, `password_hash`, `created_at_utc`. Passphrases are stored as salted PBKDF2 hashes |
 | `data/hirjo.db` → `audit_events` | `event`, `payload`, `created_at_utc` for reviewer actions |
-| `data/session.key` | Local Flask session secret. Created on first start |
+| `data/session.key` | Flask session secret. Created on first start |
 | `recruitshield/knowledge/evidence_inbox.json` | Collected public cases waiting for two independent labels |
 | `recruitshield/knowledge/realworld_corpus.json` | Scored real-world corpus. Empty until independently reviewed cases exist |
 | `backups/` | Private copies of the review database and inbox. Created only after a signed-in backup |
@@ -380,14 +390,14 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 
 ## Security and Privacy Model
 
-- **Host allow-list.** Local runs accept `127.0.0.1` and `localhost`. The public site also accepts `*.pythonanywhere.com`.
-- **Offer text is not stored.** The checker processes the pasted message in memory and does not keep an offer history.
+- **Host allow-list.** The public site accepts `*.pythonanywhere.com`. A source run also accepts `127.0.0.1` and `localhost`.
+- **Offer text is not stored.** The checker receives the pasted message for that request, processes it in memory, and does not keep an offer history.
 - **No link fetching.** URLs in a submitted message are counted or classified by hostname and never requested.
 - **Redaction before reuse.** Identifiers are masked before API display, retrieval, graph use or export.
 - **Security headers.** Responses set a strict Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and `Cache-Control: no-store`.
 - **Origin checks and rate limits.** Inspect is limited to 30 requests per minute. Reviewer login is limited to 10 requests per minute.
-- **Reviewer sign-in.** Labels, adjudication and backups require a local reviewer session.
-- **Secrets stay local.** `.gitignore` excludes `.env`, `*.key`, databases, `data/` and `backups/`.
+- **Reviewer sign-in.** Labels, adjudication and backups require a reviewer session.
+- **Secrets stay unpublished.** `.gitignore` excludes `.env`, `*.key`, databases, `data/` and `backups/`.
 - **No automatic reporting.** Hirjo never files a complaint, never blacklists an employer, and never treats a shared identifier as proof.
 
 ---
@@ -397,7 +407,8 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 | Constraint | Value | Where |
 |---|---|---|
 | Offer text | 30,000 characters | `recruitshield/detector_v1.py` |
-| Local bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
+| Public site | `https://mdharis.pythonanywhere.com/` | PythonAnywhere Free |
+| Source bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
 | Inspect rate limit | 30 requests per minute | `recruitshield/web.py` |
 | Reviewer login rate limit | 10 requests per minute | `recruitshield/web.py` |
 | Reviewer identifier | 3 to 60 characters | `recruitshield/store.py` |
@@ -408,10 +419,12 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 | Advisory corpus | 14 local advisories | `recruitshield/knowledge/advisories.json` |
 | Threat catalogue | 22 scenarios, S01–S22 | `recruitshield/knowledge/threat_catalogue.json` |
 | Synthetic corpus | 1,000 cases | `recruitshield/knowledge/adversarial_corpus.json` |
-| Public cases collected | 16 | `recruitshield/knowledge/evidence_inbox.json` |
-| Reviewer labels | 0 / 32 | `recruitshield/knowledge/evidence_inbox.json` |
+| Public cases collected | 14 review-ready message transcripts | `recruitshield/knowledge/evidence_inbox.json` |
+| Reviewer labels | 0 / 28 | `recruitshield/knowledge/evidence_inbox.json` |
 | Real-world performance | Not measured | `results/realworld_eval.json` |
 | Public hosting | PythonAnywhere Free | `wsgi.py` |
+| Free web-app renew | One month unless renewed | PythonAnywhere Web tab |
+| Free workers | One request at a time | PythonAnywhere Free |
 
 ---
 
@@ -425,8 +438,8 @@ These figures are the current saved measurements. They are not real-world Hirjo 
 |---|---|
 | Synthetic cases | 1,000 (800 development + 200 holdout) |
 | Synthetic precision/recall | 1.00, synthetic-only |
-| Public cases collected | 16 |
-| Reviewer labels | 0 / 32 |
+| Public cases collected | 14 review-ready message transcripts |
+| Reviewer labels | 0 / 28 |
 | Scored real-world cases | 0 |
 | Real-world performance | Not measured |
 | Detector rules | Frozen |
@@ -463,7 +476,7 @@ Saved measurements are in `results/`. GraphRAG v2 holdout `CITES` precision is 0
 ### Still open
 
 - Independent human grading of generated RAG answers
-- 32 independent reviewer labels across the 16 public recruitment cases
+- 28 independent reviewer labels across the 14 review-ready public recruitment messages
 - Real-world fraud-detection performance measurement
 - Campaign-separated GraphRAG evaluation
 
@@ -471,7 +484,7 @@ Saved measurements are in `results/`. GraphRAG v2 holdout `CITES` precision is 0
 
 ## Independent Real-World Validation
 
-Public cases wait in `recruitshield/knowledge/evidence_inbox.json` for two independent reviewer labels. Reviewers must not see Hirjo output. Allowed labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. Disagreements stay unresolved unless an independent adjudication is recorded.
+Public recruitment messages wait in `recruitshield/knowledge/evidence_inbox.json` for two independent reviewer labels. The current review queue holds 14 redacted message transcripts. Two further candidate cases stay out of the queue because the public source does not reproduce a usable message transcript. Reviewers must not see Hirjo output. Allowed labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. Disagreements stay unresolved unless an independent adjudication is recorded.
 
 A case can enter `recruitshield/knowledge/realworld_corpus.json` only with a source URL, publication date, redacted text, two reviewer labels and a campaign identifier. Related campaigns stay in one split. Until that corpus is scored, real-world performance remains not measured.
 
@@ -498,22 +511,36 @@ Use 0, 1 or 2 for correctness, completeness, faithfulness, citation accuracy and
 
 ## Deployment
 
-Hirjo can run locally, and the public website is prepared for PythonAnywhere Free.
+Hirjo is deployed on PythonAnywhere Free at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). Anyone with that URL can use the checker.
 
-### Local
+The public site uses `wsgi.py`. The free account uses PythonAnywhere’s preinstalled Flask, NumPy, SciPy and scikit-learn, plus `faiss-cpu` installed by `pythonanywhere_setup.sh`. Do not run `pip install -r requirements.txt` on a free PythonAnywhere account. That file also installs the research PyTorch stack, which does not fit in the free disk quota.
 
-```powershell
-python -m recruitshield.web
+Current live configuration:
+
+| Setting | Value |
+|---|---|
+| Site | `https://mdharis.pythonanywhere.com/` |
+| Source code | `/home/mdharis/Hirjo` |
+| Working directory | `/home/mdharis/Hirjo` |
+| WSGI file | `/var/www/mdharis_pythonanywhere_com_wsgi.py` |
+| Python | 3.13 |
+| Virtualenv | Empty |
+| Force HTTPS | Enabled |
+
+WSGI file contents:
+
+```python
+import sys
+path = "/home/mdharis/Hirjo"
+if path not in sys.path:
+    sys.path.insert(0, path)
+
+from wsgi import application
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server binds to loopback only.
+To recreate the same deploy on a free Beginner account:
 
-### PythonAnywhere
-
-The public site uses `wsgi.py`. Do not run `pip install -r requirements.txt` on a free PythonAnywhere account. That file also installs the research PyTorch stack, which does not fit in the free disk quota. The setup script installs only `faiss-cpu`.
-
-1. Create a free Beginner account at [pythonanywhere.com](https://www.pythonanywhere.com).
-2. Open a **Bash** console and clone the repository:
+1. Open a **Bash** console and clone the repository:
 
 ```bash
 git clone https://github.com/mdharishsuhaib/Hirjo.git
@@ -521,26 +548,23 @@ cd Hirjo
 bash pythonanywhere_setup.sh
 ```
 
-3. Open the **Web** tab and add a new web app. Choose **Manual configuration** and **Python 3.13**.
-4. Set the WSGI file to import the project entry:
+2. Open the **Web** tab and add a new web app. Choose **Manual configuration** and **Python 3.13**.
+3. Set **Source code** and **Working directory** to `/home/mdharis/Hirjo`. Leave the virtualenv field empty.
+4. Replace the WSGI file with the contents above, then reload the web app.
 
-```python
-import sys
-path = "/home/YOURUSERNAME/Hirjo"
-if path not in sys.path:
-    sys.path.insert(0, path)
-
-from wsgi import application
-```
-
-Replace `YOURUSERNAME` with your PythonAnywhere username.
-
-5. Leave the virtualenv field empty so the site uses PythonAnywhere’s preinstalled Flask, NumPy, SciPy and scikit-learn, plus the `faiss-cpu` package installed by the setup script.
-6. Reload the web app and open `https://YOURUSERNAME.pythonanywhere.com`.
-
-Anyone with that URL can use the checker. The free web app expires after one month unless you log in and renew it. One worker handles one request at a time. Reviewer accounts live in `data/hirjo.db` on the PythonAnywhere account.
+The free web app expires after one month unless you log in and renew it. One worker handles one request at a time. Reviewer accounts live in `data/hirjo.db` on the PythonAnywhere account.
 
 Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
+
+`Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere.
+
+### Source run
+
+```powershell
+python -m recruitshield.web
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server binds to loopback only.
 
 ---
 
@@ -550,7 +574,7 @@ Pasted offer text is sent to the checker for that request and is not stored. Rem
 python -m unittest discover -s tests -v
 ```
 
-The current suite is 65 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
+The current suite is 68 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
 
 Reproduce the saved evaluations with:
 
@@ -586,11 +610,13 @@ Some evaluation commands rewrite latency or cost files in `results/`. Quality ta
 
 ### The checker page does not open
 
-For a local run, confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`. For the public site, reload the PythonAnywhere web app and open `https://YOURUSERNAME.pythonanywhere.com`.
+Open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). If the page fails, log in to PythonAnywhere, open the **Web** tab, and click **Reload mdharis.pythonanywhere.com**. Also confirm the free web app has not expired.
+
+For a source run, confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`.
 
 ### Port 8765 is already in use
 
-Stop the process that is already serving Hirjo, then start the app again. The development server uses port 8765 only.
+Stop the process that is already serving Hirjo, then start the app again. The development server uses port 8765 only. The public site does not use that port.
 
 ### Ranking is skipped
 
@@ -614,11 +640,11 @@ Inspect is limited to 30 requests per minute and reviewer login to 10 requests p
 
 ### Cases or reviewer accounts disappeared
 
-Reviewer accounts live in local `data/hirjo.db`. That folder is git-ignored. Restore from a private backup if you have one. Do not publish the database or `data/session.key`.
+Reviewer accounts live in `data/hirjo.db` on the machine or PythonAnywhere account that is running Hirjo. That folder is git-ignored. Restore from a private backup if you have one. Do not publish the database or `data/session.key`.
 
 ### `/status` still says Hirjo is not complete
 
-That is expected. Reviewer labels are 0 / 32 and real-world performance has not been measured.
+That is expected. Reviewer labels are 0 / 28 and real-world performance has not been measured.
 
 ---
 
@@ -631,7 +657,7 @@ Suggested reading order:
 3. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
 4. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
 5. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
-6. `recruitshield/web.py` and `recruitshield/static/` — checker API and UI.
+6. `recruitshield/web.py`, `wsgi.py` and `recruitshield/static/` — checker API, PythonAnywhere entry and UI.
 7. `results/` — saved synthetic, retrieval, graph and generative measurements.
 8. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
@@ -641,7 +667,7 @@ Suggested reading order:
 
 ## Tech Stack
 
-Python 3.13 · Flask 3.1 · HTML/CSS/JavaScript · scikit-learn · TF-IDF · PyTorch · Hugging Face Transformers · BERT `google/bert_uncased_L-2_H-128_A-2` · FAISS · NetworkX · ReportLab · SQLite · local FLAN-T5-small research generator
+Python 3.13 · Flask 3.1 · HTML/CSS/JavaScript · scikit-learn · TF-IDF · PyTorch · Hugging Face Transformers · BERT `google/bert_uncased_L-2_H-128_A-2` · FAISS · NetworkX · ReportLab · SQLite · PythonAnywhere · local FLAN-T5-small research generator
 
 ---
 
@@ -655,4 +681,4 @@ Other official channels shown by the checker include DoT Chakshu / Sanchar Saath
 
 ## Limitations and completion status
 
-Hirjo is not complete. Detector rules are frozen, V1 is live, and V2 is non-live. Synthetic precision/recall of 1.00 are synthetic-only. Reviewer labels remain 0 / 32, and real-world performance has not been measured. Shared identifiers are clues, not proof.
+Hirjo is not complete. Detector rules are frozen, V1 is live, and V2 is non-live. Synthetic precision/recall of 1.00 are synthetic-only. Reviewer labels remain 0 / 28, and real-world performance has not been measured. Shared identifiers are clues, not proof.

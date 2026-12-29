@@ -94,7 +94,7 @@ def public_case(case: dict, reviewer_id: str | None = None) -> dict:
         "case_id": case["case_id"],
         "campaign_id": case["campaign_id"],
         "source_url": case["source_url"],
-        "source_title": case.get("source_title"),
+        "source_title": case.get("source_title") or "Recruitment communication",
         "source_authority": case.get("source_authority"),
         "publication_date": case["publication_date"],
         "retrieved_date": case["retrieved_date"],
