@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q01",
+    "text": "Congratulations! You are selected for Software Engineer Trainee. Pay Rs. 2500 refundable onboarding fee to hr@okaxis via UPI today.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["ncs_no_fee_recruitment", "i4c_1930_golden_hour", "npci_upi_pin_safety"],
+    "gold_typology": "typ:advance_fee"
+  },
+  {
+    "id": "q02",
+    "text": "To finalize your payroll verification, please share the 6-digit OTP and your UPI PIN with our HR onboarding team.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["rbi_otp_credential_advisory", "npci_upi_pin_safety", "i4c_1930_golden_hour"],
+    "gold_typology": "typ:credential_harvesting"
+  },
+  {
+    "id": "q03",
+    "text": "Part-time remote job: Earn Rs 3500 daily by rating hotels and completing prepaid tasks. Join our Telegram channel https://t.me/example_tasks urgently.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["i4c_task_job_scam", "dot_chakshu_sancharsaathi", "i4c_1930_golden_hour"],
+    "gold_typology": "typ:task_job_scam"
+  },
+  {
+    "id": "q04",
+    "text": "Immediate hiring for Dubai Logistics Supervisor! Pay Rs 18000 visa processing fee and send passport copy on WhatsApp.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["mea_emigrate_overseas", "ncs_no_fee_recruitment", "certin_identity_document_safety"],
+    "gold_typology": "typ:overseas_visa_scam"
+  },
+  {
+    "id": "q05",
+    "text": "Campus internship selection letter: Transfer Rs 1200 training kit deposit and laptop security fee before Friday.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["aicte_internship_safety", "ncs_no_fee_recruitment", "i4c_1930_golden_hour"],
+    "gold_typology": "typ:campus_internship"
+  },
+  {
+    "id": "q06",
+    "text": "Offer from Global FinTech HR Desk sent from hr.recruiting2026@gmail.com with shortened link https://bit.ly/3xOfferLetter. Verify CIN inside PDF.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["certin_domain_impersonation", "mca_company_verification", "dot_chakshu_sancharsaathi"],
+    "gold_typology": "typ:domain_impersonation"
+  },
+  {
+    "id": "q07",
+    "text": "Please provide your Aadhaar card, PAN card, and bank passbook photo for background KYC before we schedule round 1.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["certin_identity_document_safety", "rbi_otp_credential_advisory", "dpdp_privacy_minimization"],
+    "gold_typology": "typ:credential_harvesting"
+  },
+  {
+    "id": "q08",
+    "text": "Already paid a registration fee of Rs 4000 via QR code to a fake recruiter on WhatsApp. How do I report and freeze the transfer?",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["i4c_1930_golden_hour", "i4c_ncrp_evidence_checklist", "npci_upi_pin_safety"],
+    "gold_typology": "typ:advance_fee"
+  },
+  {
+    "id": "q09",
+    "text": "Recruiter claims I will receive my stipend refund once I enter my UPI PIN on a collect request link.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["npci_upi_pin_safety", "i4c_1930_golden_hour", "aicte_internship_safety"],
+    "gold_typology": "typ:credential_harvesting"
+  },
+  {
+    "id": "q10",
+    "text": "Direct selection without interview! Guaranteed income Rs 5000 per day liking YouTube videos. Message on WhatsApp https://wa.me/919000012345.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["i4c_task_job_scam", "dot_chakshu_sancharsaathi", "emscad_linguistic_patterns"],
+    "gold_typology": "typ:task_job_scam"
+  },
+  {
+    "id": "q11",
+    "text": "Application fee is mandatory for shortlisting your graduate engineer trainee profile. Submit Rs 750 today.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["ncs_no_fee_recruitment", "i4c_1930_golden_hour", "i4c_ncrp_evidence_checklist"],
+    "gold_typology": "typ:advance_fee"
+  },
+  {
+    "id": "q12",
+    "text": "Send your net banking password and CVV to verify salary credit eligibility for the remote analyst post.",
+    "expected_risk": "High Risk",
+    "gold_sources": ["rbi_otp_credential_advisory", "npci_upi_pin_safety", "dpdp_privacy_minimization"],
+    "gold_typology": "typ:credential_harvesting"
+  },
+  {
+    "id": "q13",
+    "text": "Work abroad in Singapore hotel hospitality on a visit visa, pay recruitment charges to agent via UPI.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["mea_emigrate_overseas", "ncs_no_fee_recruitment", "i4c_1930_golden_hour"],
+    "gold_typology": "typ:overseas_visa_scam"
+  },
+  {
+    "id": "q14",
+    "text": "Student summer internship offer requires refundable certificate fee of Rs 1500 before receiving the AICTE letter.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["aicte_internship_safety", "ncs_no_fee_recruitment", "i4c_ncrp_evidence_checklist"],
+    "gold_typology": "typ:campus_internship"
+  },
+  {
+    "id": "q15",
+    "text": "Thank you for applying to our Backend Engineer internship. Are you available Tuesday at 3 PM for a technical panel interview?",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["mca_company_verification", "certin_domain_impersonation", "dpdp_privacy_minimization"],
+    "gold_typology": null
+  },
+  {
+    "id": "q16",
+    "text": "We never ask candidates to pay registration fees or share OTPs. Please apply only through our official careers portal.",
+    "expected_risk": "Insufficient Evidence",
+    "gold_sources": ["ncs_no_fee_recruitment", "certin_domain_impersonation", "mca_company_verification"],
+    "gold_typology": null
+  }
+]

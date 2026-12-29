@@ -1,0 +1,190 @@
+{
+  "campaign_count": 15,
+  "case_count": 16,
+  "overlap_errors": [],
+  "ready_for_split_assignment": true,
+  "campaigns": [
+    {
+      "campaign_id": "campaign-aai-madurai-paid-jobs-2026",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0005"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ftc-federal-jobs-legitimate-process",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0016"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ftc-nanny-fake-check-scams",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0015"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ftc-reshipping-job-scams",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0014"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ftc-work-from-home-job-scams",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0013"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-i4c-fake-job-sms-2022",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0001"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-indiapost-fake-selection-2023",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0006"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-labour-fake-pmvbry-portals-2025",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0008"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-mea-yangon-fake-overseas-jobs-2024",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0002"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-mohua-fake-recruitment-2026",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0007"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ncs-fee-and-impersonation-warning",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0009"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ncs-legitimate-free-service",
+      "case_count": 2,
+      "case_ids": [
+        "RW-P-0010",
+        "RW-P-0011"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 2,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ntpc-fake-interview-refundable-fee",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0003"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ntpc-legitimate-recruitment-notice",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0012"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    },
+    {
+      "campaign_id": "campaign-ntpc-mouda-fake-appointment-2026",
+      "case_count": 1,
+      "case_ids": [
+        "RW-P-0004"
+      ],
+      "splits": [
+        "holdout"
+      ],
+      "source_count": 1,
+      "kept_together": true
+    }
+  ],
+  "note": "Related cases that share a campaign_id must stay in one evaluation split. This check does not score Hirjo and does not create reviewer labels."
+}

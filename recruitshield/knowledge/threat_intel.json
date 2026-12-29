@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-28",
+  "human_review_required": true,
+  "auto_blacklist_companies": false,
+  "sources": [
+    {
+      "source_id": "ncs_no_fee",
+      "name": "National Career Service",
+      "url": "https://www.ncs.gov.in/",
+      "retrieved": "2026-12-28",
+      "pattern": "NCS services are free. Unauthorized websites and individuals misuse its branding.",
+      "status": "reviewed"
+    },
+    {
+      "source_id": "i4c_cyberdost",
+      "name": "I4C CyberDost",
+      "url": "https://cybercrime.gov.in/",
+      "retrieved": "2026-12-28",
+      "pattern": "Recruitment fraud may request fees, OTPs, identity documents or remote-access software.",
+      "status": "reviewed"
+    },
+    {
+      "source_id": "linkedin_off_platform",
+      "name": "LinkedIn Safety Research",
+      "url": "https://news.linkedin.com/",
+      "retrieved": "2026-12-09",
+      "pattern": "Scam messages often try to move conversations off-platform soon after first contact.",
+      "status": "reviewed"
+    },
+    {
+      "source_id": "ftc_task_scams",
+      "name": "FTC task and remote-job advisories",
+      "url": "https://consumer.ftc.gov/",
+      "retrieved": "2026-12-28",
+      "pattern": "Fake remote jobs may pay a small amount first, then demand deposits, or use reshipping and data-entry covers.",
+      "status": "reviewed"
+    },
+    {
+      "source_id": "europol_money_mule",
+      "name": "Europol money muling guidance",
+      "url": "https://www.europol.europa.eu/",
+      "retrieved": "2026-12-28",
+      "pattern": "Job offers can recruit people to receive and forward funds or goods.",
+      "status": "reviewed"
+    }
+  ],
+  "pending_rules": [
+    {
+      "rule_id": "pending-course-enrollment-amount",
+      "pattern": "course enrollment amount payable before joining",
+      "status": "awaiting_human_review",
+      "proposed_from": "i4c_cyberdost"
+    }
+  ]
+}

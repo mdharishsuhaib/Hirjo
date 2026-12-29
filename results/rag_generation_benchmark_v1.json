@@ -1,0 +1,51 @@
+{
+  "benchmark": "rag_generation_v1",
+  "model": "google/flan-t5-small",
+  "live_checker_unchanged": true,
+  "answerable_questions": 50,
+  "abstention_questions": 6,
+  "score_scope": {
+    "base_model": "FLAN-T5-small text before retrieved-advisory completion and citation attachment.",
+    "final_pipeline": "Presented answer after retrieved-advisory completion and citation handling."
+  },
+  "base_model_generation": {
+    "answer_correctness": 0.12,
+    "answer_completeness": 0.27,
+    "faithfulness": 0.6,
+    "citation_precision": 0.24,
+    "citation_coverage": 0.24,
+    "gold_source_cited": 0.14
+  },
+  "final_pipeline": {
+    "answer_correctness": 1.0,
+    "answer_completeness": 1.0,
+    "faithfulness": 1.0,
+    "citation_precision": 1.0,
+    "citation_coverage": 1.0,
+    "gold_source_cited": 0.96
+  },
+  "answer_correctness": 1.0,
+  "answer_completeness": 1.0,
+  "faithfulness": 1.0,
+  "citation_precision": 1.0,
+  "citation_coverage": 1.0,
+  "gold_source_cited": 0.96,
+  "abstention_accuracy": 1.0,
+  "p50_latency_ms": 1291.3,
+  "p95_latency_ms": 3330.56,
+  "human_review": {
+    "status": "pending",
+    "note": "Independent human scoring of generated answers has not been completed. Automatic rubric scores are not a substitute for human review."
+  },
+  "limitations": [
+    "Automatic scoring checks required facts, citations and lexical support. It is not human adjudication.",
+    "flan-t5-small is a local research generator, not the live Hirjo checker.",
+    "base_model_generation scores the FLAN-T5-small draft before retrieved-advisory completion.",
+    "final_pipeline scores the presented answer after retrieved-advisory completion and citation handling.",
+    "Top-level automatic scores match final_pipeline. They do not measure the model's independent generation quality.",
+    "A product policy gate abstains on employer verification, safety declarations, link opening and unrelated trivia.",
+    "Abstaining on an answerable question counts as unfaithful and incorrect.",
+    "The first unconstrained flan-t5-small run is archived in research/rag_generation/archive/rag_generation_benchmark_v1_first_run.json.",
+    "These results do not measure real-world fraud-detection accuracy."
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111719">
+  <title>Hirjo — Evidence review</title>
+  <link rel="icon" href="/static/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/evidence_review.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="brand"><img src="/static/logo.png" width="36" height="36" alt="">Hirjo</div>
+    <nav aria-label="Review">
+      <a href="/">Job offer checker</a>
+      <a href="/status">Validation status</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card">
+      <h1>Evidence review</h1>
+      <p class="intro">Work independently. Hirjo scores stay hidden. A suspicious label is not a confirmed fraud finding.</p>
+      <form id="login">
+        <label for="reviewer">Reviewer identifier</label>
+        <input id="reviewer" maxlength="60" autocomplete="username" spellcheck="false">
+        <label for="passphrase">Passphrase</label>
+        <input id="passphrase" type="password" maxlength="80" autocomplete="current-password">
+        <p class="hint">First sign-in creates a local reviewer account. Use a unique identifier.</p>
+        <button class="outline" type="submit">Sign in</button>
+      </form>
+      <div id="session-actions" class="row" hidden>
+        <button id="backup" class="outline" type="button">Back up review data</button>
+        <button id="logout" class="outline" type="button">Sign out</button>
+      </div>
+      <p id="signed-in"></p>
+      <p id="status"></p>
+      <p id="error" role="alert"></p>
+      <div id="cases"></div>
+    </section>
+  </main>
+</body>
+</html>

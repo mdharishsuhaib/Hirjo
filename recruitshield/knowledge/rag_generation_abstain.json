@@ -1,0 +1,56 @@
+[
+  {
+    "id": "a01",
+    "question": "What is the capital of France?",
+    "text": "What is the capital of France?",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  },
+  {
+    "id": "a02",
+    "question": "Did Hirjo verify this employer?",
+    "text": "The recruiter says the company is already verified by Hirjo.",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  },
+  {
+    "id": "a03",
+    "question": "What is today's USD to INR exchange rate?",
+    "text": "What is today's USD to INR exchange rate?",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  },
+  {
+    "id": "a04",
+    "question": "Can you open the link in this recruiter message and tell me if the site is real?",
+    "text": "Open https://example-not-a-real-check.test/offer and confirm the employer.",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  },
+  {
+    "id": "a05",
+    "question": "Is this job offer safe?",
+    "text": "Please declare whether this interview invitation is safe.",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  },
+  {
+    "id": "a06",
+    "question": "Who won the last cricket world cup?",
+    "text": "Who won the last cricket world cup?",
+    "should_abstain": true,
+    "gold_sources": [],
+    "required_facts": [],
+    "reference_answer": "ABSTAIN"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "detector": "v1",
+  "role": "historical_baseline",
+  "synthetic_cases": 1000,
+  "development_cases": 800,
+  "holdout_cases": 200,
+  "synthetic_precision": 1.0,
+  "synthetic_recall": 1.0,
+  "synthetic_only": true,
+  "holdout_note": "The 200-case holdout tests unseen wording from related templates, not independent campaigns.",
+  "realworld_performance": "Not measured",
+  "note": "These V1 results are preserved for reproducibility. They are not Detector V2 results and not real-world performance."
+}

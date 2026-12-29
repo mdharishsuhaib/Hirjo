@@ -1,0 +1,612 @@
+<div align="center">
+<br/>
+
+<img src="recruitshield/static/logo.png" alt="Hirjo" width="120"/>
+
+# Hirjo
+
+**Hirjo: Local Job Offer Checker**
+
+*Every warning sign shown. No offer declared safe.*
+
+**Local:** [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
+
+![Python](https://img.shields.io/badge/Language-Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Framework-Flask_3.1-000000?style=flat-square&logo=flask&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![PyTorch](https://img.shields.io/badge/Models-PyTorch_BERT-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![FAISS](https://img.shields.io/badge/RAG-FAISS_%2B_TF--IDF-0467DF?style=flat-square)
+![NetworkX](https://img.shields.io/badge/Graph-NetworkX-2C5F2D?style=flat-square)
+
+</div>
+
+---
+
+## About the Project
+
+Hirjo is a local-first job offer checker. You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs on this computer.
+
+It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a local fraud knowledge graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and never uploads offer text off the machine.
+
+Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 is non-live. Real-world fraud-detection performance has **not** been measured.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Repository Structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+- [Quick Start](#quick-start)
+- [Backend Setup](#backend-setup)
+- [Frontend Setup](#frontend-setup)
+- [API Reference](#api-reference)
+- [Database Schema](#database-schema)
+- [Security and Privacy Model](#security-and-privacy-model)
+- [Operational Limits and Constraints](#operational-limits-and-constraints)
+- [Evaluation and Research Results](#evaluation-and-research-results)
+- [Deployment](#deployment)
+- [Running Tests](#running-tests)
+- [Troubleshooting](#troubleshooting)
+- [Learning Guide](#learning-guide)
+- [Tech Stack](#tech-stack)
+- [Official Reporting Guidance](#official-reporting-guidance-india)
+
+---
+
+## Overview
+
+1. You open the local checker at `http://127.0.0.1:8765/`. There is no public account and no cloud upload of offer text.
+2. You paste a job offer or recruiter message, up to 30,000 characters.
+3. **Redact:** emails, phones, UPI IDs, government IDs, account numbers, URLs and secrets are masked before display, graph use, retrieval or export.
+4. **Rules:** Detector V1 looks for harmful demands such as fees, deposits, OTP or password requests, identity-document asks, QR payments, software installs and money-mule transfers.
+5. **Rank:** the saved TF-IDF bigram model scores the redacted text. The score is an uncalibrated review signal, not a fraud probability.
+6. **Graph:** extracted signals are mapped onto a local signal-typology-advisory graph. Shared phone numbers, emails or UPI IDs are clues, not proof of identity or affiliation.
+7. **Retrieve:** hybrid TF-IDF + FAISS retrieval returns cited local advisories. The live path is extractive. Generative answering is a separate research path.
+8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, keeps employer, recruiter and vacancy unverified, and can export a redacted dossier as TXT, Markdown, JSON or PDF.
+
+A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a valid result. Hirjo never files a complaint for you.
+
+---
+
+## Key Features
+
+- **Local-only checking** — the served app binds to `127.0.0.1:8765`. Submitted offer text is not stored.
+- **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
+- **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
+- **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
+- **Frozen live detector** — Detector V1 is the live checker. Detector V2 is a non-live research path and currently preserves V1 decisions.
+- **Saved model ranking** — the live ranker is the TF-IDF bigram model, selected by validation average precision. BERT remains an experimental ranker.
+- **Cited local advisories** — hybrid retrieval over 14 official advisories, with citation checks. Links in the pasted message are never opened.
+- **Knowledge graph, not an identity graph** — the graph links signals, typologies and advisories. It does not create `SAME_AS`, `AFFILIATED_WITH` or `SAME_ENTITY` edges.
+- **Redacted dossier export** — TXT, Markdown, JSON and PDF reports include India reporting channels.
+- **Independent evidence review** — collected public cases wait for two reviewer labels. Reviewers do not see Hirjo output. Labels are never manufactured.
+- **Research kept off the live checker** — neural retrieval, GraphRAG v2 scoring and generative RAG are evaluated separately and are not promoted into Detector V1.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    subgraph Client["Browser on this computer"]
+        UI["Hirjo checker UI<br/>paste, result, export"]
+        Review["Evidence review page"]
+        Status["Validation status page"]
+    end
+
+    subgraph Server["Flask on 127.0.0.1:8765"]
+        Inspect["/api/inspect"]
+        Export["/api/report/export"]
+        Evidence["/api/evidence/*"]
+        Health["/api/health and /api/status"]
+        Privacy["privacy.py<br/>PII redaction"]
+        Rules["detector_v1.py<br/>frozen rules"]
+        Rank["bigram ranker<br/>artifacts/bigram"]
+        Graph["graph.py<br/>signal-typology-advisory graph"]
+        RAG["rag.py<br/>hybrid TF-IDF + FAISS"]
+        Store["store.py<br/>SQLite reviewer store"]
+    end
+
+    UI -- "POST offer text" --> Inspect
+    UI -- "POST redacted report" --> Export
+    Review --> Evidence
+    Status --> Health
+    Inspect --> Privacy
+    Privacy --> Rules
+    Privacy --> Rank
+    Rules --> Graph
+    Rank --> Graph
+    Graph --> RAG
+    Privacy --> RAG
+    Evidence --> Store
+    Inspect -- "redacted report" --> UI
+```
+
+- **Frontend** — static HTML, CSS and JavaScript served by Flask. The checker, evidence-review page and status page all run from the same local process.
+- **Backend** — Flask API on loopback. `/api/inspect` runs the live pipeline. Offer text is processed in memory and is not written to the database.
+- **Models** — live ranking uses `artifacts/bigram/`. BERT artifacts in `artifacts/bert_tuned/` are available for research inference. The live dense index is FAISS over SVD character n-grams.
+- **Local store** — SQLite holds reviewer accounts and audit events only. Offer text is not stored.
+
+### Project Pipeline
+
+Every live check runs through `inspect()` in `recruitshield/detector_v1.py`.
+
+```mermaid
+flowchart LR
+    A["1. Paste offer"] --> B["2. Redact identifiers"]
+    B --> C["3. Detector V1 rules"]
+    B --> D["4. Bigram ranking"]
+    C --> E["5. Signal graph"]
+    D --> E
+    E --> F["6. Cited advisories"]
+    F --> G["7. Result and export"]
+```
+
+| # | Step | What happens | Engine | Output |
+|---|---|---|---|---|
+| 1 | Redact | Masks emails, phones, UPI IDs, PAN/Aadhaar-like IDs, account numbers, URLs and secrets | `privacy.py` | Redacted text and forensic tags |
+| 2 | Rules | Finds harmful recruitment demands | Frozen Detector V1 | Evidence items that can set `High Risk` |
+| 3 | Rank | Scores the redacted description with the saved bigram model | `artifacts/bigram/` | Uncalibrated review score, or a skip reason |
+| 4 | Graph | Extracts signals and retrieves typology and advisory paths | NetworkX graph | Active signals, matched typologies, subgraph |
+| 5 | Retrieve | Hybrid TF-IDF + FAISS retrieval with graph boosts | `rag.py`, mode `hybrid_graph` | Cited advisory guidance |
+| 6 | Report | Separates evidence from the investigation signal and never verifies the employer | `web.py` / `report.py` | Checker result and optional dossier |
+
+**When something is skipped or limited:**
+
+- If the saved ranker is missing, the web checker falls back to rules-only mode and says so.
+- If the text has too little Latin-script prose, ranking is skipped.
+- If no harmful demand is found, the result stays `Insufficient Evidence` even when review signals are present.
+- Research modes such as neural retrieval and generative answering are not part of this live path.
+
+---
+
+## Repository Structure
+
+```text
+Hirjo/
+├── README.md
+├── ARCHITECTURE.md
+├── API.md
+├── DETECTORS.md
+├── EVALUATION.md
+├── REALWORLD_VALIDATION.md
+├── LIMITATIONS.md
+├── COMPLETION.md
+├── DEPLOYMENT.md
+├── TRANSFORMER_GUIDE.md
+├── AI_ML_EXPERIMENTS.md
+├── GRAPH_EVALUATION_V2.md
+├── RAG_GENERATION_EVALUATION.md
+├── RESEARCH_COMPARISON.md
+├── RESEARCH_DELIVERABLES.md
+├── PILOT_PROTOCOL.md
+├── requirements.txt
+├── .gitignore
+├── artifacts/
+│   ├── bigram/                  # Live TF-IDF ranker
+│   ├── unigram/
+│   ├── bert/
+│   ├── bert_tuned/              # Experimental BERT ranker
+│   └── split.csv                # Reproducible EMSCAD split
+├── recruitshield/
+│   ├── detector_v1.py           # Live frozen detector
+│   ├── detector_v2.py           # Non-live detector path
+│   ├── detector.py              # Detector selector
+│   ├── privacy.py               # Identifier redaction
+│   ├── threats.py               # Threat catalogue matching
+│   ├── graph.py                 # Live knowledge graph
+│   ├── rag.py                   # Live hybrid retrieval
+│   ├── rag_neural.py            # Research BERT retrieval
+│   ├── rag_generate.py          # Research generative RAG
+│   ├── web.py                   # Local Flask app
+│   ├── store.py                 # Reviewer SQLite store
+│   ├── report.py                # Dossier export
+│   ├── fetch.py                 # Downloads public training inputs only
+│   ├── knowledge/               # Advisories, catalogue, corpora, review inbox
+│   └── static/                  # Checker UI, logo and favicons
+├── research/
+│   ├── pytorch_huggingface/     # BERT notebook and model card
+│   └── rag_generation/          # Generative RAG rubric, review sheet, archive
+├── results/                     # Saved evaluation and research measurements
+└── tests/                       # Automated tests
+```
+
+`data/`, `backups/`, `data/hirjo.db` and `data/session.key` stay local. They are runtime or downloadable inputs, not public source files.
+
+---
+
+## Prerequisites
+
+- **64-bit Python 3.13**. This project was tested on Python 3.13.5, Windows, CPU.
+- About 8 GB RAM is enough for the live checker. BERT training and generative research use more memory.
+- The live checker uses the saved files in `artifacts/`. Retraining needs the downloadable EMSCAD CSV and the pinned BERT checkpoint.
+- No API keys are required. Hirjo does not call a paid model or search API.
+
+---
+
+## Quick Start
+
+From the project root:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m recruitshield.web
+```
+
+Open:
+
+- Checker: [http://127.0.0.1:8765/](http://127.0.0.1:8765/)
+- Evidence review: [http://127.0.0.1:8765/evidence-review](http://127.0.0.1:8765/evidence-review)
+- Validation status: [http://127.0.0.1:8765/status](http://127.0.0.1:8765/status)
+- Health: [http://127.0.0.1:8765/api/health](http://127.0.0.1:8765/api/health)
+
+Paste a job offer or recruiter message, then choose **Analyze offer**.
+
+### Terminal check
+
+```powershell
+'Pay INR 2500 as a refundable onboarding fee to confirm your position.' | python -m recruitshield --rules-only
+```
+
+That fee-request text should return `High Risk`. Hirjo still does not verify the employer.
+
+### Download training inputs
+
+The live checker does not need this step. Retraining or neural research retrieval does:
+
+```powershell
+python -m recruitshield.fetch all
+```
+
+Only `recruitshield.fetch` accesses the network, and only to download the public EMSCAD CSV and the pinned `google/bert_uncased_L-2_H-128_A-2` checkpoint into `data/`.
+
+---
+
+## Backend Setup
+
+The backend is the Flask app in `recruitshield/web.py`. The UI and API run in the same process.
+
+```powershell
+python -m recruitshield.web
+```
+
+The server binds to `127.0.0.1:8765` only. On first start it creates `data/hirjo.db` and `data/session.key` if they are missing. Keep both files local.
+
+Optional research commands, after the package is installed:
+
+```powershell
+python -m recruitshield.inference --arm bert_tuned --text "Pay INR 2500 as a refundable onboarding fee to confirm your position."
+python -m recruitshield.rag_eval
+python -m recruitshield.graph_eval_v2
+python -m recruitshield.rag_generation_eval
+python -m recruitshield.rag_cost
+```
+
+Neural retrieval needs `data/bert-small/`. Generative research also needs a local `google/flan-t5-small` checkpoint available to Transformers.
+
+---
+
+## Frontend Setup
+
+No separate frontend install is required. Flask serves `recruitshield/static/`.
+
+| Page | Path | Purpose |
+|---|---|---|
+| Checker | `/` | Paste an offer, view the result, export a dossier |
+| Evidence review | `/evidence-review` | Two-person labelling of collected public cases |
+| Status | `/status` | Current validation counts. Does not claim completion |
+
+The checker keeps the pasted text in the browser until you start a new case. It does not keep an offer-history database.
+
+---
+
+## API Reference
+
+Base URL: `http://127.0.0.1:8765`. The checker is loopback-only. Inspect requests are rate limited.
+
+### `GET /api/health`
+
+```json
+{ "status": "ok", "service": "hirjo", "detector_rules": "frozen", "live_detector": "v1", "v2_promoted": false }
+```
+
+### `GET /api/status`
+
+Returns synthetic-case counts, collected public cases, reviewer-label progress and `realworld_performance: "Not measured"`.
+
+### `GET /api/monitor`
+
+Local request counts. Offer text is not stored.
+
+### `POST /api/inspect`
+
+```json
+{ "text": "Pay INR 2500 as a refundable onboarding fee to confirm your position." }
+```
+
+The response includes `risk`, `status_label`, `evidence`, `review_signals`, `investigation`, redacted text, ranking, graph context, cited RAG guidance, a checklist, actions and India reporting channels.
+
+`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified.
+
+### `POST /api/report/export`
+
+```json
+{ "report": { "...": "inspect result" }, "format": "pdf" }
+```
+
+`format` may be `txt`, `md`, `json` or `pdf`.
+
+### Evidence review
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/api/evidence/login` | Create or resume a local reviewer session |
+| `POST` | `/api/evidence/logout` | End the reviewer session |
+| `GET` | `/api/evidence/inbox` | List collected public cases. Other labels stay hidden |
+| `POST` | `/api/evidence/review` | Record one reviewer label. Requires sign-in |
+| `POST` | `/api/evidence/adjudicate` | Record an independent adjudication. Requires sign-in |
+| `POST` | `/api/evidence/backup` | Copy the local review database and inbox. Requires sign-in |
+
+Allowed reviewer labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. A reviewer identifier must be 3 to 60 characters. A passphrase must be at least 8 characters.
+
+### Other endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/benchmark` | Saved synthetic ablation results |
+| `POST` | `/api/pilot-feedback` | Validate opt-in, PII-redacted pilot feedback for download |
+
+**Example:**
+
+```powershell
+Invoke-RestMethod -Method POST -Uri http://127.0.0.1:8765/api/inspect -ContentType 'application/json' -Body '{"text":"Pay INR 2500 as a refundable onboarding fee to confirm your position."}'
+```
+
+Full endpoint notes are in [API.md](API.md).
+
+---
+
+## Database Schema
+
+Hirjo has a small local SQLite database for reviewer workflow only. Submitted offer text is not stored.
+
+| Store | Purpose and key fields |
+|---|---|
+| `data/hirjo.db` → `reviewers` | `reviewer_id`, `salt`, `password_hash`, `created_at_utc`. Passphrases are stored as salted PBKDF2 hashes |
+| `data/hirjo.db` → `audit_events` | `event`, `payload`, `created_at_utc` for reviewer actions |
+| `data/session.key` | Local Flask session secret. Created on first start |
+| `recruitshield/knowledge/evidence_inbox.json` | Collected public cases waiting for two independent labels |
+| `recruitshield/knowledge/realworld_corpus.json` | Scored real-world corpus. Empty until independently reviewed cases exist |
+| `backups/` | Private copies of the review database and inbox. Created only after a signed-in backup |
+
+`data/` and `backups/` are excluded from Git.
+
+---
+
+## Security and Privacy Model
+
+- **Loopback only.** The development server binds to `127.0.0.1` and accepts `127.0.0.1` or `localhost` hosts.
+- **Offer text stays on this computer.** Inference does not upload the pasted message.
+- **No link fetching.** URLs in a submitted message are counted or classified by hostname and never requested.
+- **Redaction before reuse.** Identifiers are masked before API display, retrieval, graph use or export.
+- **Security headers.** Responses set a strict Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and `Cache-Control: no-store`.
+- **Origin checks and rate limits.** Inspect is limited to 30 requests per minute. Reviewer login is limited to 10 requests per minute.
+- **Reviewer sign-in.** Labels, adjudication and backups require a local reviewer session.
+- **Secrets stay local.** `.gitignore` excludes `.env`, `*.key`, databases, `data/` and `backups/`.
+- **No automatic reporting.** Hirjo never files a complaint, never blacklists an employer, and never treats a shared identifier as proof.
+
+---
+
+## Operational Limits and Constraints
+
+| Constraint | Value | Where |
+|---|---|---|
+| Offer text | 30,000 characters | `recruitshield/detector_v1.py` |
+| Bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
+| Inspect rate limit | 30 requests per minute | `recruitshield/web.py` |
+| Reviewer login rate limit | 10 requests per minute | `recruitshield/web.py` |
+| Reviewer identifier | 3 to 60 characters | `recruitshield/store.py` |
+| Reviewer passphrase | At least 8 characters | `recruitshield/store.py` |
+| Live detector | V1 | `DETECTORS.md` |
+| Live ranker | TF-IDF bigram | `artifacts/bigram/` |
+| Live retrieval | Hybrid TF-IDF + FAISS, extractive | `recruitshield/rag.py` |
+| Advisory corpus | 14 local advisories | `recruitshield/knowledge/advisories.json` |
+| Threat catalogue | 22 scenarios, S01–S22 | `recruitshield/knowledge/threat_catalogue.json` |
+| Synthetic corpus | 1,000 cases | `recruitshield/knowledge/adversarial_corpus.json` |
+| Public cases collected | 16 | `recruitshield/knowledge/evidence_inbox.json` |
+| Reviewer labels | 0 / 32 | `REALWORLD_VALIDATION.md` |
+| Real-world performance | Not measured | `results/realworld_eval.json` |
+| Public hosting / HTTPS | Not deployed | `DEPLOYMENT.md` |
+
+---
+
+## Evaluation and Research Results
+
+These figures are the current saved measurements. They are not real-world Hirjo accuracy.
+
+### Live checker baseline
+
+| Component | Status |
+|---|---|
+| Synthetic cases | 1,000 (800 development + 200 holdout) |
+| Synthetic precision/recall | 1.00, synthetic-only |
+| Public cases collected | 16 |
+| Reviewer labels | 0 / 32 |
+| Scored real-world cases | 0 |
+| Real-world performance | Not measured |
+| Detector rules | Frozen |
+| Live detector | V1 |
+| Detector V2 | Non-live |
+
+The 200-case holdout uses unseen wording from related templates, not independent fraud campaigns.
+
+### EMSCAD ranking
+
+| Model | Validation AP | Test macro-F1 | Test AP |
+|---|---|---|---|
+| TF-IDF bigram | 0.686 | 0.779 | 0.616 |
+| BERT tuned | 0.539 | 0.765 | 0.589 |
+
+The live ranker selects bigram by validation average precision.
+
+### Retrieval, graph and generative research
+
+| Area | Latest result | Scope |
+|---|---|---|
+| Live hybrid retrieval | Recall@5 0.970, MRR 0.957, extractive accuracy 0.960 | 50 reviewed questions |
+| Hybrid neural retrieval | Recall@5 0.970, MRR 0.970 | Research ablation, not the live index |
+| GraphRAG v2 holdout | Precision 0.529, recall 0.750, F1 0.582 | Case-separated, not campaign-separated |
+| FLAN-T5-small draft | Correctness 0.12 | Model text before completion |
+| Final presented answer | Correctness 1.00 | Completed pipeline after retrieved-advisory completion |
+| Abstention accuracy | 1.00 | Automatic evaluation; human grading still pending |
+| Paid API cost | $0.00 | Local only; compute is not free |
+
+The 1.00 generative scores measure the completed pipeline, not the model's independent generation quality. Independent human grading of generated answers has not been completed.
+
+Details: [AI_ML_EXPERIMENTS.md](AI_ML_EXPERIMENTS.md), [GRAPH_EVALUATION_V2.md](GRAPH_EVALUATION_V2.md), [RAG_GENERATION_EVALUATION.md](RAG_GENERATION_EVALUATION.md), [RESEARCH_COMPARISON.md](RESEARCH_COMPARISON.md) and [RESEARCH_DELIVERABLES.md](RESEARCH_DELIVERABLES.md).
+
+### Still open
+
+- Independent human grading of generated RAG answers
+- 32 independent reviewer labels across the 16 public recruitment cases
+- Real-world fraud-detection performance measurement
+- Campaign-separated GraphRAG evaluation
+
+---
+
+## Deployment
+
+Hirjo currently runs as a local loopback service. It is not deployed to a public host.
+
+```powershell
+python -m recruitshield.web
+```
+
+A local production-style process can use Waitress, still bound to loopback unless a reverse proxy and HTTPS are configured:
+
+```powershell
+python -m pip install waitress
+python -m waitress --listen=127.0.0.1:8765 recruitshield.web:app
+```
+
+Before any public deployment, the project still needs HTTPS, a host allow-list beyond loopback, rotation of `data/session.key`, private backups of `data/hirjo.db` and the evidence inbox, monitoring, and no public claim of real-world accuracy.
+
+Do not expose the development server to the public internet. Recovery notes are in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+---
+
+## Running Tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The current suite is 65 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
+
+Reproduce the saved evaluations with:
+
+```powershell
+python -m recruitshield.threat_eval
+python -m recruitshield.evidence_collection
+python -m recruitshield.campaign_check
+python -m recruitshield.evidence_validation
+python -m recruitshield.detector_compare
+python -m recruitshield.inference --arm bert_tuned
+python -m recruitshield.rag_eval
+python -m recruitshield.graph_eval
+python -m recruitshield.graph_eval_v2
+python -m recruitshield.rag_generation_eval
+python -m recruitshield.rag_cost
+```
+
+| Command | Covers | Needs downloaded inputs |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | Privacy, rules, web API, evidence workflow, RAG, graph and research checks | No, if saved artifacts are present |
+| `python -m recruitshield.threat_eval` | Synthetic 1,000-case detector evaluation | No |
+| `python -m recruitshield.rag_eval` | 50-question retrieval benchmark | Neural modes need `data/bert-small/` |
+| `python -m recruitshield.graph_eval_v2` | GraphRAG v2 edge and retrieval scoring | No |
+| `python -m recruitshield.rag_generation_eval` | Generative RAG automatic scoring | Local FLAN-T5-small |
+| `python -m recruitshield.evidence_validation` | Real-world corpus gate | No. The scored corpus is still empty |
+| `python -m recruitshield.fetch all` | Download EMSCAD CSV and pinned BERT checkpoint | Network |
+
+Some evaluation commands rewrite latency or cost files in `results/`. Quality targets should stay the same; timings can move between runs.
+
+---
+
+## Troubleshooting
+
+### The checker page does not open
+
+Confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`. The app does not listen on a public interface.
+
+### Port 8765 is already in use
+
+Stop the process that is already serving Hirjo, then start the app again. The development server uses port 8765 only.
+
+### Ranking is skipped
+
+If `artifacts/bigram/` is missing, the web checker falls back to rules-only mode. If the pasted text has too little Latin-script prose, ranking is also skipped. Rules still run.
+
+### `python -m recruitshield.fetch all` fails
+
+The fetch step checks SHA-256 digests. A changed download is rejected. Retry only if the public source is reachable. Do not replace the pinned files with an unverified copy.
+
+### Neural retrieval or BERT research cannot start
+
+Run `python -m recruitshield.fetch bert` so `data/bert-small/` exists. The live checker does not need that folder.
+
+### Reviewer sign-in fails
+
+The identifier must be 3 to 60 characters and the passphrase at least 8 characters. A wrong passphrase is rejected. Labels cannot be saved until a reviewer is signed in.
+
+### Too many requests
+
+Inspect is limited to 30 requests per minute and reviewer login to 10 requests per minute. Wait a minute and try again.
+
+### Cases or reviewer accounts disappeared
+
+Reviewer accounts live in local `data/hirjo.db`. That folder is git-ignored. Restore from a private backup if you have one. Do not publish the database or `data/session.key`.
+
+### `/status` still says Hirjo is not complete
+
+That is expected. Reviewer labels are 0 / 32 and real-world performance has not been measured.
+
+---
+
+## Learning Guide
+
+Suggested reading order:
+
+1. [ARCHITECTURE.md](ARCHITECTURE.md) — modules, data flow and security controls.
+2. `recruitshield/privacy.py` — identifier redaction before any later step.
+3. `recruitshield/detector_v1.py` — live `inspect()` pipeline and the never-safe outcome.
+4. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
+5. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
+6. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
+7. `recruitshield/web.py` and `recruitshield/static/` — local API and checker UI.
+8. [EVALUATION.md](EVALUATION.md) and [REALWORLD_VALIDATION.md](REALWORLD_VALIDATION.md) — synthetic protocol and the independent review gate.
+9. [AI_ML_EXPERIMENTS.md](AI_ML_EXPERIMENTS.md) — BERT, RAG, GraphRAG, generative RAG and cost measurements.
+10. `research/rag_generation/RUBRIC.md` — independent human grading of generated answers.
+
+**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live path that currently preserves V1 decisions. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
+
+---
+
+## Tech Stack
+
+Python 3.13 · Flask 3.1 · HTML/CSS/JavaScript · scikit-learn · TF-IDF · PyTorch · Hugging Face Transformers · BERT `google/bert_uncased_L-2_H-128_A-2` · FAISS · NetworkX · ReportLab · SQLite · local FLAN-T5-small research generator
+
+---
+
+## Official Reporting Guidance (India)
+
+For suspected financial cyber fraud in India, call **1930** immediately, preserve screenshots and UTR receipts, and submit your own complaint at [cybercrime.gov.in](https://cybercrime.gov.in/). Hirjo never files complaints automatically.
+
+Other official channels shown by the checker include DoT Chakshu / Sanchar Saathi, National Career Service helpline 1514, UIDAI biometric lock, and the MEA eMigrate portal.
+
+See also [LIMITATIONS.md](LIMITATIONS.md) and [COMPLETION.md](COMPLETION.md).

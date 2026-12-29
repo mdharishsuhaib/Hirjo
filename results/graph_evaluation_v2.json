@@ -1,0 +1,702 @@
+{
+  "benchmark": "graphrag_v2",
+  "live_checker_unchanged": true,
+  "gold_definition": "reviewed_case_gold_edges",
+  "gold_source": "reviewed gold_edges in recruitshield/knowledge/graph_eval.json",
+  "v1_edge_precision_note": "V1 scored visualization-subgraph edges against the sparse reviewed gold set and measured edge precision 0.147. V2 predicts only case-supported documented edges and scores them against the same reviewed gold_edges.",
+  "v1_false_positive_audit": {
+    "cause": "V1 scored the visualization subgraph, which dumps reachable CITES, MITIGATED_BY, REPORTED_TO and ESCALATES_TO edges, against a sparse reviewed gold set.",
+    "false_positive_count": 154,
+    "unique_false_positive_edges": 43,
+    "by_relation": {
+      "COERCED_WITH": 1,
+      "CITES": 56,
+      "MITIGATED_BY": 38,
+      "REPORTED_TO": 29,
+      "ESCALATES_TO": 11,
+      "MONETIZES": 7,
+      "PRESSURE_TACTIC": 2,
+      "LURES_WITH": 1,
+      "EXPLOITS": 2,
+      "INDICATES": 7
+    },
+    "by_kind": {
+      "signal_to_typology": 20,
+      "typology_visualization_edge": 134
+    },
+    "top_false_positive_edges": [
+      {
+        "edge": "typ:credential_harvesting|auth:ncrp_1930|REPORTED_TO",
+        "count": 7
+      },
+      {
+        "edge": "typ:credential_harvesting|act:halt_payment|MITIGATED_BY",
+        "count": 7
+      },
+      {
+        "edge": "typ:credential_harvesting|src:dpdp_privacy_minimization|CITES",
+        "count": 7
+      },
+      {
+        "edge": "typ:overseas_visa_scam|src:i4c_ncrp_evidence_checklist|CITES",
+        "count": 6
+      },
+      {
+        "edge": "typ:advance_fee|act:preserve_evidence|MITIGATED_BY",
+        "count": 6
+      },
+      {
+        "edge": "typ:credential_harvesting|src:npci_upi_pin_safety|CITES",
+        "count": 6
+      },
+      {
+        "edge": "typ:overseas_visa_scam|act:preserve_evidence|MITIGATED_BY",
+        "count": 6
+      },
+      {
+        "edge": "typ:advance_fee|auth:ncrp_1930|REPORTED_TO",
+        "count": 6
+      },
+      {
+        "edge": "typ:advance_fee|act:halt_payment|MITIGATED_BY",
+        "count": 6
+      },
+      {
+        "edge": "typ:credential_harvesting|src:certin_identity_document_safety|CITES",
+        "count": 5
+      },
+      {
+        "edge": "typ:advance_fee|src:i4c_ncrp_evidence_checklist|CITES",
+        "count": 5
+      },
+      {
+        "edge": "typ:advance_fee|src:i4c_1930_golden_hour|ESCALATES_TO",
+        "count": 5
+      },
+      {
+        "edge": "typ:overseas_visa_scam|auth:mea_emigrate|REPORTED_TO",
+        "count": 5
+      },
+      {
+        "edge": "typ:campus_internship|src:ncs_no_fee_recruitment|CITES",
+        "count": 5
+      },
+      {
+        "edge": "typ:campus_internship|auth:ncrp_1930|REPORTED_TO",
+        "count": 5
+      }
+    ],
+    "per_case": [
+      {
+        "id": "g01",
+        "predicted": 18,
+        "gold": 3,
+        "false_positives": 15,
+        "precision": 0.1667,
+        "recall": 1.0
+      },
+      {
+        "id": "g02",
+        "predicted": 7,
+        "gold": 2,
+        "false_positives": 5,
+        "precision": 0.2857,
+        "recall": 1.0
+      },
+      {
+        "id": "g03",
+        "predicted": 16,
+        "gold": 3,
+        "false_positives": 13,
+        "precision": 0.1875,
+        "recall": 1.0
+      },
+      {
+        "id": "g04",
+        "predicted": 17,
+        "gold": 3,
+        "false_positives": 14,
+        "precision": 0.1765,
+        "recall": 1.0
+      },
+      {
+        "id": "g05",
+        "predicted": 5,
+        "gold": 3,
+        "false_positives": 3,
+        "precision": 0.4,
+        "recall": 0.6667
+      },
+      {
+        "id": "g06",
+        "predicted": 7,
+        "gold": 3,
+        "false_positives": 4,
+        "precision": 0.4286,
+        "recall": 1.0
+      },
+      {
+        "id": "g07",
+        "predicted": 7,
+        "gold": 2,
+        "false_positives": 5,
+        "precision": 0.2857,
+        "recall": 1.0
+      },
+      {
+        "id": "g08",
+        "predicted": 7,
+        "gold": 2,
+        "false_positives": 6,
+        "precision": 0.1429,
+        "recall": 0.5
+      },
+      {
+        "id": "g09",
+        "predicted": 2,
+        "gold": 2,
+        "false_positives": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "g10",
+        "predicted": 12,
+        "gold": 2,
+        "false_positives": 11,
+        "precision": 0.0833,
+        "recall": 0.5
+      },
+      {
+        "id": "g11",
+        "predicted": 8,
+        "gold": 2,
+        "false_positives": 6,
+        "precision": 0.25,
+        "recall": 1.0
+      },
+      {
+        "id": "g12",
+        "predicted": 17,
+        "gold": 2,
+        "false_positives": 15,
+        "precision": 0.1176,
+        "recall": 1.0
+      },
+      {
+        "id": "g13",
+        "predicted": 17,
+        "gold": 2,
+        "false_positives": 15,
+        "precision": 0.1176,
+        "recall": 1.0
+      },
+      {
+        "id": "g14",
+        "predicted": 12,
+        "gold": 1,
+        "false_positives": 12,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "g15",
+        "predicted": 17,
+        "gold": 1,
+        "false_positives": 17,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "g16",
+        "predicted": 7,
+        "gold": 1,
+        "false_positives": 7,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "g17",
+        "predicted": 2,
+        "gold": 0,
+        "false_positives": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "g18",
+        "predicted": 2,
+        "gold": 0,
+        "false_positives": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    ]
+  },
+  "methodology": [
+    "V1 false-positive edges were audited on the same 18 reviewed cases.",
+    "Predicted edges must be documented graph relationships supported by extracted signals.",
+    "Each predicted edge records relationship type, evidence source, supporting text and confidence.",
+    "A typology is kept only when an anchoring signal relationship is present.",
+    "Citation edges are emitted only under the development-selected citation policy.",
+    "Action, authority and escalation schema neighbours are treated as inferred and are not scored as predicted case edges.",
+    "Documented investigation edges are scored separately from inferred identifier clues.",
+    "Shared phone, UPI or email identifiers do not create SAME_AS or AFFILIATED_WITH edges.",
+    "The confidence threshold and citation policy are selected on development cases only.",
+    "Holdout cases g11-g18 are scored once after selection against the original reviewed gold_edges."
+  ],
+  "relationship_catalog": {
+    "documented": [
+      "INDICATES",
+      "PAYMENT_RAIL",
+      "CHANNELS",
+      "LURES_WITH",
+      "MONETIZES",
+      "EXPLOITS",
+      "OBFUSCATES",
+      "PRESSURE_TACTIC",
+      "CITES"
+    ],
+    "inferred_clues": [
+      "CONTACT_CASE_ASSOCIATION"
+    ],
+    "forbidden_without_independent_evidence": [
+      "SAME_AS",
+      "AFFILIATED_WITH",
+      "SAME_ENTITY"
+    ],
+    "note": "This research graph is a signal-typology-advisory graph. Employer-recruiter affiliation and vacancy-employer association are not inferred from shared identifiers."
+  },
+  "split": {
+    "development": [
+      "g01",
+      "g02",
+      "g03",
+      "g04",
+      "g05",
+      "g06",
+      "g07",
+      "g08",
+      "g09",
+      "g10"
+    ],
+    "holdout": [
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g16",
+      "g17",
+      "g18"
+    ],
+    "note": "The 18 reviewed cases do not carry campaign IDs. The holdout is case-separated and untouched after development selection. It is not independent campaign adjudication."
+  },
+  "acceptance_target": {
+    "holdout_edge_precision_min": 0.5,
+    "holdout_edge_recall_min": 0.45,
+    "note": "Project acceptance target, not an industry benchmark."
+  },
+  "graph_nodes": 64,
+  "graph_edges": 80,
+  "development_threshold_search": [
+    {
+      "min_confidence": 0.5,
+      "anchor_only": true,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.5012,
+      "edge_recall": 1.0,
+      "edge_f1": 0.6502
+    },
+    {
+      "min_confidence": 0.65,
+      "anchor_only": true,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.44,
+      "edge_recall": 0.6667,
+      "edge_f1": 0.5052
+    },
+    {
+      "min_confidence": 0.8,
+      "anchor_only": true,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.2567,
+      "edge_recall": 0.4667,
+      "edge_f1": 0.3205
+    },
+    {
+      "min_confidence": 0.9,
+      "anchor_only": true,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.2567,
+      "edge_recall": 0.4667,
+      "edge_f1": 0.3205
+    },
+    {
+      "min_confidence": 0.5,
+      "anchor_only": true,
+      "cites_policy": "primary",
+      "edge_precision": 0.5908,
+      "edge_recall": 0.9,
+      "edge_f1": 0.6867
+    },
+    {
+      "min_confidence": 0.65,
+      "anchor_only": true,
+      "cites_policy": "primary",
+      "edge_precision": 0.5167,
+      "edge_recall": 0.6167,
+      "edge_f1": 0.5383
+    },
+    {
+      "min_confidence": 0.8,
+      "anchor_only": true,
+      "cites_policy": "primary",
+      "edge_precision": 0.3167,
+      "edge_recall": 0.4167,
+      "edge_f1": 0.3383
+    },
+    {
+      "min_confidence": 0.9,
+      "anchor_only": true,
+      "cites_policy": "primary",
+      "edge_precision": 0.3167,
+      "edge_recall": 0.4167,
+      "edge_f1": 0.3383
+    },
+    {
+      "min_confidence": 0.5,
+      "anchor_only": true,
+      "cites_policy": "primary_retrieved",
+      "edge_precision": 0.6325,
+      "edge_recall": 0.9,
+      "edge_f1": 0.7229
+    },
+    {
+      "min_confidence": 0.65,
+      "anchor_only": true,
+      "cites_policy": "primary_retrieved",
+      "edge_precision": 0.5533,
+      "edge_recall": 0.6167,
+      "edge_f1": 0.5686
+    },
+    {
+      "min_confidence": 0.8,
+      "anchor_only": true,
+      "cites_policy": "primary_retrieved",
+      "edge_precision": 0.3533,
+      "edge_recall": 0.4167,
+      "edge_f1": 0.3686
+    },
+    {
+      "min_confidence": 0.9,
+      "anchor_only": true,
+      "cites_policy": "primary_retrieved",
+      "edge_precision": 0.3533,
+      "edge_recall": 0.4167,
+      "edge_f1": 0.3686
+    },
+    {
+      "min_confidence": 0.5,
+      "anchor_only": true,
+      "cites_policy": "none",
+      "edge_precision": 0.6933,
+      "edge_recall": 0.6833,
+      "edge_f1": 0.659
+    },
+    {
+      "min_confidence": 0.65,
+      "anchor_only": true,
+      "cites_policy": "none",
+      "edge_precision": 0.5917,
+      "edge_recall": 0.4667,
+      "edge_f1": 0.49
+    },
+    {
+      "min_confidence": 0.8,
+      "anchor_only": true,
+      "cites_policy": "none",
+      "edge_precision": 0.3917,
+      "edge_recall": 0.3333,
+      "edge_f1": 0.33
+    },
+    {
+      "min_confidence": 0.9,
+      "anchor_only": true,
+      "cites_policy": "none",
+      "edge_precision": 0.3917,
+      "edge_recall": 0.3333,
+      "edge_f1": 0.33
+    },
+    {
+      "min_confidence": 0.5,
+      "anchor_only": false,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.4201,
+      "edge_recall": 1.0,
+      "edge_f1": 0.5747
+    },
+    {
+      "min_confidence": 0.65,
+      "anchor_only": false,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.4422,
+      "edge_recall": 0.8,
+      "edge_f1": 0.5354
+    },
+    {
+      "min_confidence": 0.8,
+      "anchor_only": false,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.2706,
+      "edge_recall": 0.6,
+      "edge_f1": 0.368
+    },
+    {
+      "min_confidence": 0.9,
+      "anchor_only": false,
+      "cites_policy": "retrieved",
+      "edge_precision": 0.2706,
+      "edge_recall": 0.6,
+      "edge_f1": 0.368
+    }
+  ],
+  "selected_min_confidence": 0.5,
+  "selected_policy": {
+    "anchor_only": true,
+    "cites_policy": "primary_retrieved"
+  },
+  "development": {
+    "case_count": 10,
+    "edge_precision": 0.6325,
+    "edge_recall": 0.9,
+    "edge_f1": 0.7229,
+    "relationship_types": {
+      "CHANNELS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CITES": {
+        "precision": 0.537,
+        "recall": 0.6667,
+        "f1": 0.5741
+      },
+      "EXPLOITS": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "INDICATES": {
+        "precision": 0.6583,
+        "recall": 0.9,
+        "f1": 0.7233
+      },
+      "LURES_WITH": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "MONETIZES": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "OBFUSCATES": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "PAYMENT_RAIL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PRESSURE_TACTIC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "false_positive_edges": [
+      {
+        "edge": "typ:advance_fee|src:ncs_no_fee_recruitment|CITES",
+        "count": 2
+      },
+      {
+        "edge": "typ:identity_theft|src:certin_identity_document_safety|CITES",
+        "count": 2
+      },
+      {
+        "edge": "sig:identity_document_request|typ:identity_theft|INDICATES",
+        "count": 2
+      },
+      {
+        "edge": "sig:fee_request|typ:advance_fee|INDICATES",
+        "count": 2
+      },
+      {
+        "edge": "typ:credential_harvesting|src:rbi_otp_credential_advisory|CITES",
+        "count": 2
+      },
+      {
+        "edge": "sig:unrealistic_pay|typ:task_job_scam|LURES_WITH",
+        "count": 1
+      },
+      {
+        "edge": "sig:urgency_pressure|typ:task_job_scam|PRESSURE_TACTIC",
+        "count": 1
+      },
+      {
+        "edge": "sig:government_id_request|typ:credential_harvesting|EXPLOITS",
+        "count": 1
+      },
+      {
+        "edge": "sig:reshipping|typ:money_mule|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "sig:campus_internship_scam|typ:campus_internship|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "sig:qr_present|typ:domain_impersonation|OBFUSCATES",
+        "count": 1
+      },
+      {
+        "edge": "sig:secret_request|typ:credential_harvesting|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "sig:credential_theft|typ:credential_harvesting|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "typ:domain_impersonation|src:certin_domain_impersonation|CITES",
+        "count": 1
+      }
+    ],
+    "retrieval_comparison": {
+      "hybrid": {
+        "recall_at_5": 0.85,
+        "mrr": 0.85,
+        "p50_latency_ms": 1.81,
+        "p95_latency_ms": 3.41
+      },
+      "graph_only": {
+        "recall_at_5": 0.55,
+        "mrr": 0.8,
+        "p50_latency_ms": 0.0,
+        "p95_latency_ms": 0.01
+      },
+      "hybrid_graph": {
+        "recall_at_5": 0.85,
+        "mrr": 0.9,
+        "p50_latency_ms": 1.73,
+        "p95_latency_ms": 3.99
+      }
+    }
+  },
+  "holdout": {
+    "case_count": 8,
+    "edge_precision": 0.5292,
+    "edge_recall": 0.75,
+    "edge_f1": 0.5821,
+    "relationship_types": {
+      "CITES": {
+        "precision": 0.25,
+        "recall": 0.3333,
+        "f1": 0.2778
+      },
+      "EXPLOITS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "INDICATES": {
+        "precision": 0.4722,
+        "recall": 0.6667,
+        "f1": 0.5278
+      },
+      "LURES_WITH": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MONETIZES": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "false_positive_edges": [
+      {
+        "edge": "typ:task_job_scam|src:i4c_task_job_scam|CITES",
+        "count": 2
+      },
+      {
+        "edge": "sig:fee_request|typ:advance_fee|INDICATES",
+        "count": 2
+      },
+      {
+        "edge": "typ:advance_fee|src:ncs_no_fee_recruitment|CITES",
+        "count": 2
+      },
+      {
+        "edge": "sig:fee_request|typ:overseas_visa_scam|MONETIZES",
+        "count": 1
+      },
+      {
+        "edge": "sig:overseas_offer|typ:overseas_visa_scam|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "typ:identity_theft|src:certin_identity_document_safety|CITES",
+        "count": 1
+      },
+      {
+        "edge": "sig:identity_document_request|typ:identity_theft|INDICATES",
+        "count": 1
+      },
+      {
+        "edge": "sig:government_id_request|typ:credential_harvesting|EXPLOITS",
+        "count": 1
+      },
+      {
+        "edge": "typ:overseas_visa_scam|src:mea_emigrate_overseas|CITES",
+        "count": 1
+      },
+      {
+        "edge": "sig:task_scam_signal|typ:task_job_scam|INDICATES",
+        "count": 1
+      }
+    ],
+    "retrieval_comparison": {
+      "hybrid": {
+        "recall_at_5": 0.8125,
+        "mrr": 0.6875,
+        "p50_latency_ms": 1.64,
+        "p95_latency_ms": 2.54
+      },
+      "graph_only": {
+        "recall_at_5": 0.5,
+        "mrr": 0.5625,
+        "p50_latency_ms": 0.0,
+        "p95_latency_ms": 0.0
+      },
+      "hybrid_graph": {
+        "recall_at_5": 0.8125,
+        "mrr": 0.7292,
+        "p50_latency_ms": 1.76,
+        "p95_latency_ms": 3.69
+      }
+    }
+  },
+  "holdout_meets_acceptance_target": true,
+  "limitations": [
+    "This remains a signal-typology-advisory graph, not a live employer identity graph.",
+    "Reviewed gold edges are sparse. Extra schema-valid actions are not treated as reviewed case relationships.",
+    "Holdout cases are case-separated research cases, not independent real-world adjudication.",
+    "Detector V1 was not changed."
+  ]
+}

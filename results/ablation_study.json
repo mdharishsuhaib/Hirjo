@@ -1,0 +1,231 @@
+{
+  "classifiers": {
+    "rules_only": {
+      "arm": "rules_only",
+      "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+      "threshold": 0.5,
+      "validation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.48608051271780495,
+        "average_precision": 0.05416991426344505,
+        "prevalence": 0.05416991426344505,
+        "review_fraction": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2427,
+        "fn": 139,
+        "batch_seconds": 1.237
+      },
+      "test": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.48695652173913045,
+        "average_precision": 0.05084745762711865,
+        "prevalence": 0.05084745762711865,
+        "review_fraction": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2464,
+        "fn": 132,
+        "batch_seconds": 0.775
+      }
+    },
+    "unigram": {
+      "arm": "unigram",
+      "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+      "seed": 42,
+      "fit_and_save_seconds": 6.354,
+      "threshold": 0.49810457708877776,
+      "validation": {
+        "precision": 0.5561797752808989,
+        "recall": 0.7122302158273381,
+        "macro_f1": 0.799945622086605,
+        "average_precision": 0.620378950765644,
+        "prevalence": 0.05416991426344505,
+        "review_fraction": 0.06936866718628215,
+        "tp": 99,
+        "fp": 79,
+        "tn": 2348,
+        "fn": 40,
+        "batch_seconds": 0.914
+      },
+      "test": {
+        "precision": 0.5,
+        "recall": 0.5833333333333334,
+        "macro_f1": 0.755777854432563,
+        "average_precision": 0.6189547276666024,
+        "prevalence": 0.05084745762711865,
+        "review_fraction": 0.059322033898305086,
+        "tp": 77,
+        "fp": 77,
+        "tn": 2387,
+        "fn": 55,
+        "batch_seconds": 0.634
+      },
+      "peak_working_set_mib": 239.3
+    },
+    "bigram": {
+      "arm": "bigram",
+      "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+      "seed": 42,
+      "fit_and_save_seconds": 18.432,
+      "threshold": 0.4843473482364617,
+      "validation": {
+        "precision": 0.6339869281045751,
+        "recall": 0.697841726618705,
+        "macro_f1": 0.822067813879769,
+        "average_precision": 0.6857407527276389,
+        "prevalence": 0.05416991426344505,
+        "review_fraction": 0.05962587685113016,
+        "tp": 97,
+        "fp": 56,
+        "tn": 2371,
+        "fn": 42,
+        "batch_seconds": 3.122
+      },
+      "test": {
+        "precision": 0.6083333333333333,
+        "recall": 0.553030303030303,
+        "macro_f1": 0.7789537947432685,
+        "average_precision": 0.6156854995098134,
+        "prevalence": 0.05084745762711865,
+        "review_fraction": 0.046224961479198766,
+        "tp": 73,
+        "fp": 47,
+        "tn": 2417,
+        "fn": 59,
+        "batch_seconds": 1.526
+      },
+      "peak_working_set_mib": 379.9
+    },
+    "bert": {
+      "arm": "bert",
+      "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+      "seed": 42,
+      "checkpoint": "google/bert_uncased_L-2_H-128_A-2",
+      "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "fit_and_save_seconds": 84.699,
+      "threshold": 0.7843061089515686,
+      "validation": {
+        "precision": 0.28125,
+        "recall": 0.45323741007194246,
+        "macro_f1": 0.6487057424932718,
+        "average_precision": 0.2758122564761887,
+        "prevalence": 0.05416991426344505,
+        "review_fraction": 0.08729540140296181,
+        "tp": 63,
+        "fp": 161,
+        "tn": 2266,
+        "fn": 76,
+        "batch_seconds": 7.859
+      },
+      "test": {
+        "precision": 0.22727272727272727,
+        "recall": 0.3787878787878788,
+        "macro_f1": 0.6160123966942149,
+        "average_precision": 0.26410997675034437,
+        "prevalence": 0.05084745762711865,
+        "review_fraction": 0.0847457627118644,
+        "tp": 50,
+        "fp": 170,
+        "tn": 2294,
+        "fn": 82,
+        "batch_seconds": 14.829
+      },
+      "peak_working_set_mib": 499.3
+    },
+    "bert_tuned": {
+      "arm": "bert_tuned",
+      "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+      "seed": 42,
+      "checkpoint": "google/bert_uncased_L-2_H-128_A-2",
+      "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "fit_and_save_seconds": 1148.507,
+      "threshold": 0.9033826589584351,
+      "validation": {
+        "precision": 0.6194690265486725,
+        "recall": 0.5035971223021583,
+        "macro_f1": 0.7663023679417122,
+        "average_precision": 0.5388411569184641,
+        "prevalence": 0.05416991426344505,
+        "review_fraction": 0.04403741231488698,
+        "tp": 70,
+        "fp": 43,
+        "tn": 2384,
+        "fn": 69,
+        "batch_seconds": 24.276
+      },
+      "test": {
+        "precision": 0.5625,
+        "recall": 0.5454545454545454,
+        "macro_f1": 0.7651631418054776,
+        "average_precision": 0.5891570942681816,
+        "prevalence": 0.05084745762711865,
+        "review_fraction": 0.04930662557781202,
+        "tp": 72,
+        "fp": 56,
+        "tn": 2408,
+        "fn": 60,
+        "batch_seconds": 25.648
+      },
+      "peak_working_set_mib": 815.6
+    }
+  },
+  "ablation": {
+    "eval_queries": 16,
+    "top_k": 3,
+    "retrieval_ablation": {
+      "sparse": {
+        "num_queries": 16,
+        "recall_at_3": 0.6458,
+        "mrr": 0.9375,
+        "ndcg_at_3": 0.7168,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "typology_recall": 0.0,
+        "p50_latency_ms": 1.64,
+        "p95_latency_ms": 106.12
+      },
+      "dense": {
+        "num_queries": 16,
+        "recall_at_3": 0.5833,
+        "mrr": 0.8438,
+        "ndcg_at_3": 0.6435,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "typology_recall": 0.0,
+        "p50_latency_ms": 1.84,
+        "p95_latency_ms": 4.58
+      },
+      "hybrid": {
+        "num_queries": 16,
+        "recall_at_3": 0.6042,
+        "mrr": 0.875,
+        "ndcg_at_3": 0.6767,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "typology_recall": 0.0,
+        "p50_latency_ms": 1.86,
+        "p95_latency_ms": 4.33
+      },
+      "hybrid_graph": {
+        "num_queries": 16,
+        "recall_at_3": 0.6667,
+        "mrr": 0.8646,
+        "ndcg_at_3": 0.6983,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "typology_recall": 0.9286,
+        "p50_latency_ms": 7.81,
+        "p95_latency_ms": 12.94
+      }
+    },
+    "scenario_rule_triage": {
+      "tp": 5,
+      "fp": 2,
+      "tn": 8,
+      "fn": 1
+    }
+  }
+}

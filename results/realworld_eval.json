@@ -1,0 +1,14 @@
+{
+  "status": "collected_pending_review",
+  "case_count": 0,
+  "collected_count": 16,
+  "pending_review_count": 16,
+  "awaiting_adjudication_count": 0,
+  "campaign_count": 0,
+  "metrics": null,
+  "separate_from_synthetic_benchmark": true,
+  "synthetic_only": false,
+  "note": "Public cases have been collected and are waiting for two independent reviewer labels. Real-world performance has not been measured. Do not report synthetic metrics as real-world performance.",
+  "signal_note": "Real-world metrics are reported separately from the synthetic benchmark. A SUSPICIOUS signal is not a confirmed scam finding.",
+  "sample_size_note": "16 collected cases are a starting sample only. They cannot support broad real-world performance claims."
+}

@@ -1,0 +1,7 @@
+{
+  "status": "not_collected",
+  "synthetic_only": false,
+  "separate_from_synthetic_benchmark": true,
+  "note": "Collected public cases are waiting in evidence_inbox.json for two independent reviewer labels. The scored real-world corpus is empty. Do not report synthetic metrics as real-world performance.",
+  "cases": []
+}

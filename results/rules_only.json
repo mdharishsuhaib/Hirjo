@@ -1,0 +1,31 @@
+{
+  "arm": "rules_only",
+  "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+  "threshold": 0.5,
+  "validation": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "macro_f1": 0.48608051271780495,
+    "average_precision": 0.05416991426344505,
+    "prevalence": 0.05416991426344505,
+    "review_fraction": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "tn": 2427,
+    "fn": 139,
+    "batch_seconds": 1.237
+  },
+  "test": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "macro_f1": 0.48695652173913045,
+    "average_precision": 0.05084745762711865,
+    "prevalence": 0.05084745762711865,
+    "review_fraction": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "tn": 2464,
+    "fn": 132,
+    "batch_seconds": 0.775
+  }
+}

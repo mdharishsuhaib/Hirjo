@@ -1,0 +1,18 @@
+{
+  "detector_v1": "historical_baseline",
+  "detector_v2": "development",
+  "holdout_used_for_tuning": false,
+  "development": {
+    "size": 800,
+    "v1_v2_disagreements": [],
+    "agreement": true,
+    "unsafe_v2_outcomes": 0
+  },
+  "holdout": {
+    "size": 200,
+    "v1_v2_disagreements": [],
+    "agreement": true,
+    "unsafe_v2_outcomes": 0
+  },
+  "note": "V2 currently preserves V1 classification decisions. The 200-case holdout is reported separately and is not a tuning dataset. Synthetic agreement is not real-world performance."
+}

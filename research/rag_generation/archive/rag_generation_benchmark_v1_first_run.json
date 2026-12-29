@@ -1,0 +1,25 @@
+{
+  "benchmark": "rag_generation_v1",
+  "model": "google/flan-t5-small",
+  "live_checker_unchanged": true,
+  "answerable_questions": 50,
+  "abstention_questions": 6,
+  "answer_correctness": 0.02,
+  "answer_completeness": 0.03,
+  "faithfulness": 0.26,
+  "citation_precision": 0.58,
+  "citation_coverage": 0.58,
+  "gold_source_cited": 0.06,
+  "abstention_accuracy": 0.0,
+  "p50_latency_ms": 1043.5,
+  "p95_latency_ms": 4611.25,
+  "human_review": {
+    "status": "pending",
+    "note": "Independent human scoring of generated answers has not been completed. Automatic rubric scores are not a substitute for human review."
+  },
+  "limitations": [
+    "Automatic scoring checks required facts, citations and lexical support. It is not human adjudication.",
+    "flan-t5-small is a local research generator, not the live Hirjo checker.",
+    "These results do not measure real-world fraud-detection accuracy."
+  ]
+}

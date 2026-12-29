@@ -1,0 +1,84 @@
+{
+  "benchmark": "rag_cost_v1",
+  "paid_api_cost_usd": 0.0,
+  "billed_infrastructure_usd": 0.0,
+  "billed_infrastructure_note": "Hirjo is running locally. There is no hosting, database or network invoice. This is not a claim that compute is free.",
+  "gpu": {
+    "available": false,
+    "device_name": null,
+    "gpu_seconds": 0.0,
+    "peak_gpu_memory_mib": null,
+    "note": "CUDA is not available to the local PyTorch build. Generation ran on CPU."
+  },
+  "indexing": {
+    "cpu_seconds": 0.125,
+    "wall_seconds": 0.059,
+    "energy": {
+      "estimated_kwh": 5.2e-07,
+      "estimated_inr": 4e-06,
+      "estimated_usd": 5e-08,
+      "method": "estimated",
+      "assumptions": {
+        "cpu_watts": 15.0,
+        "inr_per_kwh": 8.0,
+        "inr_per_usd": 85.0,
+        "note": "Energy is estimated from process CPU time and assumed laptop power draw. It is not a wall-meter measurement."
+      }
+    },
+    "cpu_timer_note": "Windows process CPU time can report 0.0 for work shorter than the timer resolution. Wall time is recorded separately. If CPU time is 0, energy uses wall time as a labelled fallback."
+  },
+  "extractive_rag": {
+    "query_count": 50,
+    "cpu_seconds": 0.5312,
+    "wall_seconds": 0.1586,
+    "mean_cpu_percent_sample": 297.63,
+    "peak_rss_mib": 450.0,
+    "p50_latency_ms": 2.81,
+    "p95_latency_ms": 4.83,
+    "energy": {
+      "estimated_kwh": 2.21e-06,
+      "estimated_inr": 1.8e-05,
+      "estimated_usd": 2.1e-07,
+      "method": "estimated",
+      "assumptions": {
+        "cpu_watts": 15.0,
+        "inr_per_kwh": 8.0,
+        "inr_per_usd": 85.0,
+        "note": "Energy is estimated from process CPU time and assumed laptop power draw. It is not a wall-meter measurement."
+      }
+    }
+  },
+  "generative_rag": {
+    "attempted": true,
+    "available": true,
+    "model": "google/flan-t5-small",
+    "model_load_cpu_seconds": 8.1719,
+    "model_load_wall_seconds": 12.6707,
+    "query_count": 50,
+    "cpu_seconds": 123.6719,
+    "wall_seconds": 69.0911,
+    "peak_rss_mib": 737.8,
+    "p50_latency_ms": 1251.64,
+    "p95_latency_ms": 2584.71,
+    "energy": {
+      "estimated_kwh": 0.0005153,
+      "estimated_inr": 0.004122,
+      "estimated_usd": 4.85e-05,
+      "method": "estimated",
+      "assumptions": {
+        "cpu_watts": 15.0,
+        "inr_per_kwh": 8.0,
+        "inr_per_usd": 85.0,
+        "note": "Energy is estimated from process CPU time and assumed laptop power draw. It is not a wall-meter measurement."
+      }
+    }
+  },
+  "estimated_local_compute": {
+    "indexing_plus_extractive_usd": 2.6e-07,
+    "indexing_plus_extractive_inr": 2.2e-05,
+    "generation_inr": 0.004122,
+    "generation_usd": 4.85e-05,
+    "note": "These figures are labelled electricity estimates, not invoices. paid_api_cost_usd is 0 because no paid API was called."
+  },
+  "reporting_rule": "Report paid_api_cost separately from estimated compute and infrastructure cost. Do not describe the system as zero total cost."
+}

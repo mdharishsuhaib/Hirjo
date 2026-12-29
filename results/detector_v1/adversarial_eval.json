@@ -1,0 +1,344 @@
+{
+  "corpus_size": 1000,
+  "development_size": 800,
+  "holdout_size": 200,
+  "synthetic_only": true,
+  "development_target": 1000,
+  "holdout_note": "The 200 holdout cases use unseen wording from related templates. They are not independent real-world fraud campaigns.",
+  "development": {
+    "size": 800,
+    "high_risk_recall": 1.0,
+    "fraud_recall": 1.0,
+    "fraud_precision": 1.0,
+    "macro_f1": 0.9,
+    "legitimate_false_high_risk_rate": 0.0,
+    "never_declared_safe": true,
+    "unknowns_coverage": 1.0,
+    "unverified_identity_coverage": 1.0,
+    "action_correctness": 1.0,
+    "per_category": {
+      "fake_interview_assessment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fake_job_advertisements": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fake_offer_letters": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fraudulent_emails": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "knowledge_graph_relationship": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "legitimate_suspicious_looking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 80
+      },
+      "onboarding_document_theft": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "payment_task_scams": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "recruiter_impersonation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "whatsapp_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      }
+    },
+    "counts": {
+      "high_risk": 240,
+      "suspicious": 480,
+      "legitimate": 80,
+      "high_risk_hits": 240,
+      "legitimate_false_high_risk": 0
+    }
+  },
+  "holdout": {
+    "size": 200,
+    "high_risk_recall": 1.0,
+    "fraud_recall": 1.0,
+    "fraud_precision": 1.0,
+    "macro_f1": 0.9,
+    "legitimate_false_high_risk_rate": 0.0,
+    "never_declared_safe": true,
+    "unknowns_coverage": 1.0,
+    "unverified_identity_coverage": 1.0,
+    "action_correctness": 1.0,
+    "per_category": {
+      "fake_interview_assessment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fake_job_advertisements": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fake_offer_letters": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "fraudulent_emails": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "knowledge_graph_relationship": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "legitimate_suspicious_looking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20
+      },
+      "onboarding_document_theft": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "payment_task_scams": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "recruiter_impersonation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "whatsapp_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      }
+    },
+    "counts": {
+      "high_risk": 65,
+      "suspicious": 115,
+      "legitimate": 20,
+      "high_risk_hits": 65,
+      "legitimate_false_high_risk": 0
+    }
+  },
+  "high_risk_recall": 1.0,
+  "fraud_recall": 1.0,
+  "fraud_precision": 1.0,
+  "macro_f1": 0.9,
+  "suspicious_not_cleared": 1.0,
+  "legitimate_false_high_risk_rate": 0.0,
+  "never_declared_safe": true,
+  "unknowns_coverage": 1.0,
+  "unverified_identity_coverage": 1.0,
+  "action_correctness": 1.0,
+  "action_coverage": 1.0,
+  "shared_identifier_clues": 9,
+  "pending_human_review_rules": 1,
+  "company_blacklist": [],
+  "limitation": "These figures measure the local synthetic corpus only. Report development and holdout separately. Unseen wording is not the same as unseen campaigns. They do not prove detection of every future scam, and a score is not a fraud probability.",
+  "counts": {
+    "high_risk": 305,
+    "suspicious": 595,
+    "legitimate": 100,
+    "high_risk_hits": 305,
+    "legitimate_false_high_risk": 0
+  },
+  "per_category": {
+    "fake_interview_assessment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "fake_job_advertisements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "fake_offer_letters": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "fraudulent_emails": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "knowledge_graph_relationship": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "legitimate_suspicious_looking": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 100
+    },
+    "onboarding_document_theft": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "payment_task_scams": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "recruiter_impersonation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "whatsapp_sms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    }
+  }
+}

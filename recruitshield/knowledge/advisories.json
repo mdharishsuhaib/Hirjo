@@ -1,0 +1,142 @@
+[
+  {
+    "doc_id": "i4c_1930_golden_hour",
+    "title": "National Cyber Crime Reporting Portal & Helpline 1930 — Golden Hour Response",
+    "authority": "Indian Cyber Crime Coordination Centre (I4C), Ministry of Home Affairs",
+    "category": "reporting",
+    "url": "https://cybercrime.gov.in/",
+    "signals": ["fee_request", "upi_handle_present", "advance_fee_scam", "financial_loss"],
+    "excerpt": "For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in.",
+    "action_bullet": "If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in."
+  },
+  {
+    "doc_id": "i4c_ncrp_evidence_checklist",
+    "title": "NCRP Evidence Preservation Guidance for Recruitment Fraud",
+    "authority": "I4C Citizen Cyber Hygiene Guidance",
+    "category": "reporting",
+    "url": "https://i4c.mha.gov.in/ncrp.aspx",
+    "signals": ["fee_request", "secret_request", "off_platform_messaging_link", "impersonation_signal"],
+    "excerpt": "Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails.",
+    "action_bullet": "Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact."
+  },
+  {
+    "doc_id": "npci_upi_pin_safety",
+    "title": "UPI Safety Guidelines — PIN & Collect Request Rules",
+    "authority": "National Payments Corporation of India (NPCI)",
+    "category": "payment_safety",
+    "url": "https://www.npci.org.in/what-we-do/upi/product-overview",
+    "signals": ["secret_request", "upi_handle_present", "fee_request", "qr_collect_scam"],
+    "excerpt": "A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it.",
+    "action_bullet": "Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit."
+  },
+  {
+    "doc_id": "rbi_otp_credential_advisory",
+    "title": "Reserve Bank of India Advisory on OTP, Password & KYC Sharing",
+    "authority": "Reserve Bank of India (RBI Kehta Hai)",
+    "category": "credential_safety",
+    "url": "https://www.rbi.org.in/",
+    "signals": ["secret_request", "identity_harvesting", "kyc_phishing"],
+    "excerpt": "Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation.",
+    "action_bullet": "Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening."
+  },
+  {
+    "doc_id": "ncs_no_fee_recruitment",
+    "title": "National Career Service Advisory on Fake Recruitment Fees",
+    "authority": "Ministry of Labour & Employment (NCS)",
+    "category": "verification",
+    "url": "https://www.ncs.gov.in/",
+    "signals": ["fee_request", "advance_fee_scam", "refundable_deposit_claim"],
+    "excerpt": "Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic.",
+    "action_bullet": "Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator."
+  },
+  {
+    "doc_id": "mea_emigrate_overseas",
+    "title": "eMigrate Overseas Job & Recruiting Agent Verification",
+    "authority": "Ministry of External Affairs (MEA), Protector of Emigrants",
+    "category": "overseas",
+    "url": "https://emigrate.gov.in/",
+    "signals": ["overseas_offer", "fee_request", "visa_processing_fee"],
+    "excerpt": "Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa.",
+    "action_bullet": "Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies."
+  },
+  {
+    "doc_id": "dot_chakshu_sancharsaathi",
+    "title": "Chakshu Portal — Reporting Suspected Fraud Communications",
+    "authority": "Department of Telecommunications (DoT), Sanchar Saathi",
+    "category": "reporting",
+    "url": "https://sancharsaathi.gov.in/sfc/",
+    "signals": ["off_platform_messaging_link", "task_scam_signal", "free_webmail_contact"],
+    "excerpt": "Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines.",
+    "action_bullet": "Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns."
+  },
+  {
+    "doc_id": "aicte_internship_safety",
+    "title": "AICTE & Campus Placement Guidelines on Paid Internship Scams",
+    "authority": "All India Council for Technical Education (AICTE)",
+    "category": "campus_internship",
+    "url": "https://internship.aicte-india.org/",
+    "signals": ["fee_request", "campus_internship_scam", "training_fee_demand"],
+    "excerpt": "Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers.",
+    "action_bullet": "Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits."
+  },
+  {
+    "doc_id": "certin_domain_impersonation",
+    "title": "CERT-In Guidance on Recruiter Domain Spoofing & Free Webmail",
+    "authority": "Indian Computer Emergency Response Team (CERT-In)",
+    "category": "domain_impersonation",
+    "url": "https://www.cert-in.org.in/",
+    "signals": ["free_webmail_contact", "url_shortener_link", "impersonation_signal"],
+    "excerpt": "Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links.",
+    "action_bullet": "Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization."
+  },
+  {
+    "doc_id": "i4c_task_job_scam",
+    "title": "I4C Public Advisory on Part-Time Telegram/WhatsApp Task Job Scams",
+    "authority": "Indian Cyber Crime Coordination Centre (I4C)",
+    "category": "task_scam",
+    "url": "https://cybercrime.gov.in/",
+    "signals": ["off_platform_messaging_link", "task_scam_signal", "urgency_pressure", "unrealistic_pay"],
+    "excerpt": "Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked.",
+    "action_bullet": "Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings."
+  },
+  {
+    "doc_id": "mca_company_verification",
+    "title": "Corporate Identity Verification via MCA & Official Registries",
+    "authority": "Ministry of Corporate Affairs (MCA)",
+    "category": "verification",
+    "url": "https://www.mca.gov.in/",
+    "signals": ["impersonation_signal", "custom_domain_email", "external_web_link"],
+    "excerpt": "A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard.",
+    "action_bullet": "Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact."
+  },
+  {
+    "doc_id": "certin_identity_document_safety",
+    "title": "Minimizing Identity & KYC Exposure During Early Screening",
+    "authority": "CERT-In & Cyber Swachhta Kendra",
+    "category": "credential_safety",
+    "url": "https://www.csk.gov.in/",
+    "signals": ["identity_harvesting", "government_id_request", "secret_request"],
+    "excerpt": "Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards.",
+    "action_bullet": "Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews."
+  },
+  {
+    "doc_id": "emscad_linguistic_patterns",
+    "title": "Empirical Patterns in Historical Fraudulent Job Postings (EMSCAD)",
+    "authority": "Vidros et al. (2017) & Hirjo Benchmark Analysis",
+    "category": "verification",
+    "url": "https://doi.org/10.3390/fi9010006",
+    "signals": ["unrealistic_pay", "urgency_pressure", "vague_description", "statistical_flag"],
+    "excerpt": "Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone.",
+    "action_bullet": "Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification."
+  },
+  {
+    "doc_id": "dpdp_privacy_minimization",
+    "title": "Data Minimization & Local-First Inspection Principle",
+    "authority": "Hirjo Privacy Architecture",
+    "category": "credential_safety",
+    "url": "https://www.meity.gov.in/",
+    "signals": ["privacy_redaction", "secret_request"],
+    "excerpt": "Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages.",
+    "action_bullet": "Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages."
+  }
+]

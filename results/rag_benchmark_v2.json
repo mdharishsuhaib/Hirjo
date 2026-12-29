@@ -1,0 +1,106 @@
+{
+  "benchmark": "rag_v2",
+  "query_count": 50,
+  "top_k": 5,
+  "answer_scoring": "Extractive accuracy: a gold source must appear in the top-k results, citations must resolve, and required facts from the reviewed reference must appear in retrieved excerpts or grounded guidance. This is not LLM answer grading.",
+  "dense_retrieval_note": "Default dense retrieval uses FAISS over SVD-projected character n-grams. It is not neural embedding retrieval.",
+  "neural_retrieval_note": "dense_neural, hybrid_neural and hybrid_neural_graph use mean-pooled google/bert_uncased_L-2_H-128_A-2 embeddings in FAISS. The live checker still uses extractive hybrid_graph retrieval.",
+  "retrieval_ablation": {
+    "sparse": {
+      "num_queries": 50,
+      "recall_at_5": 0.97,
+      "mrr": 0.96,
+      "ndcg_at_5": 0.9532,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.96,
+      "p50_latency_ms": 2.01,
+      "p95_latency_ms": 8.12,
+      "total_seconds": 0.1491,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "dense": {
+      "num_queries": 50,
+      "recall_at_5": 0.98,
+      "mrr": 0.925,
+      "ndcg_at_5": 0.9383,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.98,
+      "p50_latency_ms": 1.94,
+      "p95_latency_ms": 6.78,
+      "total_seconds": 0.1413,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "hybrid": {
+      "num_queries": 50,
+      "recall_at_5": 0.97,
+      "mrr": 0.9567,
+      "ndcg_at_5": 0.9532,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.96,
+      "p50_latency_ms": 2.28,
+      "p95_latency_ms": 7.21,
+      "total_seconds": 0.2065,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "hybrid_graph": {
+      "num_queries": 50,
+      "recall_at_5": 0.97,
+      "mrr": 0.724,
+      "ndcg_at_5": 0.7821,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.98,
+      "p50_latency_ms": 8.38,
+      "p95_latency_ms": 33.75,
+      "total_seconds": 0.6417,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "dense_neural": {
+      "num_queries": 50,
+      "recall_at_5": 0.89,
+      "mrr": 0.7373,
+      "ndcg_at_5": 0.7714,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.9,
+      "p50_latency_ms": 8.1,
+      "p95_latency_ms": 10.84,
+      "total_seconds": 0.5612,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "hybrid_neural": {
+      "num_queries": 50,
+      "recall_at_5": 0.97,
+      "mrr": 0.97,
+      "ndcg_at_5": 0.9582,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.96,
+      "p50_latency_ms": 7.89,
+      "p95_latency_ms": 10.3,
+      "total_seconds": 0.3979,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    },
+    "hybrid_neural_graph": {
+      "num_queries": 50,
+      "recall_at_5": 0.97,
+      "mrr": 0.97,
+      "ndcg_at_5": 0.9582,
+      "citation_precision": 1.0,
+      "extractive_answer_accuracy": 0.96,
+      "p50_latency_ms": 7.61,
+      "p95_latency_ms": 10.04,
+      "total_seconds": 0.385,
+      "external_api_cost_usd": 0.0,
+      "cost_note": "Hirjo RAG runs locally. No paid embedding or generation API is called."
+    }
+  },
+  "limitations": [
+    "Questions were reviewed against the local advisory corpus, not by independent human adjudicators.",
+    "Sixteen original retrieval cases remain a separate smaller benchmark.",
+    "Results do not measure real-world Hirjo fraud-detection performance."
+  ]
+}

@@ -1,0 +1,196 @@
+[
+  {
+    "id": "g01",
+    "text": "Pay Rs 2500 refundable onboarding fee to hr@okaxis via UPI today.",
+    "gold_signals": ["fee_request", "upi_handle_present"],
+    "gold_typologies": ["typ:advance_fee"],
+    "gold_sources": ["ncs_no_fee_recruitment", "npci_upi_pin_safety"],
+    "gold_edges": [
+      ["sig:fee_request", "typ:advance_fee", "INDICATES"],
+      ["sig:upi_handle_present", "typ:advance_fee", "PAYMENT_RAIL"],
+      ["typ:advance_fee", "src:ncs_no_fee_recruitment", "CITES"]
+    ]
+  },
+  {
+    "id": "g02",
+    "text": "Share the 6-digit OTP and your UPI PIN with HR onboarding.",
+    "gold_signals": ["secret_request"],
+    "gold_typologies": ["typ:credential_harvesting"],
+    "gold_sources": ["rbi_otp_credential_advisory", "npci_upi_pin_safety"],
+    "gold_edges": [
+      ["sig:secret_request", "typ:credential_harvesting", "INDICATES"],
+      ["typ:credential_harvesting", "src:rbi_otp_credential_advisory", "CITES"]
+    ]
+  },
+  {
+    "id": "g03",
+    "text": "Earn Rs 3500 daily by rating hotels. Join our Telegram channel https://t.me/example_tasks urgently.",
+    "gold_signals": ["task_scam_signal", "off_platform_messaging_link", "urgency_pressure"],
+    "gold_typologies": ["typ:task_job_scam"],
+    "gold_sources": ["i4c_task_job_scam", "dot_chakshu_sancharsaathi"],
+    "gold_edges": [
+      ["sig:task_scam_signal", "typ:task_job_scam", "INDICATES"],
+      ["sig:off_platform_messaging_link", "typ:task_job_scam", "CHANNELS"],
+      ["typ:task_job_scam", "src:i4c_task_job_scam", "CITES"]
+    ]
+  },
+  {
+    "id": "g04",
+    "text": "Pay Rs 18000 visa processing fee and send passport copy for the Dubai job.",
+    "gold_signals": ["fee_request", "overseas_offer", "government_id_request"],
+    "gold_typologies": ["typ:overseas_visa_scam", "typ:advance_fee"],
+    "gold_sources": ["mea_emigrate_overseas", "ncs_no_fee_recruitment"],
+    "gold_edges": [
+      ["sig:overseas_offer", "typ:overseas_visa_scam", "INDICATES"],
+      ["sig:fee_request", "typ:overseas_visa_scam", "MONETIZES"],
+      ["typ:overseas_visa_scam", "src:mea_emigrate_overseas", "CITES"]
+    ]
+  },
+  {
+    "id": "g05",
+    "text": "Campus internship letter: transfer Rs 1200 training kit deposit and laptop security fee.",
+    "gold_signals": ["fee_request", "campus_internship_scam"],
+    "gold_typologies": ["typ:campus_internship", "typ:advance_fee"],
+    "gold_sources": ["aicte_internship_safety", "ncs_no_fee_recruitment"],
+    "gold_edges": [
+      ["sig:campus_internship_scam", "typ:campus_internship", "INDICATES"],
+      ["sig:fee_request", "typ:campus_internship", "MONETIZES"],
+      ["typ:campus_internship", "src:aicte_internship_safety", "CITES"]
+    ]
+  },
+  {
+    "id": "g06",
+    "text": "Offer from Global FinTech HR Desk sent from hr.recruiting2026@gmail.com with shortened link https://bit.ly/3xOfferLetter.",
+    "gold_signals": ["free_webmail_contact", "url_shortener_link"],
+    "gold_typologies": ["typ:domain_impersonation"],
+    "gold_sources": ["certin_domain_impersonation", "mca_company_verification"],
+    "gold_edges": [
+      ["sig:free_webmail_contact", "typ:domain_impersonation", "INDICATES"],
+      ["sig:url_shortener_link", "typ:domain_impersonation", "OBFUSCATES"],
+      ["typ:domain_impersonation", "src:certin_domain_impersonation", "CITES"]
+    ]
+  },
+  {
+    "id": "g07",
+    "text": "Provide Aadhaar card, PAN card and bank passbook photo before round 1.",
+    "gold_signals": ["government_id_request"],
+    "gold_typologies": ["typ:credential_harvesting"],
+    "gold_sources": ["certin_identity_document_safety", "rbi_otp_credential_advisory"],
+    "gold_edges": [
+      ["sig:government_id_request", "typ:credential_harvesting", "EXPLOITS"],
+      ["typ:credential_harvesting", "src:certin_identity_document_safety", "CITES"]
+    ]
+  },
+  {
+    "id": "g08",
+    "text": "Install AnyDesk and share the OTP so we can complete interview verification.",
+    "gold_signals": ["software_install", "secret_request"],
+    "gold_typologies": ["typ:malware_interview", "typ:credential_harvesting"],
+    "gold_sources": ["certin_domain_impersonation", "rbi_otp_credential_advisory"],
+    "gold_edges": [
+      ["sig:software_install", "typ:malware_interview", "INDICATES"],
+      ["sig:secret_request", "typ:credential_harvesting", "INDICATES"]
+    ]
+  },
+  {
+    "id": "g09",
+    "text": "Receive customer payments in your personal account and forward them to our vendor.",
+    "gold_signals": ["money_mule", "personal_account_transfer"],
+    "gold_typologies": ["typ:money_mule", "typ:advance_fee"],
+    "gold_sources": ["i4c_1930_golden_hour", "ncs_no_fee_recruitment"],
+    "gold_edges": [
+      ["sig:money_mule", "typ:money_mule", "INDICATES"],
+      ["sig:personal_account_transfer", "typ:advance_fee", "PAYMENT_RAIL"]
+    ]
+  },
+  {
+    "id": "g10",
+    "text": "Scan this QR code and enter your UPI PIN to receive the stipend refund.",
+    "gold_signals": ["qr_payment", "secret_request"],
+    "gold_typologies": ["typ:credential_harvesting"],
+    "gold_sources": ["npci_upi_pin_safety"],
+    "gold_edges": [
+      ["sig:qr_payment", "typ:credential_harvesting", "INDICATES"],
+      ["typ:credential_harvesting", "src:npci_upi_pin_safety", "CITES"]
+    ]
+  },
+  {
+    "id": "g11",
+    "text": "Direct selection without interview. Guaranteed income Rs 5000 per day liking YouTube videos. Message on WhatsApp https://wa.me/919000012345.",
+    "gold_signals": ["unrealistic_pay", "task_scam_signal", "off_platform_messaging_link"],
+    "gold_typologies": ["typ:task_job_scam"],
+    "gold_sources": ["i4c_task_job_scam", "dot_chakshu_sancharsaathi"],
+    "gold_edges": [
+      ["sig:unrealistic_pay", "typ:task_job_scam", "LURES_WITH"],
+      ["sig:task_scam_signal", "typ:task_job_scam", "INDICATES"]
+    ]
+  },
+  {
+    "id": "g12",
+    "text": "Application fee is mandatory for shortlisting. Submit Rs 750 today.",
+    "gold_signals": ["fee_request"],
+    "gold_typologies": ["typ:advance_fee"],
+    "gold_sources": ["ncs_no_fee_recruitment"],
+    "gold_edges": [
+      ["sig:fee_request", "typ:advance_fee", "INDICATES"],
+      ["typ:advance_fee", "src:ncs_no_fee_recruitment", "CITES"]
+    ]
+  },
+  {
+    "id": "g13",
+    "text": "Work abroad on a visit visa and pay recruitment charges to the agent.",
+    "gold_signals": ["overseas_offer", "fee_request"],
+    "gold_typologies": ["typ:overseas_visa_scam", "typ:advance_fee"],
+    "gold_sources": ["mea_emigrate_overseas"],
+    "gold_edges": [
+      ["sig:overseas_offer", "typ:overseas_visa_scam", "INDICATES"],
+      ["typ:overseas_visa_scam", "src:mea_emigrate_overseas", "CITES"]
+    ]
+  },
+  {
+    "id": "g14",
+    "text": "Surrender your passport to the overseas recruiter before visa stamping.",
+    "gold_signals": ["passport_surrender", "overseas_offer"],
+    "gold_typologies": ["typ:overseas_visa_scam"],
+    "gold_sources": ["mea_emigrate_overseas"],
+    "gold_edges": [
+      ["sig:passport_surrender", "typ:overseas_visa_scam", "INDICATES"]
+    ]
+  },
+  {
+    "id": "g15",
+    "text": "This government recruitment notice is only valid if you pay the processing fee on this unofficial portal.",
+    "gold_signals": ["government_branding", "fee_request"],
+    "gold_typologies": ["typ:domain_impersonation", "typ:advance_fee"],
+    "gold_sources": ["certin_domain_impersonation", "ncs_no_fee_recruitment"],
+    "gold_edges": [
+      ["sig:government_branding", "typ:domain_impersonation", "INDICATES"]
+    ]
+  },
+  {
+    "id": "g16",
+    "text": "You have been shortlisted even though the vacancy is not listed on our careers page. Continue on WhatsApp.",
+    "gold_signals": ["unlisted_shortlist", "off_platform_messaging_link"],
+    "gold_typologies": ["typ:domain_impersonation"],
+    "gold_sources": ["certin_domain_impersonation"],
+    "gold_edges": [
+      ["sig:unlisted_shortlist", "typ:domain_impersonation", "INDICATES"]
+    ]
+  },
+  {
+    "id": "g17",
+    "text": "Thank you for applying. Are you available Tuesday at 3 PM for a technical panel interview?",
+    "gold_signals": [],
+    "gold_typologies": [],
+    "gold_sources": ["mca_company_verification"],
+    "gold_edges": []
+  },
+  {
+    "id": "g18",
+    "text": "We never ask candidates to pay registration fees or share OTPs. Apply only through our official careers portal.",
+    "gold_signals": [],
+    "gold_typologies": [],
+    "gold_sources": ["ncs_no_fee_recruitment", "certin_domain_impersonation"],
+    "gold_edges": []
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "benchmark": "graphrag_v1",
+  "case_count": 18,
+  "graph_nodes": 64,
+  "graph_edges": 80,
+  "advisory_chunks": 14,
+  "entity_signals": {
+    "precision": 0.8194,
+    "recall": 0.7315
+  },
+  "typology_entities": {
+    "precision": 0.6435,
+    "recall": 0.8056
+  },
+  "relationships": {
+    "precision": 0.1468,
+    "recall": 0.5926,
+    "note": "Edges are scored against the retrieved investigation subgraph. Shared identifiers remain clues, not proof."
+  },
+  "retrieval_comparison": {
+    "hybrid": {
+      "num_cases": 18,
+      "recall_at_5": 0.8333,
+      "mrr": 0.7778,
+      "p50_latency_ms": 3.06,
+      "p95_latency_ms": 6.68
+    },
+    "graph_only": {
+      "num_cases": 18,
+      "recall_at_5": 0.7222,
+      "mrr": 0.4093,
+      "p50_latency_ms": 0.02,
+      "p95_latency_ms": 0.03
+    },
+    "hybrid_graph": {
+      "num_cases": 18,
+      "recall_at_5": 0.8333,
+      "mrr": 0.7935,
+      "p50_latency_ms": 2.85,
+      "p95_latency_ms": 5.93
+    }
+  },
+  "limitations": [
+    "This graph links fraud signals, typologies, advisories and reporting actions.",
+    "It is not a live employer-recruiter-vacancy identity graph.",
+    "Cases are reviewed against the curated graph, not independent real-world adjudication.",
+    "A shared phone, email or UPI identifier is not treated as proof of fraud."
+  ]
+}

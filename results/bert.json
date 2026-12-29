@@ -1,0 +1,36 @@
+{
+  "arm": "bert",
+  "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+  "seed": 42,
+  "checkpoint": "google/bert_uncased_L-2_H-128_A-2",
+  "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "fit_and_save_seconds": 84.699,
+  "threshold": 0.7843061089515686,
+  "validation": {
+    "precision": 0.28125,
+    "recall": 0.45323741007194246,
+    "macro_f1": 0.6487057424932718,
+    "average_precision": 0.2758122564761887,
+    "prevalence": 0.05416991426344505,
+    "review_fraction": 0.08729540140296181,
+    "tp": 63,
+    "fp": 161,
+    "tn": 2266,
+    "fn": 76,
+    "batch_seconds": 7.859
+  },
+  "test": {
+    "precision": 0.22727272727272727,
+    "recall": 0.3787878787878788,
+    "macro_f1": 0.6160123966942149,
+    "average_precision": 0.26410997675034437,
+    "prevalence": 0.05084745762711865,
+    "review_fraction": 0.0847457627118644,
+    "tp": 50,
+    "fp": 170,
+    "tn": 2294,
+    "fn": 82,
+    "batch_seconds": 14.829
+  },
+  "peak_working_set_mib": 499.3
+}

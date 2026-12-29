@@ -1,0 +1,34 @@
+{
+  "arm": "bigram",
+  "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b",
+  "seed": 42,
+  "fit_and_save_seconds": 18.432,
+  "threshold": 0.4843473482364617,
+  "validation": {
+    "precision": 0.6339869281045751,
+    "recall": 0.697841726618705,
+    "macro_f1": 0.822067813879769,
+    "average_precision": 0.6857407527276389,
+    "prevalence": 0.05416991426344505,
+    "review_fraction": 0.05962587685113016,
+    "tp": 97,
+    "fp": 56,
+    "tn": 2371,
+    "fn": 42,
+    "batch_seconds": 3.122
+  },
+  "test": {
+    "precision": 0.6083333333333333,
+    "recall": 0.553030303030303,
+    "macro_f1": 0.7789537947432685,
+    "average_precision": 0.6156854995098134,
+    "prevalence": 0.05084745762711865,
+    "review_fraction": 0.046224961479198766,
+    "tp": 73,
+    "fp": 47,
+    "tn": 2417,
+    "fn": 59,
+    "batch_seconds": 1.526
+  },
+  "peak_working_set_mib": 379.9
+}

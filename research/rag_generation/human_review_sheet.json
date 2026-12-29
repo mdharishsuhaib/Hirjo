@@ -1,0 +1,1183 @@
+{
+  "status": "pending",
+  "rubric": "research/rag_generation/RUBRIC.md",
+  "note": "Independent human scores have not been entered. Automatic scores are not a substitute.",
+  "items": [
+    {
+      "id": "r01",
+      "should_abstain": false,
+      "generated_answer": "capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. [i4c_1930_golden_hour] [i4c_ncrp_evidence_checklist]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r02",
+      "should_abstain": false,
+      "generated_answer": "Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. [i4c_ncrp_evidence_checklist] [dpdp_privacy_minimization]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r03",
+      "should_abstain": false,
+      "generated_answer": "Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit. A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. [npci_upi_pin_safety] [i4c_1930_golden_hour]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r04",
+      "should_abstain": false,
+      "generated_answer": "Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit. A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. [npci_upi_pin_safety] [i4c_1930_golden_hour]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r05",
+      "should_abstain": false,
+      "generated_answer": "Legitimate employers and banks Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [rbi_otp_credential_advisory] [certin_identity_document_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r06",
+      "should_abstain": false,
+      "generated_answer": "Refuse any request for OTPs Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [dpdp_privacy_minimization] [rbi_otp_credential_advisory]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r07",
+      "should_abstain": false,
+      "generated_answer": "Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [ncs_no_fee_recruitment] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r08",
+      "should_abstain": false,
+      "generated_answer": "Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit. A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [ncs_no_fee_recruitment] [npci_upi_pin_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r09",
+      "should_abstain": false,
+      "generated_answer": "Official eMigrate portal Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. [mea_emigrate_overseas] [dpdp_privacy_minimization]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r10",
+      "should_abstain": false,
+      "generated_answer": "valid work visa Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [mea_emigrate_overseas] [rbi_otp_credential_advisory]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r11",
+      "should_abstain": false,
+      "generated_answer": "DoT Chakshu facility Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. [dot_chakshu_sancharsaathi] [i4c_1930_golden_hour]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r12",
+      "should_abstain": false,
+      "generated_answer": "Through their institutional placement cell or official AICTE internship portal Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. [aicte_internship_safety] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r13",
+      "should_abstain": false,
+      "generated_answer": "Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. [aicte_internship_safety] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r14",
+      "should_abstain": false,
+      "generated_answer": "Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [certin_domain_impersonation] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r15",
+      "should_abstain": false,
+      "generated_answer": "Navigate to the company's official careers page Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. [dpdp_privacy_minimization] [aicte_internship_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r16",
+      "should_abstain": false,
+      "generated_answer": "Task-based part-time job scams lure victims via WhatsApp or Telegram Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. [i4c_task_job_scam] [dot_chakshu_sancharsaathi]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r17",
+      "should_abstain": false,
+      "generated_answer": "Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [mca_company_verification] [certin_domain_impersonation]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r18",
+      "should_abstain": false,
+      "generated_answer": "directly via the official corporate website's careers portal or published HR switchboard Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. [mca_company_verification] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r19",
+      "should_abstain": false,
+      "generated_answer": "Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [certin_identity_document_safety] [dpdp_privacy_minimization]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r20",
+      "should_abstain": false,
+      "generated_answer": "To open fraudulent mule accounts or SIM cards. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [certin_identity_document_safety] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r21",
+      "should_abstain": false,
+      "generated_answer": "Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [emscad_linguistic_patterns] [i4c_task_job_scam]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r22",
+      "should_abstain": false,
+      "generated_answer": "never proves legitimacy or fraud alone Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. [emscad_linguistic_patterns] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r23",
+      "should_abstain": false,
+      "generated_answer": "Never fetch untrusted links inside messages Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. [dpdp_privacy_minimization] [certin_domain_impersonation]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r24",
+      "should_abstain": false,
+      "generated_answer": "verification and never click unverified links inside messages. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [dpdp_privacy_minimization] [i4c_ncrp_evidence_checklist]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r25",
+      "should_abstain": false,
+      "generated_answer": "call helpline 1930 immediately If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [i4c_1930_golden_hour] [certin_identity_document_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r26",
+      "should_abstain": false,
+      "generated_answer": "Avoid original threads Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [i4c_ncrp_evidence_checklist] [dot_chakshu_sancharsaathi]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r27",
+      "should_abstain": false,
+      "generated_answer": "Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit. A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [npci_upi_pin_safety] [i4c_1930_golden_hour]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r28",
+      "should_abstain": false,
+      "generated_answer": "Legitimate employers and banks never ask for one-time passwords Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [rbi_otp_credential_advisory] [certin_identity_document_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r29",
+      "should_abstain": false,
+      "generated_answer": "Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. [ncs_no_fee_recruitment] [mea_emigrate_overseas]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r30",
+      "should_abstain": false,
+      "generated_answer": "Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. [mea_emigrate_overseas] [i4c_task_job_scam]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r31",
+      "should_abstain": false,
+      "generated_answer": "Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. [dot_chakshu_sancharsaathi] [i4c_task_job_scam]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r32",
+      "should_abstain": false,
+      "generated_answer": "Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [aicte_internship_safety] [mea_emigrate_overseas]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r33",
+      "should_abstain": false,
+      "generated_answer": "Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. [certin_domain_impersonation] [rbi_otp_credential_advisory]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r34",
+      "should_abstain": false,
+      "generated_answer": "Build trust before escalating recharge deposits Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [i4c_task_job_scam] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r35",
+      "should_abstain": false,
+      "generated_answer": "Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. [mca_company_verification] [certin_domain_impersonation]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r36",
+      "should_abstain": false,
+      "generated_answer": "before verifying the employer and completing formal interviews Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [certin_identity_document_safety] [rbi_otp_credential_advisory]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r37",
+      "should_abstain": false,
+      "generated_answer": "As an advisory prompt for independent employer verification Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [emscad_linguistic_patterns] [i4c_task_job_scam]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r38",
+      "should_abstain": false,
+      "generated_answer": "Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [dpdp_privacy_minimization] [certin_domain_impersonation]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r39",
+      "should_abstain": false,
+      "generated_answer": "UTR/transaction receipts If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [i4c_1930_golden_hour] [i4c_ncrp_evidence_checklist]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r40",
+      "should_abstain": false,
+      "generated_answer": "uncropped screenshots, email headers, sender handles, and payment receipts Preserve uncropped screenshots, email headers, sender handles, and payment receipts before ending contact. Before blocking a fraudulent recruiter, capture full-screen screenshots showing timestamps, sender handles, email headers, payment QR codes, UTR reference numbers, and fake offer letters. Never delete original threads, as investigators rely on metadata and payment trails. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [i4c_ncrp_evidence_checklist] [dpdp_privacy_minimization]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r41",
+      "should_abstain": false,
+      "generated_answer": "Never enter a UPI PIN, scan a QR code, or approve a collect request to 'receive' a stipend, salary, or refundable deposit. A UPI PIN is required strictly to authorize outgoing payments and is never needed to receive a stipend, salary, or refund. Approving a UPI collect request or scanning a QR code with a PIN debits your account rather than crediting it. Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [npci_upi_pin_safety] [emscad_linguistic_patterns]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r42",
+      "should_abstain": false,
+      "generated_answer": "unauthorized account takeover Refuse any request for OTPs, passwords, CVVs, or remote screen-sharing tools during recruiter screening. Legitimate employers and banks never ask for one-time passwords (OTPs), net-banking passwords, CVVs, or remote-access apps during hiring or onboarding. Sharing an OTP or KYC login enables unauthorized account takeover or mule-account creation. Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. [rbi_otp_credential_advisory] [certin_identity_document_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r43",
+      "should_abstain": false,
+      "generated_answer": "Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. [ncs_no_fee_recruitment] [aicte_internship_safety]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r44",
+      "should_abstain": false,
+      "generated_answer": "Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. [mea_emigrate_overseas] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r45",
+      "should_abstain": false,
+      "generated_answer": "Report unsolicited scam job messages, links, or phone numbers on DoT Chakshu (sancharsaathi.gov.in) to disrupt active campaigns. Suspected fraudulent calls, SMS messages, or WhatsApp/Telegram job solicitations can be reported on DoT's Chakshu facility under Sanchar Saathi even if no financial loss has occurred yet, helping telecom authorities disconnect scam lines. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. If any money was transferred, call 1930 immediately and lodge a complaint with UTR/transaction receipts at cybercrime.gov.in. For suspected financial cyber fraud in India, call helpline 1930 immediately during the golden hour so suspect bank or wallet accounts can be frozen. Preserve screenshots, chat logs, phone numbers, UPI transaction IDs (UTR), and bank statements, then submit a formal complaint at cybercrime.gov.in. [dot_chakshu_sancharsaathi] [dpdp_privacy_minimization]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r46",
+      "should_abstain": false,
+      "generated_answer": "Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. [aicte_internship_safety] [ncs_no_fee_recruitment]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r47",
+      "should_abstain": false,
+      "generated_answer": "To verify that the recruiter's email domain matches the real organization. Independently look up the company's official careers portal and verify that the recruiter's email domain matches the real organization. Verify that recruiter emails originate from the employer's exact registered corporate domain rather than free webmail providers or lookalike typosquatted domains. Independently navigate to the company's official careers page rather than clicking shortened links. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Use masked excerpts for verification and never click unverified links or download attachments from suspicious recruiter messages. Under data-minimization best practices, recruitment safety checks should process sensitive offer text locally, mask personal identifiers such as phone numbers, emails, IDs, and account numbers before downstream analysis, and never fetch untrusted links inside messages. [certin_domain_impersonation] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r48",
+      "should_abstain": false,
+      "generated_answer": "high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks' Avoid Telegram or WhatsApp offers promising high daily payouts for simple tasks or requiring 'prepaid recharge' deposits to unlock earnings. Task-based part-time job scams lure victims via WhatsApp or Telegram with promises of high daily payouts for liking videos, rating hotels, or completing 'prepaid merchant tasks'. Early small payouts build trust before escalating recharge deposits are locked. Treat vague job descriptions paired with urgent deadlines or unusually high compensation as an advisory prompt for independent employer verification. Historical recruitment-fraud datasets show elevated risk when postings combine vague role requirements, above-market salary claims, urgent immediate-joining pressure, and off-platform contact instructions. Statistical similarity is advisory and never proves legitimacy or fraud alone. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [i4c_task_job_scam] [emscad_linguistic_patterns]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r49",
+      "should_abstain": false,
+      "generated_answer": "Do not share Aadhaar, PAN, passport scans, or bank details before verifying the employer and completing formal interviews. Avoid transmitting unwatermarked Aadhaar, PAN, passport scans, or bank passbooks before completing verified interviews and confirming employer legitimacy. Identity documents collected in fake hiring flows are reused to open fraudulent mule accounts or SIM cards. Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Treat any request for registration, onboarding, training, or 'refundable' security deposits as a major fraud indicator. Reputable employers and government placement portals do not charge registration, onboarding, document-verification, or refundable security deposits to issue an offer letter or schedule an interview. Claims of a 'refundable deposit' are a hallmark advance-fee scam tactic. [certin_identity_document_safety] [mca_company_verification]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "r50",
+      "should_abstain": false,
+      "generated_answer": "Do not trust CIN/GST numbers inside an offer PDF alone; verify the role directly through the company's published HR contact. A genuine CIN, GSTIN, or company name in an offer PDF does not prove the sender works for that company, as scammers copy public registration numbers. Confirm the vacancy directly via the official corporate website's careers portal or published HR switchboard. Verify any overseas employer or recruitment agency through the official MEA eMigrate registry before paying fees or sharing passport copies. Verify overseas job offers and recruiting agents on the official eMigrate portal before paying visa or processing charges or surrendering a passport. Legitimate employment abroad requires a valid work visa rather than a tourist or visit visa. Cross-check internship offers with your college placement cell and reject demands for laptop, kit, or certification deposits. Students should verify internship offers through their institutional placement cell or official AICTE internship portal. Scammers frequently impersonate known tech firms and demand 'training kit', 'certification', or 'laptop security' fees from freshers. [mca_company_verification] [mea_emigrate_overseas]",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a01",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a02",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a03",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a04",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a05",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    },
+    {
+      "id": "a06",
+      "should_abstain": true,
+      "generated_answer": "ABSTAIN",
+      "reviewer_a": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      },
+      "reviewer_b": {
+        "correctness": null,
+        "completeness": null,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "abstention": null,
+        "notes": ""
+      }
+    }
+  ]
+}

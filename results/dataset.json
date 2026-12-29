@@ -1,0 +1,23 @@
+{
+  "csv_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "seed": 42,
+  "india_location_rows": 276,
+  "unique_raw": 14802,
+  "unique_normalized": 14593,
+  "train": {
+    "rows": 12718,
+    "fraud": 595,
+    "templates": 8485
+  },
+  "validation": {
+    "rows": 2566,
+    "fraud": 139,
+    "templates": 1818
+  },
+  "test": {
+    "rows": 2596,
+    "fraud": 132,
+    "templates": 1818
+  },
+  "split_sha256": "77094866725055d05b57c065640e9e923b7e0bc1bda3078eaa056e22f0da0e7b"
+}
