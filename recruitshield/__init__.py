@@ -1,1 +1,1 @@
-"""Hirjo: local recruitment-risk triage and historical benchmarks."""
+"""Hirjo: recruitment-risk triage and historical benchmarks."""

@@ -52,7 +52,7 @@
         </div>
         <p id="error" role="alert"></p>
         <div class="row actions">
-          <button type="button" class="privacy" data-open="privacy"><svg><use href="#lock"/></svg>Private · Stays on this device</button>
+          <button type="button" class="privacy" data-open="privacy"><svg><use href="#lock"/></svg>Private · Text is not stored</button>
           <button type="submit" class="primary" id="submit"><span>Analyze offer</span><svg><use href="#arrow"/></svg></button>
         </div>
       </form>
@@ -86,7 +86,7 @@
     <h2 id="how-title">How it works</h2>
     <ol>
       <li><strong>Paste a redacted message.</strong> Remove names, IDs, passwords and account details. Links are never opened.</li>
-      <li><strong>Look for requests.</strong> Local rules flag hiring fees, secrets, software installs, money movement and other harmful recruitment demands. A separate model compares longer messages with historical job ads.</li>
+      <li><strong>Look for requests.</strong> Frozen rules flag hiring fees, secrets, software installs, money movement and other harmful recruitment demands. A separate model compares longer messages with historical job ads.</li>
       <li><strong>Review the evidence.</strong> High Risk means a warning sign was found. Insufficient Evidence means we can’t tell, even if the model suggests a closer look.</li>
     </ol>
     <p>This check can miss a scam, especially in a short message. No warning signs does not prove the job or the recruiter is real. Confirm the company yourself before you share documents or send money.</p>
@@ -101,8 +101,8 @@
     </ul>
   </dialog>
   <dialog id="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Your text stays local</h2>
-    <p>The checker processes your text on this computer. It doesn’t send it to an external service, save a history, or visit links in your message.</p>
+    <h2 id="privacy-title">Your text is not stored</h2>
+    <p>The checker receives your text to run this check. It does not save an offer history, and it never visits links in your message.</p>
     <p>Remove personal details before checking. Your message stays in this tab so you can edit it. Choose “Check another offer” to clear it.</p>
     <p>Saving a report downloads the findings and guidance without your original text. Keep any downloaded files private.</p>
   </dialog>

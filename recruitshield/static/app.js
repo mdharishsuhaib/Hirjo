@@ -121,7 +121,7 @@ function showResult(report) {
   byId("limitation").textContent = report.limitation;
   byId("breakdown").open = false;
   byId("save").onclick = () => {
-    const lines = ["Hirjo — local offer check", report.risk, byId("signal").textContent, "", ...findings,
+    const lines = ["Hirjo — offer check", report.risk, byId("signal").textContent, "", ...findings,
       "", modelExplanation(report), report.limitation, "", "Next steps", ...report.actions, "", report.india_guidance];
     const file = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
     const link = document.createElement("a");
@@ -155,7 +155,7 @@ check.onsubmit = async event => {
     if (!response.ok) throw new Error();
     showResult(await response.json());
   } catch {
-    byId("error").textContent = "Couldn’t complete the check. Make sure the local server is running and try again.";
+    byId("error").textContent = "Couldn’t complete the check. Try again in a moment.";
   } finally {
     byId("clear").disabled = offer.readOnly = submit.disabled = false;
     submit.querySelector("span").textContent = "Analyze offer";

@@ -8,13 +8,14 @@ from zipfile import ZipFile
 
 import requests
 
-CSV = Path("data/fake_job_postings.csv")
+ROOT = Path(__file__).resolve().parents[1]
+CSV = ROOT / "data" / "fake_job_postings.csv"
 CSV_SHA = "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60"
 KAGGLE = (
     "https://api.kaggle.com/v1/datasets/download/shivamb/"
     "real-or-fake-fake-jobposting-prediction?datasetVersionNumber=1"
 )
-BASE = Path("data/bert-small")
+BASE = ROOT / "data" / "bert-small"
 MODEL = "google/bert_uncased_L-2_H-128_A-2"
 REVISION = "30b0a37ccaaa32f332884b96992754e246e48c5f"
 WEIGHTS_SHA = "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414"

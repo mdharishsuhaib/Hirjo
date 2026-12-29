@@ -9,6 +9,7 @@ from statistics import median
 from time import perf_counter
 
 from .dataset import ARTIFACTS, RESULTS, prepare
+from .fetch import CSV
 from .detector import findings
 from .graph import extract_signals, retrieve_graph_context
 from .privacy import redact_text
@@ -139,7 +140,7 @@ def run_all() -> dict:
     """Collect classifier benchmarks and run RAG + Graph ablation study."""
     RESULTS.mkdir(exist_ok=True)
     classifiers = {}
-    if (RESULTS / "dataset.json").exists() and Path("data/fake_job_postings.csv").exists():
+    if (RESULTS / "dataset.json").exists() and CSV.exists():
         rules_report = evaluate_rules_on_emscad()
         (RESULTS / "rules_only.json").write_text(json.dumps(rules_report, indent=2) + "\n", encoding="utf-8")
         classifiers["rules_only"] = rules_report

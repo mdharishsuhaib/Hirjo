@@ -13,8 +13,9 @@ from pathlib import Path
 from .fetch import CSV, CSV_SHA, check
 
 SEED = 42
-RESULTS = Path("results")
-ARTIFACTS = Path("artifacts")
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+ARTIFACTS = ROOT / "artifacts"
 PARTITIONS = ("train", "validation", "test")
 
 

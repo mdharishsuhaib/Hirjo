@@ -28,11 +28,13 @@ from .report import OFFICIAL_REPORTING_CHANNELS, export_dossier
 from .store import backup_store, init_store, record_audit, register_or_login, session_secret
 
 def _behind_proxy() -> bool:
-    return os.environ.get("HIRJO_BEHIND_PROXY", "").strip() == "1"
+    if os.environ.get("HIRJO_BEHIND_PROXY", "").strip() == "1":
+        return True
+    return bool(os.environ.get("PYTHONANYWHERE_DOMAIN", "").strip())
 
 
 def trusted_hosts() -> list[str]:
-    hosts = ["127.0.0.1", "localhost", "container", ".workers.dev"]
+    hosts = ["127.0.0.1", "localhost", ".pythonanywhere.com"]
     extra = os.environ.get("HIRJO_TRUSTED_HOSTS", "")
     hosts.extend(part.strip().lower() for part in extra.split(",") if part.strip())
     return hosts

@@ -5,7 +5,7 @@
 
 # Hirjo
 
-**Hirjo: Local Job Offer Checker**
+**Hirjo: Job Offer Checker**
 
 *Every warning sign shown. No offer declared safe.*
 
@@ -24,9 +24,9 @@
 
 ## About the Project
 
-Hirjo is a local-first job offer checker. You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs on this computer.
+Hirjo is a job offer checker. You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs.
 
-It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a local fraud knowledge graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and never uploads offer text off the machine.
+It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text.
 
 Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 is non-live. Real-world fraud-detection performance has **not** been measured.
 
@@ -60,7 +60,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 
 ## Overview
 
-1. You open the local checker at `http://127.0.0.1:8765/`. There is no public account and no cloud upload of offer text.
+1. You open the checker in a browser. There is no public user account. Submitted offer text is checked in memory and is not stored.
 2. You paste a job offer or recruiter message, up to 30,000 characters.
 3. **Redact:** emails, phones, UPI IDs, government IDs, account numbers, URLs and secrets are masked before display, graph use, retrieval or export.
 4. **Rules:** Detector V1 looks for harmful demands such as fees, deposits, OTP or password requests, identity-document asks, QR payments, software installs and money-mule transfers.
@@ -75,7 +75,7 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 
 ## Key Features
 
-- **Local-only checking** — the served app binds to `127.0.0.1:8765`. Submitted offer text is not stored.
+- **Public checker** — anyone with the site URL can paste an offer. Submitted offer text is not stored.
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
@@ -93,13 +93,13 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 
 ```mermaid
 flowchart TD
-    subgraph Client["Browser on this computer"]
+    subgraph Client["Browser"]
         UI["Hirjo checker UI<br/>paste, result, export"]
         Review["Evidence review page"]
         Status["Validation status page"]
     end
 
-    subgraph Server["Flask on 127.0.0.1:8765"]
+    subgraph Server["Flask checker"]
         Inspect["/api/inspect"]
         Export["/api/report/export"]
         Evidence["/api/evidence/*"]
@@ -127,8 +127,8 @@ flowchart TD
     Inspect -- "redacted report" --> UI
 ```
 
-- **Frontend** — static HTML, CSS and JavaScript served by Flask. The checker, evidence-review page and status page all run from the same local process.
-- **Backend** — Flask API on loopback. `/api/inspect` runs the live pipeline. Offer text is processed in memory and is not written to the database.
+- **Frontend** — static HTML, CSS and JavaScript served by Flask. The checker, evidence-review page and status page all run from the same process.
+- **Backend** — Flask API. `/api/inspect` runs the live pipeline. Offer text is processed in memory and is not written to the database.
 - **Models** — live ranking uses `artifacts/bigram/`. BERT artifacts in `artifacts/bert_tuned/` are available for research inference. The live dense index is FAISS over SVD character n-grams.
 - **Local store** — SQLite holds reviewer accounts and audit events only. Offer text is not stored.
 
@@ -171,6 +171,9 @@ flowchart LR
 Hirjo/
 ├── README.md
 ├── requirements.txt
+├── Dockerfile
+├── wsgi.py
+├── pythonanywhere_setup.sh
 ├── .gitignore
 ├── artifacts/
 │   ├── bigram/                  # Live TF-IDF ranker
@@ -188,7 +191,7 @@ Hirjo/
 │   ├── rag.py                   # Live hybrid retrieval
 │   ├── rag_neural.py            # Research BERT retrieval
 │   ├── rag_generate.py          # Research generative RAG
-│   ├── web.py                   # Local Flask app
+│   ├── web.py                   # Flask app
 │   ├── store.py                 # Reviewer SQLite store
 │   ├── report.py                # Dossier export
 │   ├── fetch.py                 # Downloads public training inputs only
@@ -294,7 +297,7 @@ The checker keeps the pasted text in the browser until you start a new case. It 
 
 ## API Reference
 
-Base URL: `http://127.0.0.1:8765`. The checker is loopback-only. Inspect requests are rate limited.
+Local base URL: `http://127.0.0.1:8765`. The public site uses the PythonAnywhere URL. Inspect requests are rate limited.
 
 ### `GET /api/health`
 
@@ -377,8 +380,8 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 
 ## Security and Privacy Model
 
-- **Loopback only.** The development server binds to `127.0.0.1` and accepts `127.0.0.1` or `localhost` hosts.
-- **Offer text stays on this computer.** Inference does not upload the pasted message.
+- **Host allow-list.** Local runs accept `127.0.0.1` and `localhost`. The public site also accepts `*.pythonanywhere.com`.
+- **Offer text is not stored.** The checker processes the pasted message in memory and does not keep an offer history.
 - **No link fetching.** URLs in a submitted message are counted or classified by hostname and never requested.
 - **Redaction before reuse.** Identifiers are masked before API display, retrieval, graph use or export.
 - **Security headers.** Responses set a strict Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and `Cache-Control: no-store`.
@@ -394,7 +397,7 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 | Constraint | Value | Where |
 |---|---|---|
 | Offer text | 30,000 characters | `recruitshield/detector_v1.py` |
-| Bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
+| Local bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
 | Inspect rate limit | 30 requests per minute | `recruitshield/web.py` |
 | Reviewer login rate limit | 10 requests per minute | `recruitshield/web.py` |
 | Reviewer identifier | 3 to 60 characters | `recruitshield/store.py` |
@@ -408,7 +411,7 @@ Hirjo has a small local SQLite database for reviewer workflow only. Submitted of
 | Public cases collected | 16 | `recruitshield/knowledge/evidence_inbox.json` |
 | Reviewer labels | 0 / 32 | `recruitshield/knowledge/evidence_inbox.json` |
 | Real-world performance | Not measured | `results/realworld_eval.json` |
-| Public hosting / HTTPS | Not deployed | local loopback only |
+| Public hosting | PythonAnywhere Free | `wsgi.py` |
 
 ---
 
@@ -495,22 +498,49 @@ Use 0, 1 or 2 for correctness, completeness, faithfulness, citation accuracy and
 
 ## Deployment
 
-Hirjo currently runs as a local loopback service. It is not deployed to a public host.
+Hirjo can run locally, and the public website is prepared for PythonAnywhere Free.
+
+### Local
 
 ```powershell
 python -m recruitshield.web
 ```
 
-A local production-style process can use Waitress, still bound to loopback unless a reverse proxy and HTTPS are configured:
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server binds to loopback only.
 
-```powershell
-python -m pip install waitress
-python -m waitress --listen=127.0.0.1:8765 recruitshield.web:app
+### PythonAnywhere
+
+The public site uses `wsgi.py`. Do not run `pip install -r requirements.txt` on a free PythonAnywhere account. That file also installs the research PyTorch stack, which does not fit in the free disk quota. The setup script installs only `faiss-cpu`.
+
+1. Create a free Beginner account at [pythonanywhere.com](https://www.pythonanywhere.com).
+2. Open a **Bash** console and clone the repository:
+
+```bash
+git clone https://github.com/mdharishsuhaib/Hirjo.git
+cd Hirjo
+bash pythonanywhere_setup.sh
 ```
 
-Before any public deployment, the project still needs HTTPS, a host allow-list beyond loopback, rotation of `data/session.key`, private backups of `data/hirjo.db` and the evidence inbox, monitoring, and no public claim of real-world accuracy.
+3. Open the **Web** tab and add a new web app. Choose **Manual configuration** and **Python 3.13**.
+4. Set the WSGI file to import the project entry:
 
-Do not expose the development server to the public internet. Local recovery copies the latest `hirjo-*.db` and `evidence-inbox-*.json` backups back into place after stopping the server. Keep `backups/` private.
+```python
+import sys
+path = "/home/YOURUSERNAME/Hirjo"
+if path not in sys.path:
+    sys.path.insert(0, path)
+
+from wsgi import application
+```
+
+Replace `YOURUSERNAME` with your PythonAnywhere username.
+
+5. Leave the virtualenv field empty so the site uses PythonAnywhere’s preinstalled Flask, NumPy, SciPy and scikit-learn, plus the `faiss-cpu` package installed by the setup script.
+6. Reload the web app and open `https://YOURUSERNAME.pythonanywhere.com`.
+
+Anyone with that URL can use the checker. The free web app expires after one month unless you log in and renew it. One worker handles one request at a time. Reviewer accounts live in `data/hirjo.db` on the PythonAnywhere account.
+
+Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
 
 ---
 
@@ -556,7 +586,7 @@ Some evaluation commands rewrite latency or cost files in `results/`. Quality ta
 
 ### The checker page does not open
 
-Confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`. The app does not listen on a public interface.
+For a local run, confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`. For the public site, reload the PythonAnywhere web app and open `https://YOURUSERNAME.pythonanywhere.com`.
 
 ### Port 8765 is already in use
 
@@ -601,7 +631,7 @@ Suggested reading order:
 3. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
 4. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
 5. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
-6. `recruitshield/web.py` and `recruitshield/static/` — local API and checker UI.
+6. `recruitshield/web.py` and `recruitshield/static/` — checker API and UI.
 7. `results/` — saved synthetic, retrieval, graph and generative measurements.
 8. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
@@ -625,4 +655,4 @@ Other official channels shown by the checker include DoT Chakshu / Sanchar Saath
 
 ## Limitations and completion status
 
-Hirjo is not complete. Detector rules are frozen, V1 is live, and V2 is non-live. Synthetic precision/recall of 1.00 are synthetic-only. Reviewer labels remain 0 / 32, and real-world performance has not been measured. Shared identifiers are clues, not proof. Public hosting and HTTPS are not deployed.
+Hirjo is not complete. Detector rules are frozen, V1 is live, and V2 is non-live. Synthetic precision/recall of 1.00 are synthetic-only. Reviewer labels remain 0 / 32, and real-world performance has not been measured. Shared identifiers are clues, not proof.

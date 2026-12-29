@@ -112,14 +112,19 @@ class SecurityAndStatusTests(unittest.TestCase):
         res = self.client.get("/")
         self.assertEqual(res.headers.get("X-Frame-Options"), "DENY")
 
-    def test_public_workers_host_is_accepted(self):
-        res = self.client.get("/api/health", headers={"Host": "hirjo.example.workers.dev"})
+    def test_public_pythonanywhere_host_is_accepted(self):
+        res = self.client.get("/api/health", headers={"Host": "hirjo.pythonanywhere.com"})
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.get_json()["status"], "ok")
 
     def test_unknown_host_is_rejected(self):
         res = self.client.get("/api/health", headers={"Host": "evil.example"})
         self.assertEqual(res.status_code, 400)
+
+    def test_wsgi_entry_exports_the_flask_app(self):
+        source = Path(__file__).resolve().parents[1].joinpath("wsgi.py").read_text(encoding="utf-8")
+        self.assertIn("from recruitshield.web import app as application", source)
+        self.assertIn('os.environ.setdefault("HIRJO_BEHIND_PROXY", "1")', source)
 
 
 if __name__ == "__main__":
