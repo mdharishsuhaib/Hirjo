@@ -9,7 +9,7 @@
 
 *Every warning sign shown. No offer declared safe.*
 
-**Live site:** [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/)
+**Live site:** [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com)
 
 ![Python](https://img.shields.io/badge/Language-Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Framework-Flask_3.1-000000?style=flat-square&logo=flask&logoColor=white)
@@ -24,7 +24,7 @@
 
 ## About the Project
 
-Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs.
+Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com). You paste a job description, recruiter email or offer message, and Hirjo looks for recruitment-fraud warning signs.
 
 It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text. Pasted text is sent to the hosted checker for that request only.
 
@@ -60,7 +60,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 
 ## Overview
 
-1. You open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) in a browser. There is no public user account. Submitted offer text is sent to the checker for that request, checked in memory, and is not stored.
+1. You open [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) in a browser. There is no public user account. Submitted offer text is sent to the checker for that request, checked in memory, and is not stored.
 2. You paste a job offer or recruiter message, up to 30,000 characters.
 3. **Redact:** emails, phones, UPI IDs, government IDs, account numbers, URLs and secrets are masked before display, graph use, retrieval or export.
 4. **Rules:** Detector V1 looks for harmful demands such as fees, deposits, OTP or password requests, identity-document asks, QR payments, software installs and money-mule transfers.
@@ -75,7 +75,7 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 
 ## Key Features
 
-- **Public checker** — anyone can open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) and paste an offer. Submitted offer text is not stored.
+- **Public checker** — anyone can open [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) and paste an offer. Submitted offer text is not stored.
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
@@ -210,7 +210,7 @@ Hirjo/
 
 ## Prerequisites
 
-To use the checker, open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) in a browser. No install is required.
+To use the checker, open [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) in a browser. No install is required.
 
 To run or develop the project from source:
 
@@ -225,7 +225,7 @@ To run or develop the project from source:
 
 Open the live checker:
 
-- Checker: [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/)
+- Checker: [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com)
 - Evidence review: [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review)
 - Validation status: [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status)
 - Health: [https://mdharis.pythonanywhere.com/api/health](https://mdharis.pythonanywhere.com/api/health)
@@ -297,7 +297,7 @@ No separate frontend install is required. Flask serves `recruitshield/static/`.
 
 | Page | Live URL | Purpose |
 |---|---|---|
-| Checker | [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/) | Paste an offer, view the result, export a dossier |
+| Checker | [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) | Paste an offer, view the result, export a dossier |
 | Evidence review | [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review) | Two-person labelling of collected public cases |
 | Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Current validation counts. Does not claim completion |
 
@@ -407,7 +407,7 @@ Hirjo has a small SQLite database for reviewer workflow only. Submitted offer te
 | Constraint | Value | Where |
 |---|---|---|
 | Offer text | 30,000 characters | `recruitshield/detector_v1.py` |
-| Public site | `https://mdharis.pythonanywhere.com/` | PythonAnywhere Free |
+| Public site | `https://mdharis.pythonanywhere.com` | PythonAnywhere Free |
 | Source bind address | `127.0.0.1:8765` | `recruitshield/web.py` |
 | Inspect rate limit | 30 requests per minute | `recruitshield/web.py` |
 | Reviewer login rate limit | 10 requests per minute | `recruitshield/web.py` |
@@ -511,7 +511,7 @@ Use 0, 1 or 2 for correctness, completeness, faithfulness, citation accuracy and
 
 ## Deployment
 
-Hirjo is deployed on PythonAnywhere Free at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). Anyone with that URL can use the checker. Cloudflare Workers can also publish the same live app. The Worker in `src/index.js` forwards requests to the PythonAnywhere site, because the Flask checker cannot run inside the free Workers runtime.
+Hirjo is deployed on PythonAnywhere Free at [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com). Anyone with that URL can use the checker. Cloudflare Workers can also publish the same live app. The Worker in `src/index.js` forwards requests to the PythonAnywhere site, because the Flask checker cannot run inside the free Workers runtime.
 
 The public site uses `wsgi.py`. The free account uses PythonAnywhere’s preinstalled Flask, NumPy, SciPy and scikit-learn, plus `faiss-cpu` installed by `pythonanywhere_setup.sh`. Do not run `pip install -r requirements.txt` on a free PythonAnywhere account. That file also installs the research PyTorch stack, which does not fit in the free disk quota.
 
@@ -519,7 +519,7 @@ Current live configuration:
 
 | Setting | Value |
 |---|---|
-| Site | `https://mdharis.pythonanywhere.com/` |
+| Site | `https://mdharis.pythonanywhere.com` |
 | Source code | `/home/mdharis/Hirjo` |
 | Working directory | `/home/mdharis/Hirjo` |
 | WSGI file | `/var/www/mdharis_pythonanywhere_com_wsgi.py` |
@@ -610,7 +610,7 @@ Some evaluation commands rewrite latency or cost files in `results/`. Quality ta
 
 ### The checker page does not open
 
-Open [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). If the page fails, log in to PythonAnywhere, open the **Web** tab, and click **Reload mdharis.pythonanywhere.com**. Also confirm the free web app has not expired.
+Open [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com). If the page fails, log in to PythonAnywhere, open the **Web** tab, and click **Reload mdharis.pythonanywhere.com**. Also confirm the free web app has not expired.
 
 For a source run, confirm the server is running with `python -m recruitshield.web`, then open `http://127.0.0.1:8765/`.
 
@@ -676,9 +676,3 @@ Python 3.13 · Flask 3.1 · HTML/CSS/JavaScript · scikit-learn · TF-IDF · PyT
 For suspected financial cyber fraud in India, call **1930** immediately, preserve screenshots and UTR receipts, and submit your own complaint at [cybercrime.gov.in](https://cybercrime.gov.in/). Hirjo never files complaints automatically.
 
 Other official channels shown by the checker include DoT Chakshu / Sanchar Saathi, National Career Service helpline 1514, UIDAI biometric lock, and the MEA eMigrate portal.
-
----
-
-## Limitations and completion status
-
-Hirjo is not complete. Detector rules are frozen, V1 is live, and V2 is non-live. Synthetic precision/recall of 1.00 are synthetic-only. Reviewer labels remain 0 / 28, and real-world performance has not been measured. Shared identifiers are clues, not proof.
