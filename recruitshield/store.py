@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import secrets
 import shutil
 import sqlite3
@@ -65,6 +66,9 @@ def init_store() -> None:
 
 
 def session_secret() -> str:
+    env_secret = os.environ.get("HIRJO_SESSION_SECRET", "").strip()
+    if env_secret:
+        return env_secret
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if SESSION_KEY_PATH.exists():
         return SESSION_KEY_PATH.read_text(encoding="utf-8").strip()

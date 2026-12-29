@@ -1,0 +1,38 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "hirjo",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-29",
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
+	},
+	"containers": [
+		{
+			"class_name": "HirjoContainer",
+			"scheduling_policy": "durable_object",
+			"images": {
+				"base": {
+					"dockerfile": "./Dockerfile",
+					"build_context": "."
+				}
+			}
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "HIRJO_CONTAINER",
+				"class_name": "HirjoContainer"
+			}
+		]
+	},
+	"exports": {
+		"HirjoContainer": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		}
+	}
+}

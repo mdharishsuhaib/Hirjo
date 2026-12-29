@@ -112,6 +112,15 @@ class SecurityAndStatusTests(unittest.TestCase):
         res = self.client.get("/")
         self.assertEqual(res.headers.get("X-Frame-Options"), "DENY")
 
+    def test_public_workers_host_is_accepted(self):
+        res = self.client.get("/api/health", headers={"Host": "hirjo.example.workers.dev"})
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json()["status"], "ok")
+
+    def test_unknown_host_is_rejected(self):
+        res = self.client.get("/api/health", headers={"Host": "evil.example"})
+        self.assertEqual(res.status_code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()

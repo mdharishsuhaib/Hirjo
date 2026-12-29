@@ -1,13 +1,15 @@
-"""Loopback-only local API for the Hirjo job offer checker."""
+"""HTTP API for the Hirjo job offer checker."""
 
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 
 from flask import Flask, Response, abort, jsonify, request, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from .benchmark import run_all
 from .campaign_check import campaign_overlap_report
@@ -25,15 +27,30 @@ from .privacy import redact_text
 from .report import OFFICIAL_REPORTING_CHANNELS, export_dossier
 from .store import backup_store, init_store, record_audit, register_or_login, session_secret
 
+def _behind_proxy() -> bool:
+    return os.environ.get("HIRJO_BEHIND_PROXY", "").strip() == "1"
+
+
+def trusted_hosts() -> list[str]:
+    hosts = ["127.0.0.1", "localhost", "container", ".workers.dev"]
+    extra = os.environ.get("HIRJO_TRUSTED_HOSTS", "")
+    hosts.extend(part.strip().lower() for part in extra.split(",") if part.strip())
+    return hosts
+
+
 app = Flask(__name__)
 app.config.update(
-    TRUSTED_HOSTS=["127.0.0.1", "localhost"],
+    TRUSTED_HOSTS=trusted_hosts(),
     MAX_CONTENT_LENGTH=MAX_CHARS * 12 + 4096,
     SECRET_KEY=session_secret(),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Strict",
+    SESSION_COOKIE_SECURE=_behind_proxy(),
     SESSION_COOKIE_NAME="hirjo_reviewer",
+    PREFERRED_URL_SCHEME="https" if _behind_proxy() else "http",
 )
+if _behind_proxy():
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1)
 
 _INSPECT_WINDOW_SEC = 60
 _INSPECT_LIMIT = 30
@@ -146,7 +163,7 @@ def json_error(error):
         404: "That page was not found.",
         413: "The submitted text is too large.",
         429: "Too many requests were made. Wait a minute and try again.",
-        500: "The local checker could not complete this request.",
+        500: "The checker could not complete this request.",
     }
     if request.path.startswith("/api/"):
         return jsonify(error=messages.get(code, messages[500])), code
@@ -360,4 +377,6 @@ init_store()
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8765, debug=False, threaded=False)
+    host = os.environ.get("HIRJO_HOST", "127.0.0.1")
+    port = int(os.environ.get("HIRJO_PORT", "8765"))
+    app.run(host=host, port=port, debug=False, threaded=False)
