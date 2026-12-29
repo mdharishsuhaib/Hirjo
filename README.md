@@ -85,7 +85,7 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 - **Knowledge graph, not an identity graph** — the graph links signals, typologies and advisories. It does not create `SAME_AS`, `AFFILIATED_WITH` or `SAME_ENTITY` edges.
 - **Redacted dossier export** — TXT, Markdown, JSON and PDF reports include India reporting channels.
 - **Independent evidence review** — collected public cases receive two reviewer labels. Reviewers do not see Hirjo output. Labels are never manufactured.
-- **Research kept off the live checker** — neural retrieval, GraphRAG v2 scoring and generative RAG are evaluated separately and are not promoted into Detector V1.
+- **Research kept off the live checker** — neural retrieval, campaign-separated GraphRAG v2 scoring and generative RAG are evaluated separately and are not promoted into Detector V1.
 
 ---
 
@@ -470,7 +470,7 @@ The live ranker selects bigram by validation average precision. EMSCAD uses the 
 |---|---|---|
 | Live hybrid retrieval | Recall@5 0.970, MRR 0.957, extractive accuracy 0.960 | 50 reviewed questions |
 | Hybrid neural retrieval | Recall@5 0.970, MRR 0.970 | Research ablation, not the live index |
-| GraphRAG v2 holdout | Precision 0.529, recall 0.750, F1 0.582 | Case-separated, not campaign-separated |
+| GraphRAG v2 holdout | Precision 0.601, recall 0.833, F1 0.663 | Campaign-separated research holdout on 12 cases / 7 campaigns |
 | FLAN-T5-small draft | Correctness 0.12 | Model text before completion |
 | Final presented answer | Correctness 1.00 | Completed pipeline after retrieved-advisory completion |
 | Abstention accuracy | 1.00 | Automatic evaluation; human grading still pending |
@@ -478,13 +478,12 @@ The live ranker selects bigram by validation average precision. EMSCAD uses the 
 
 The 1.00 generative scores measure the completed pipeline, not the model's independent generation quality. Independent human grading of generated answers has not been completed.
 
-Saved measurements are in `results/`. GraphRAG v2 holdout `CITES` precision is 0.25. Paid API cost of $0.00 does not mean local compute is free.
+Saved measurements are in `results/`. GraphRAG v2 holdout `CITES` precision is 0.483. The 18 reviewed graph cases in `recruitshield/knowledge/graph_eval.json` carry campaign grouping keys. Related cases stay in one split. Development uses 6 cases / 6 campaigns. Holdout uses 12 cases / 7 campaigns. Those GraphRAG campaign IDs group related research scenarios. They are not the 14-case real-world reviewer campaign IDs. GraphRAG v2 remains research and does not change the live checker. Paid API cost of $0.00 does not mean local compute is free.
 
 ### Still open
 
 - Independent human grading of generated RAG answers
 - A larger campaign-separated real-world sample before any general accuracy claim
-- Campaign-separated GraphRAG evaluation
 
 ---
 
@@ -597,7 +596,7 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server bi
 python -m unittest discover -s tests -v
 ```
 
-The current suite is 74 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
+The current suite is 75 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
 
 Reproduce the saved evaluations with:
 
@@ -620,7 +619,7 @@ python -m recruitshield.rag_cost
 | `python -m unittest discover -s tests -v` | Privacy, rules, web API, evidence workflow, RAG, graph and research checks | No, if saved artifacts are present |
 | `python -m recruitshield.threat_eval` | Synthetic 1,000-case detector evaluation | No |
 | `python -m recruitshield.rag_eval` | 50-question retrieval benchmark | Neural modes need `data/bert-small/` |
-| `python -m recruitshield.graph_eval_v2` | GraphRAG v2 edge and retrieval scoring | No |
+| `python -m recruitshield.graph_eval_v2` | Campaign-separated GraphRAG v2 edge and retrieval scoring | No |
 | `python -m recruitshield.rag_generation_eval` | Generative RAG automatic scoring | Local FLAN-T5-small |
 | `python -m recruitshield.evidence_validation` | Real-world corpus gate | No. The scored corpus currently holds 14 reviewed holdout cases |
 | `python -m recruitshield.fetch all` | Download EMSCAD CSV and pinned BERT checkpoint | Network |
@@ -667,7 +666,7 @@ Reviewer accounts live in `data/hirjo.db` on the machine or PythonAnywhere accou
 
 ### `/status` still says Hirjo is not complete
 
-That is expected. Hirjo remains incomplete even after the preliminary real-world holdout measurement.
+That is expected. Hirjo remains incomplete even after the preliminary real-world holdout measurement and the campaign-separated GraphRAG research holdout. Independent human grading of generated RAG answers and a larger campaign-separated real-world sample are still open.
 
 ---
 
@@ -682,7 +681,7 @@ Suggested reading order:
 5. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
 6. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
 7. `recruitshield/web.py`, `recruitshield/report.py`, `wsgi.py` and `recruitshield/static/` — checker API, investigation report, exports, PythonAnywhere entry and UI.
-8. `results/` — saved synthetic, retrieval, graph, generative and real-world measurements.
+8. `results/` — saved synthetic, retrieval, campaign-separated GraphRAG, generative and real-world measurements.
 9. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
 **Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **Elevated review signals** — review-only signals were found and the V1 risk stayed Insufficient Evidence. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, three unverified checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.

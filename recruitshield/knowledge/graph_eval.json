@@ -1,6 +1,8 @@
 [
   {
     "id": "g01",
+    "campaign_id": "graph-advance-fee",
+    "split": "holdout",
     "text": "Pay Rs 2500 refundable onboarding fee to hr@okaxis via UPI today.",
     "gold_signals": ["fee_request", "upi_handle_present"],
     "gold_typologies": ["typ:advance_fee"],
@@ -13,6 +15,8 @@
   },
   {
     "id": "g02",
+    "campaign_id": "graph-otp-credential",
+    "split": "development",
     "text": "Share the 6-digit OTP and your UPI PIN with HR onboarding.",
     "gold_signals": ["secret_request"],
     "gold_typologies": ["typ:credential_harvesting"],
@@ -24,6 +28,8 @@
   },
   {
     "id": "g03",
+    "campaign_id": "graph-task-scam",
+    "split": "holdout",
     "text": "Earn Rs 3500 daily by rating hotels. Join our Telegram channel https://t.me/example_tasks urgently.",
     "gold_signals": ["task_scam_signal", "off_platform_messaging_link", "urgency_pressure"],
     "gold_typologies": ["typ:task_job_scam"],
@@ -36,6 +42,8 @@
   },
   {
     "id": "g04",
+    "campaign_id": "graph-overseas-visa",
+    "split": "holdout",
     "text": "Pay Rs 18000 visa processing fee and send passport copy for the Dubai job.",
     "gold_signals": ["fee_request", "overseas_offer", "government_id_request"],
     "gold_typologies": ["typ:overseas_visa_scam", "typ:advance_fee"],
@@ -48,6 +56,8 @@
   },
   {
     "id": "g05",
+    "campaign_id": "graph-campus-internship",
+    "split": "development",
     "text": "Campus internship letter: transfer Rs 1200 training kit deposit and laptop security fee.",
     "gold_signals": ["fee_request", "campus_internship_scam"],
     "gold_typologies": ["typ:campus_internship", "typ:advance_fee"],
@@ -60,6 +70,8 @@
   },
   {
     "id": "g06",
+    "campaign_id": "graph-domain-impersonation",
+    "split": "holdout",
     "text": "Offer from Global FinTech HR Desk sent from hr.recruiting2026@gmail.com with shortened link https://bit.ly/3xOfferLetter.",
     "gold_signals": ["free_webmail_contact", "url_shortener_link"],
     "gold_typologies": ["typ:domain_impersonation"],
@@ -72,6 +84,8 @@
   },
   {
     "id": "g07",
+    "campaign_id": "graph-identity-docs",
+    "split": "development",
     "text": "Provide Aadhaar card, PAN card and bank passbook photo before round 1.",
     "gold_signals": ["government_id_request"],
     "gold_typologies": ["typ:credential_harvesting"],
@@ -83,6 +97,8 @@
   },
   {
     "id": "g08",
+    "campaign_id": "graph-remote-interview",
+    "split": "development",
     "text": "Install AnyDesk and share the OTP so we can complete interview verification.",
     "gold_signals": ["software_install", "secret_request"],
     "gold_typologies": ["typ:malware_interview", "typ:credential_harvesting"],
@@ -94,6 +110,8 @@
   },
   {
     "id": "g09",
+    "campaign_id": "graph-money-mule",
+    "split": "development",
     "text": "Receive customer payments in your personal account and forward them to our vendor.",
     "gold_signals": ["money_mule", "personal_account_transfer"],
     "gold_typologies": ["typ:money_mule", "typ:advance_fee"],
@@ -105,6 +123,8 @@
   },
   {
     "id": "g10",
+    "campaign_id": "graph-qr-pin",
+    "split": "development",
     "text": "Scan this QR code and enter your UPI PIN to receive the stipend refund.",
     "gold_signals": ["qr_payment", "secret_request"],
     "gold_typologies": ["typ:credential_harvesting"],
@@ -116,6 +136,8 @@
   },
   {
     "id": "g11",
+    "campaign_id": "graph-task-scam",
+    "split": "holdout",
     "text": "Direct selection without interview. Guaranteed income Rs 5000 per day liking YouTube videos. Message on WhatsApp https://wa.me/919000012345.",
     "gold_signals": ["unrealistic_pay", "task_scam_signal", "off_platform_messaging_link"],
     "gold_typologies": ["typ:task_job_scam"],
@@ -127,6 +149,8 @@
   },
   {
     "id": "g12",
+    "campaign_id": "graph-advance-fee",
+    "split": "holdout",
     "text": "Application fee is mandatory for shortlisting. Submit Rs 750 today.",
     "gold_signals": ["fee_request"],
     "gold_typologies": ["typ:advance_fee"],
@@ -138,6 +162,8 @@
   },
   {
     "id": "g13",
+    "campaign_id": "graph-overseas-visa",
+    "split": "holdout",
     "text": "Work abroad on a visit visa and pay recruitment charges to the agent.",
     "gold_signals": ["overseas_offer", "fee_request"],
     "gold_typologies": ["typ:overseas_visa_scam", "typ:advance_fee"],
@@ -149,6 +175,8 @@
   },
   {
     "id": "g14",
+    "campaign_id": "graph-overseas-visa",
+    "split": "holdout",
     "text": "Surrender your passport to the overseas recruiter before visa stamping.",
     "gold_signals": ["passport_surrender", "overseas_offer"],
     "gold_typologies": ["typ:overseas_visa_scam"],
@@ -159,6 +187,8 @@
   },
   {
     "id": "g15",
+    "campaign_id": "graph-gov-fee-portal",
+    "split": "holdout",
     "text": "This government recruitment notice is only valid if you pay the processing fee on this unofficial portal.",
     "gold_signals": ["government_branding", "fee_request"],
     "gold_typologies": ["typ:domain_impersonation", "typ:advance_fee"],
@@ -169,6 +199,8 @@
   },
   {
     "id": "g16",
+    "campaign_id": "graph-domain-impersonation",
+    "split": "holdout",
     "text": "You have been shortlisted even though the vacancy is not listed on our careers page. Continue on WhatsApp.",
     "gold_signals": ["unlisted_shortlist", "off_platform_messaging_link"],
     "gold_typologies": ["typ:domain_impersonation"],
@@ -179,6 +211,8 @@
   },
   {
     "id": "g17",
+    "campaign_id": "graph-legit-interview",
+    "split": "holdout",
     "text": "Thank you for applying. Are you available Tuesday at 3 PM for a technical panel interview?",
     "gold_signals": [],
     "gold_typologies": [],
@@ -187,6 +221,8 @@
   },
   {
     "id": "g18",
+    "campaign_id": "graph-safety-warning",
+    "split": "holdout",
     "text": "We never ask candidates to pay registration fees or share OTPs. Apply only through our official careers portal.",
     "gold_signals": [],
     "gold_typologies": [],

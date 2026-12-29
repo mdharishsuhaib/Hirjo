@@ -29,7 +29,41 @@ POLICIES = (
 
 
 def _split_name(case: dict) -> str:
-    return "holdout" if case["id"] >= "g11" else "development"
+    split = case.get("split")
+    if split not in {"development", "holdout"}:
+        raise ValueError(f"{case.get('id')}: split must be development or holdout")
+    if not case.get("campaign_id"):
+        raise ValueError(f"{case.get('id')}: campaign_id is required as a grouping key")
+    return split
+
+
+def _campaign_split_report(cases: list[dict]) -> dict:
+    campaigns = defaultdict(lambda: {"case_ids": [], "splits": set()})
+    for case in cases:
+        campaign_id = case["campaign_id"]
+        campaigns[campaign_id]["case_ids"].append(case["id"])
+        campaigns[campaign_id]["splits"].add(_split_name(case))
+    rows = []
+    overlap_errors = []
+    for campaign_id, info in sorted(campaigns.items()):
+        splits = sorted(info["splits"])
+        if len(splits) > 1:
+            overlap_errors.append(f"{campaign_id}: related cases are split across {splits}")
+        rows.append({
+            "campaign_id": campaign_id,
+            "case_ids": info["case_ids"],
+            "splits": splits,
+            "kept_together": len(splits) <= 1,
+        })
+    if overlap_errors:
+        raise ValueError("; ".join(overlap_errors))
+    return {
+        "campaign_count": len(rows),
+        "development_campaigns": [row["campaign_id"] for row in rows if row["splits"] == ["development"]],
+        "holdout_campaigns": [row["campaign_id"] for row in rows if row["splits"] == ["holdout"]],
+        "campaigns": rows,
+        "overlap_errors": overlap_errors,
+    }
 
 
 def _edge_key(edge) -> str:
@@ -213,8 +247,11 @@ def _score_cases(cases: list[dict], min_confidence: float, policy: dict) -> dict
 
 def evaluate_graph_v2() -> dict:
     cases = json.loads(CASE_PATH.read_text(encoding="utf-8"))
+    campaign_split = _campaign_split_report(cases)
     development = [case for case in cases if _split_name(case) == "development"]
     holdout = [case for case in cases if _split_name(case) == "holdout"]
+    if not development or not holdout:
+        raise ValueError("campaign-separated GraphRAG evaluation needs both development and holdout cases")
 
     development_grid = []
     best = None
@@ -263,8 +300,10 @@ def evaluate_graph_v2() -> dict:
             "Action, authority and escalation schema neighbours are treated as inferred and are not scored as predicted case edges.",
             "Documented investigation edges are scored separately from inferred identifier clues.",
             "Shared phone, UPI or email identifiers do not create SAME_AS or AFFILIATED_WITH edges.",
-            "The confidence threshold and citation policy are selected on development cases only.",
-            "Holdout cases g11-g18 are scored once after selection against the original reviewed gold_edges.",
+            "Campaign IDs are grouping keys only. Related GraphRAG cases stay in one split.",
+            "Original holdout cases remain holdout. Development siblings of a holdout campaign move to holdout so the campaign is not split.",
+            "The confidence threshold and citation policy are selected on the campaign-separated development cases only.",
+            "Holdout campaigns are scored once after selection against the original reviewed gold_edges.",
         ],
         "relationship_catalog": {
             "documented": [
@@ -279,11 +318,17 @@ def evaluate_graph_v2() -> dict:
             ),
         },
         "split": {
+            "method": "campaign-separated",
             "development": [case["id"] for case in development],
             "holdout": [case["id"] for case in holdout],
+            "development_campaigns": campaign_split["development_campaigns"],
+            "holdout_campaigns": campaign_split["holdout_campaigns"],
+            "campaign_count": campaign_split["campaign_count"],
+            "campaigns": campaign_split["campaigns"],
             "note": (
-                "The 18 reviewed cases do not carry campaign IDs. The holdout is case-separated "
-                "and untouched after development selection. It is not independent campaign adjudication."
+                "Related GraphRAG cases share a campaign_id grouping key and stay in one split. "
+                "This is a campaign-separated research holdout on reviewed graph cases. "
+                "It is not the 14-case real-world reviewer sample and not independent real-world adjudication."
             ),
         },
         "acceptance_target": {
@@ -304,7 +349,8 @@ def evaluate_graph_v2() -> dict:
         "limitations": [
             "This remains a signal-typology-advisory graph, not a live employer identity graph.",
             "Reviewed gold edges are sparse. Extra schema-valid actions are not treated as reviewed case relationships.",
-            "Holdout cases are case-separated research cases, not independent real-world adjudication.",
+            "Holdout cases are campaign-separated research cases, not independent real-world adjudication.",
+            "GraphRAG campaign IDs group related research scenarios. They are not the real-world reviewer campaign IDs.",
             "Detector V1 was not changed.",
         ],
     }

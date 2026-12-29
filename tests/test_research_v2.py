@@ -31,6 +31,24 @@ class GraphV2Tests(unittest.TestCase):
         self.assertGreater(report["v1_false_positive_audit"]["false_positive_count"], 0)
         self.assertIn("CONTACT_CASE_ASSOCIATION", report["relationship_catalog"]["inferred_clues"])
 
+    def test_graph_holdout_is_campaign_separated(self):
+        report = evaluate_graph_v2()
+        split = report["split"]
+        self.assertEqual(split["method"], "campaign-separated")
+        self.assertTrue(split["campaigns"])
+        self.assertTrue(all(row["kept_together"] for row in split["campaigns"]))
+        development = set(split["development"])
+        holdout = set(split["holdout"])
+        self.assertTrue(development)
+        self.assertTrue(holdout)
+        self.assertTrue(development.isdisjoint(holdout))
+        for row in split["campaigns"]:
+            case_ids = set(row["case_ids"])
+            self.assertTrue(case_ids <= development or case_ids <= holdout)
+        cases = json.loads((ROOT / "recruitshield/knowledge/graph_eval.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 18)
+        self.assertTrue(all(case.get("campaign_id") and case.get("split") for case in cases))
+
 
 class CostBenchmarkTests(unittest.TestCase):
     def test_cost_report_separates_api_cost_from_compute(self):
