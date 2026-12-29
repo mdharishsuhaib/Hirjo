@@ -192,7 +192,7 @@ def evaluate_generation() -> dict:
     ANSWERS_PATH.write_text(json.dumps({"answers": rows, "abstentions": abstain_rows}, indent=2) + "\n", encoding="utf-8")
     review = {
         "status": "pending",
-        "rubric": "research/rag_generation/RUBRIC.md",
+        "rubric": "README.md",
         "note": "Independent human scores have not been entered. Automatic scores are not a substitute.",
         "items": (
             [_review_item(row["id"], row["answer"], False) for row in rows]
