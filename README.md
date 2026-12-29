@@ -28,7 +28,7 @@ Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com](http
 
 It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text. Pasted text is sent to the hosted checker for that request only.
 
-Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 is non-live. Real-world fraud-detection performance has **not** been measured.
+Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 classification is non-live. Every submitted offer or message gets an investigation report: `High Risk` or `Insufficient Evidence`, three unverified checks, findings kept separate from investigation signals, and Priority 2 review signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals do not by themselves become `High Risk`. A preliminary reviewer-referenced real-world holdout measurement is available. It is not a general fraud-detection accuracy claim.
 
 ---
 
@@ -67,7 +67,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 5. **Rank:** the saved TF-IDF bigram model scores the redacted text. The score is an uncalibrated review signal, not a fraud probability.
 6. **Graph:** extracted signals are mapped onto a local signal-typology-advisory graph. Shared phone numbers, emails or UPI IDs are clues, not proof of identity or affiliation.
 7. **Retrieve:** hybrid TF-IDF + FAISS retrieval returns cited local advisories. The live path is extractive. Generative answering is a separate research path.
-8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, keeps employer, recruiter and vacancy unverified, and can export a redacted dossier as TXT, Markdown, JSON or PDF.
+8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, shows employer, recruiter and vacancy as unverified, keeps harmful-demand findings separate from investigation signals, adds Priority 2 review signals for the submitted message, and can export a redacted dossier as TXT, Markdown, JSON or PDF.
 
 A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a valid result. Hirjo never files a complaint for you.
 
@@ -79,12 +79,12 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
-- **Frozen live detector** — Detector V1 is the live checker. Detector V2 is a non-live research path and currently preserves V1 decisions.
+- **Frozen live detector** — Detector V1 is the live checker. Every submitted offer or message gets the Priority 1 investigation report: High Risk or Insufficient Evidence, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 investigation signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals do not by themselves become `High Risk`. Detector V2 classification remains non-live and preserves V1 decisions.
 - **Saved model ranking** — the live ranker is the TF-IDF bigram model, selected by validation average precision. BERT remains an experimental ranker.
 - **Cited local advisories** — hybrid retrieval over 14 official advisories, with citation checks. Links in the pasted message are never opened.
 - **Knowledge graph, not an identity graph** — the graph links signals, typologies and advisories. It does not create `SAME_AS`, `AFFILIATED_WITH` or `SAME_ENTITY` edges.
 - **Redacted dossier export** — TXT, Markdown, JSON and PDF reports include India reporting channels.
-- **Independent evidence review** — collected public cases wait for two reviewer labels. Reviewers do not see Hirjo output. Labels are never manufactured.
+- **Independent evidence review** — collected public cases receive two reviewer labels. Reviewers do not see Hirjo output. Labels are never manufactured.
 - **Research kept off the live checker** — neural retrieval, GraphRAG v2 scoring and generative RAG are evaluated separately and are not promoted into Detector V1.
 
 ---
@@ -106,6 +106,7 @@ flowchart TD
         Health["/api/health and /api/status"]
         Privacy["privacy.py<br/>PII redaction"]
         Rules["detector_v1.py<br/>frozen rules"]
+        Signals["detector_v2.py<br/>investigation signals"]
         Rank["bigram ranker<br/>artifacts/bigram"]
         Graph["graph.py<br/>signal-typology-advisory graph"]
         RAG["rag.py<br/>hybrid TF-IDF + FAISS"]
@@ -123,6 +124,8 @@ flowchart TD
     Rank --> Graph
     Graph --> RAG
     Privacy --> RAG
+    Rules --> Signals
+    Signals --> UI
     Evidence --> Store
     Inspect -- "redacted report" --> UI
 ```
@@ -134,7 +137,7 @@ flowchart TD
 
 ### Project Pipeline
 
-Every live check runs through `inspect()` in `recruitshield/detector_v1.py`.
+Every live check runs Detector V1 first, then attaches investigation signals without changing the V1 risk.
 
 ```mermaid
 flowchart LR
@@ -144,7 +147,8 @@ flowchart LR
     C --> E["5. Signal graph"]
     D --> E
     E --> F["6. Cited advisories"]
-    F --> G["7. Result and export"]
+    F --> G["7. Investigation signals"]
+    G --> H["8. Result and export"]
 ```
 
 | # | Step | What happens | Engine | Output |
@@ -154,7 +158,8 @@ flowchart LR
 | 3 | Rank | Scores the redacted description with the saved bigram model | `artifacts/bigram/` | Uncalibrated review score, or a skip reason |
 | 4 | Graph | Extracts signals and retrieves typology and advisory paths | NetworkX graph | Active signals, matched typologies, subgraph |
 | 5 | Retrieve | Hybrid TF-IDF + FAISS retrieval with graph boosts | `rag.py`, mode `hybrid_graph` | Cited advisory guidance |
-| 6 | Report | Separates evidence from the investigation signal and never verifies the employer | `web.py` / `report.py` | Checker result and optional dossier |
+| 6 | Investigate | Adds Priority 2 review signals and matching next steps | `detector_v2.py` | Investigation signals that do not change V1 risk |
+| 7 | Report | Separates findings from investigation signals and never verifies the employer | `web.py` / `report.py` | Investigation report and optional dossier |
 
 **When something is skipped or limited:**
 
@@ -183,7 +188,7 @@ Hirjo/
 │   └── split.csv                # Reproducible EMSCAD split
 ├── recruitshield/
 │   ├── detector_v1.py           # Live frozen detector
-│   ├── detector_v2.py           # Non-live detector path
+│   ├── detector_v2.py           # Investigation signals; V2 classification stays non-live
 │   ├── detector.py              # Detector selector
 │   ├── privacy.py               # Identifier redaction
 │   ├── threats.py               # Threat catalogue matching
@@ -297,9 +302,9 @@ No separate frontend install is required. Flask serves `recruitshield/static/`.
 
 | Page | Live URL | Purpose |
 |---|---|---|
-| Checker | [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) | Paste an offer, view the result, export a dossier |
+| Checker | [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) | Paste an offer or message, view the investigation report, export a dossier |
 | Evidence review | [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review) | Two-person labelling of collected public cases |
-| Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Current validation counts. Does not claim completion |
+| Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Validation counts, live detector V1, non-live V2 classification, and Priority 2 investigation signals. Does not claim completion |
 
 The checker keeps the pasted text in the browser until you start a new case. It does not keep an offer-history database.
 
@@ -317,7 +322,7 @@ Public base URL: `https://mdharis.pythonanywhere.com`. A source run uses `http:/
 
 ### `GET /api/status`
 
-Returns synthetic-case counts, collected public cases, reviewer-label progress and `realworld_performance: "Not measured"`.
+Returns synthetic-case counts, collected public cases, reviewer-label progress, live detector V1, non-live Detector V2 classification, Priority 2 investigation-signal status, and the current real-world measurement status.
 
 ### `GET /api/monitor`
 
@@ -331,7 +336,7 @@ Request counts for the running checker. Offer text is not stored.
 
 The response includes `risk`, `status_label`, `evidence`, `review_signals`, `investigation`, redacted text, ranking, graph context, cited RAG guidance, a checklist, actions and India reporting channels.
 
-`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified.
+`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified. `investigation.v2_review_signals` holds Priority 2 review signals for the submitted text. Those signals can update the investigation status, outcome and next steps. They do not change the V1 risk.
 
 ### `POST /api/report/export`
 
@@ -339,7 +344,7 @@ The response includes `risk`, `status_label`, `evidence`, `review_signals`, `inv
 { "report": { "...": "inspect result" }, "format": "pdf" }
 ```
 
-`format` may be `txt`, `md`, `json` or `pdf`.
+`format` may be `txt`, `md`, `json` or `pdf`. TXT, Markdown and PDF exports keep findings separate from investigation signals and include the three unverified checks.
 
 ### Evidence review
 
@@ -380,8 +385,8 @@ Hirjo has a small SQLite database for reviewer workflow only. Submitted offer te
 | `data/hirjo.db` → `reviewers` | `reviewer_id`, `salt`, `password_hash`, `created_at_utc`. Passphrases are stored as salted PBKDF2 hashes |
 | `data/hirjo.db` → `audit_events` | `event`, `payload`, `created_at_utc` for reviewer actions |
 | `data/session.key` | Flask session secret. Created on first start |
-| `recruitshield/knowledge/evidence_inbox.json` | Collected public cases waiting for two independent labels |
-| `recruitshield/knowledge/realworld_corpus.json` | Scored real-world corpus. Empty until independently reviewed cases exist |
+| `recruitshield/knowledge/evidence_inbox.json` | Collected public cases for independent review. Reviewer reasoning stays in the private backup |
+| `recruitshield/knowledge/realworld_corpus.json` | Reviewed real-world corpus with finalized labels |
 | `backups/` | Private copies of the review database and inbox. Created only after a signed-in backup |
 
 `data/` and `backups/` are excluded from Git.
@@ -420,8 +425,8 @@ Hirjo has a small SQLite database for reviewer workflow only. Submitted offer te
 | Threat catalogue | 22 scenarios, S01–S22 | `recruitshield/knowledge/threat_catalogue.json` |
 | Synthetic corpus | 1,000 cases | `recruitshield/knowledge/adversarial_corpus.json` |
 | Public cases collected | 14 review-ready message transcripts | `recruitshield/knowledge/evidence_inbox.json` |
-| Reviewer labels | 0 / 28 | `recruitshield/knowledge/evidence_inbox.json` |
-| Real-world performance | Not measured | `results/realworld_eval.json` |
+| Reviewer labels | 28 / 28 | Live review portal; private backup |
+| Real-world performance | Preliminary holdout measurement | `results/realworld_eval.json` |
 | Public hosting | PythonAnywhere Free | `wsgi.py` |
 | Free web-app renew | One month unless renewed | PythonAnywhere Web tab |
 | Free workers | One request at a time | PythonAnywhere Free |
@@ -439,12 +444,14 @@ These figures are the current saved measurements. They are not real-world Hirjo 
 | Synthetic cases | 1,000 (800 development + 200 holdout) |
 | Synthetic precision/recall | 1.00, synthetic-only |
 | Public cases collected | 14 review-ready message transcripts |
-| Reviewer labels | 0 / 28 |
-| Scored real-world cases | 0 |
-| Real-world performance | Not measured |
+| Reviewer labels | 28 / 28 |
+| Scored real-world cases | 14 |
+| Real-world performance | Preliminary holdout measurement |
 | Detector rules | Frozen |
 | Live detector | V1 |
-| Detector V2 | Non-live |
+| Priority 1 investigation report | Live for every submitted offer or message |
+| Priority 2 investigation signals | Live on the investigation report |
+| Detector V2 | Non-live classification. V1 decisions stay unchanged |
 
 The 200-case holdout uses unseen wording from related templates, not independent fraud campaigns.
 
@@ -476,17 +483,31 @@ Saved measurements are in `results/`. GraphRAG v2 holdout `CITES` precision is 0
 ### Still open
 
 - Independent human grading of generated RAG answers
-- 28 independent reviewer labels across the 14 review-ready public recruitment messages
-- Real-world fraud-detection performance measurement
+- A larger campaign-separated real-world sample before any general accuracy claim
 - Campaign-separated GraphRAG evaluation
 
 ---
 
 ## Independent Real-World Validation
 
-Public recruitment messages wait in `recruitshield/knowledge/evidence_inbox.json` for two independent reviewer labels. The current review queue holds 14 redacted message transcripts. Two further candidate cases stay out of the queue because the public source does not reproduce a usable message transcript. Reviewers must not see Hirjo output. Allowed labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. Disagreements stay unresolved unless an independent adjudication is recorded.
+The review queue holds 14 redacted message transcripts in `recruitshield/knowledge/evidence_inbox.json`. Two further candidate cases stay out of the queue because the public source does not reproduce a usable message transcript. Reviewers did not see Hirjo output. Allowed labels are `high_risk`, `suspicious`, `legitimate` and `unresolved`. Two independent reviewers completed 28 labels. Thirteen cases agreed. RW-P-0002 disagreed and was adjudicated by an independent third person. Reviewer reasoning stays in the private backup.
 
-A case can enter `recruitshield/knowledge/realworld_corpus.json` only with a source URL, publication date, redacted text, two reviewer labels and a campaign identifier. Related campaigns stay in one split. Until that corpus is scored, real-world performance remains not measured.
+The scored corpus is `recruitshield/knowledge/realworld_corpus.json`. Related campaigns stay in one split. All 14 scored cases are holdout cases, because Detector V1 stayed frozen and was not tuned on this sample. Human labels are reviewer decisions, not court-proven fraud findings. Complaint-site records remain allegations unless independently corroborated. Suspicious labels are reported separately and are not counted as confirmed fraud.
+
+Saved holdout results for frozen Detector V1 are in `results/realworld_eval.json`:
+
+| Measure | Result |
+|---|---|
+| Scored cases / campaigns | 14 / 14 |
+| Reference labels | 9 high_risk, 2 suspicious, 3 legitimate |
+| High-risk recall | 2 / 9 = 0.22, 95% CI 0.06 to 0.55 |
+| Precision | 2 / 2 = 1.00, 95% CI 0.34 to 1.00 |
+| F1 | 0.36 |
+| Legitimate specificity | 3 / 3 = 1.00, 95% CI 0.44 to 1.00 |
+| Balanced accuracy | 0.61 |
+| Suspicious cases flagged High Risk | 0 / 2 |
+
+Detector V1 returned `High Risk` on RW-0009 and RW-0012 only. The other reviewer-labelled high_risk messages stayed `Insufficient Evidence`. These figures are a preliminary reviewer-referenced holdout measurement on 14 cases. They cannot support a broad real-world fraud-detection accuracy claim. Synthetic 1.00 scores remain a separate benchmark.
 
 ```powershell
 python -m recruitshield.evidence_review --list
@@ -556,6 +577,8 @@ The free web app expires after one month unless you log in and renew it. One wor
 
 Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
 
+The public site already shows the investigation report and Priority 2 investigation signals. After this repository is updated, upload the current checker files to `/home/mdharis/Hirjo` and reload the web app so the live report also uses the combined next steps for those signals. Do not upload `data/`, `backups/`, `data/hirjo.db` or `data/session.key`.
+
 `Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere. A Cloudflare deploy uses `wrangler.jsonc` and `npx wrangler deploy`.
 
 ### Source run
@@ -574,7 +597,7 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server bi
 python -m unittest discover -s tests -v
 ```
 
-The current suite is 68 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
+The current suite is 74 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
 
 Reproduce the saved evaluations with:
 
@@ -599,7 +622,7 @@ python -m recruitshield.rag_cost
 | `python -m recruitshield.rag_eval` | 50-question retrieval benchmark | Neural modes need `data/bert-small/` |
 | `python -m recruitshield.graph_eval_v2` | GraphRAG v2 edge and retrieval scoring | No |
 | `python -m recruitshield.rag_generation_eval` | Generative RAG automatic scoring | Local FLAN-T5-small |
-| `python -m recruitshield.evidence_validation` | Real-world corpus gate | No. The scored corpus is still empty |
+| `python -m recruitshield.evidence_validation` | Real-world corpus gate | No. The scored corpus currently holds 14 reviewed holdout cases |
 | `python -m recruitshield.fetch all` | Download EMSCAD CSV and pinned BERT checkpoint | Network |
 
 Some evaluation commands rewrite latency or cost files in `results/`. Quality targets should stay the same; timings can move between runs.
@@ -644,7 +667,7 @@ Reviewer accounts live in `data/hirjo.db` on the machine or PythonAnywhere accou
 
 ### `/status` still says Hirjo is not complete
 
-That is expected. Reviewer labels are 0 / 28 and real-world performance has not been measured.
+That is expected. Hirjo remains incomplete even after the preliminary real-world holdout measurement.
 
 ---
 
@@ -652,16 +675,17 @@ That is expected. Reviewer labels are 0 / 28 and real-world performance has not 
 
 Suggested reading order:
 
-1. `recruitshield/privacy.py` — identifier redaction before any later step.
-2. `recruitshield/detector_v1.py` — live `inspect()` pipeline and the never-safe outcome.
-3. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
-4. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
-5. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
-6. `recruitshield/web.py`, `wsgi.py` and `recruitshield/static/` — checker API, PythonAnywhere entry and UI.
-7. `results/` — saved synthetic, retrieval, graph and generative measurements.
-8. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
+1. `recruitshield/privacy.py` — identifier redaction and privacy-safe investigation features.
+2. `recruitshield/detector_v1.py` — frozen live classification and the never-safe outcome.
+3. `recruitshield/detector_v2.py` — Priority 2 investigation signals attached after V1, without promoting V2 classification.
+4. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
+5. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
+6. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
+7. `recruitshield/web.py`, `recruitshield/report.py`, `wsgi.py` and `recruitshield/static/` — checker API, investigation report, exports, PythonAnywhere entry and UI.
+8. `results/` — saved synthetic, retrieval, graph, generative and real-world measurements.
+9. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
-**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live path that currently preserves V1 decisions. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
+**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, three unverified checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
 
 ---
 

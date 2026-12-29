@@ -1,39 +1,296 @@
-"""Hirjo Detector V2. Development path that preserves V1 classification decisions."""
+"""Hirjo Detector V2. Investigation path that preserves V1 decisions."""
 
 from __future__ import annotations
 
+import re
+
 from .detector_v1 import inspect as inspect_v1
+from .privacy import extract_safe_features, redact_text
+
+WARNING_RE = re.compile(
+    r"\b(?:never|avoid|beware|warning|do not|don't|dont|doesn't|won't|shouldn't|mustn't)\b",
+    re.IGNORECASE,
+)
 
 THREE_QUESTIONS = (
     {
         "id": "employer",
         "question": "Is the employer authentic?",
         "verified": False,
+        "status": "Not independently verified",
     },
     {
         "id": "recruiter",
         "question": "Is the recruiter authorized?",
         "verified": False,
+        "status": "Not independently verified",
     },
     {
         "id": "opportunity",
         "question": "Is the specific vacancy, offer or request genuine?",
         "verified": False,
+        "status": "Not independently verified",
     },
 )
 
+REVIEW_PATTERNS = (
+    (
+        "selected_without_process",
+        re.compile(
+            r"\b(?:selected|shortlisted|hired)\b.{0,40}\bwithout\b.{0,20}\b(?:interview|application|assessment)\b"
+            r"|\bno interview\b",
+            re.IGNORECASE,
+        ),
+        "The message claims selection without a credible application or interview history.",
+    ),
+    (
+        "off_platform_joining",
+        re.compile(
+            r"\b(?:telegram|whatsapp)\b.{0,50}\b(?:hr|joining|interview|offer|recruiter)\b"
+            r"|\b(?:hr|joining|interview|offer|recruiter)\b.{0,50}\b(?:telegram|whatsapp)\b",
+            re.IGNORECASE,
+        ),
+        "The message moves hiring or joining onto Telegram or WhatsApp.",
+    ),
+    (
+        "task_recruitment",
+        re.compile(
+            r"\b(?:rate|rating|like|liking|review|reviewing)\b.{0,40}\b(?:place|product|hotel|app|listing|video)s?\b"
+            r"|\b(?:task|commission)\b.{0,40}\b(?:earn|withdraw|unlock)\b"
+            r"|\b(?:prepaid task|task[- ]based (?:job|work)|commission[- ]based task|merchant task)s?\b"
+            r"|\b(?:complete|finish)\b.{0,20}\btasks?\b.{0,40}\b(?:earn|commission|withdraw|unlock)\b"
+            r"|\b(?:product optimization|daily performance-based earnings)\b",
+            re.IGNORECASE,
+        ),
+        "The message describes rating, liking or task work as the job.",
+    ),
+    (
+        "task_earnings_unlock",
+        re.compile(
+            r"\b(?:unlock|release|withdraw)\b.{0,40}\b(?:earnings|commission|tasks?|wallet)\b"
+            r"|\b(?:earnings|commission|wallet)\b.{0,40}\b(?:unlock|release|withdraw)\b",
+            re.IGNORECASE,
+        ),
+        "The message ties displayed task earnings to an unlock or withdrawal step.",
+    ),
+    (
+        "unrealistic_compensation",
+        re.compile(
+            r"\b(?:earn|salary|income)\b.{0,40}\b(?:per day|daily|a day)\b.{0,20}\b(?:rs\.?|inr|₹)?\s*[0-9,]{4,}"
+            r"|\bwork from home\b.{0,40}\b(?:rs\.?|inr|₹)\s*[0-9,]{4,}",
+            re.IGNORECASE,
+        ),
+        "The message claims unusually high pay for lightly described work.",
+    ),
+    (
+        "unverified_document_channel",
+        re.compile(
+            r"\b(?:send|share|submit|upload|provide|whatsapp)\b.{0,50}\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|marksheet|mark sheet|bank statements?|salary slips?|id proof|identity documents?|identification documents?)\b",
+            re.IGNORECASE,
+        ),
+        "The message asks for identity or financial documents through the current channel.",
+    ),
+    (
+        "document_harvesting",
+        re.compile(
+            r"\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|id proof)\b.{0,40}\b(?:selfie|photo|scan|copy|front and back)\b"
+            r"|\b(?:selfie|photo)\b.{0,30}\b(?:with )?(?:aadhaar|aadhar|pan|passport|id)\b"
+            r"|\b(?:submit|send|share|upload)\b.{0,40}\b(?:kyc|identity pack|full kyc)\b",
+            re.IGNORECASE,
+        ),
+        "The message asks for identity documents, selfies or a KYC pack before the employer is verified.",
+    ),
+    (
+        "fake_interview_channel",
+        re.compile(
+            r"\b(?:private|unofficial|instant|direct)\b.{0,24}\b(?:video )?interview\b"
+            r"|\binterview\b.{0,40}\b(?:without (?:an )?application|no application|no resume)\b"
+            r"|\b(?:ai|automated|recorded)\b.{0,20}\binterview\b"
+            r"|\binterview\b.{0,50}\b(?:identity[- ]verification|facial recording|submit (?:your )?(?:id|aadhaar|pan))\b"
+            r"|\bidentity[- ]verification\b"
+            r"|\b(?:facial|biometric|face)\b.{0,30}\b(?:recording|verification|scan|video)\b",
+            re.IGNORECASE,
+        ),
+        "The interview request is unofficial, automated, or tied to identity capture.",
+    ),
+    (
+        "remote_access_request",
+        re.compile(
+            r"\b(?:anydesk|teamviewer|ultraviewer|rustdesk|ammyy|remote desktop|screen[- ]shar(?:e|ing)|remote[- ]access)\b"
+            r"|\b(?:install|download)\b.{0,40}\b(?:interview|assessment)\b.{0,30}\b(?:apk|exe|client|application|software)\b",
+            re.IGNORECASE,
+        ),
+        "The message asks for remote-access, screen-sharing or interview software.",
+    ),
+    (
+        "claimed_hr_authority",
+        re.compile(
+            r"\b(?:i am|this is)\b.{0,30}\b(?:hr|human resources|recruiter|talent acquisition)\b"
+            r"|\bhr representative\b",
+            re.IGNORECASE,
+        ),
+        "The sender claims HR or recruiter authority that has not been independently verified.",
+    ),
+)
+
+
+def _clauses(text: str) -> list[str]:
+    clauses = []
+    for line in text.splitlines() or [text]:
+        clauses.extend(part.strip() for part in re.split(r"(?<!\d)\.|\.(?!\d)|[!?;。]+", line) if part.strip())
+    return clauses
+
+
+def investigate_review_signals(text: str, safe_features: dict) -> list[dict]:
+    found = {}
+    redacted = redact_text(text).redacted_text
+    for clause in _clauses(redacted):
+        if WARNING_RE.search(clause):
+            continue
+        for code, pattern, reason in REVIEW_PATTERNS:
+            if pattern.search(clause):
+                found.setdefault(code, {"code": code, "reason": reason, "layer": "recruitment_risk_investigation"})
+    tags = set(safe_features.get("forensic_tags") or [])
+    if "lookalike_recruitment_domain" in tags:
+        found.setdefault("lookalike_domain", {
+            "code": "lookalike_domain",
+            "reason": "A careers-style or lookalike domain needs independent checking.",
+            "layer": "recruitment_risk_investigation",
+        })
+    if "off_platform_messaging_link" in tags or "free_webmail_contact" in tags:
+        found.setdefault("unverified_contact_channel", {
+            "code": "unverified_contact_channel",
+            "reason": "The contact channel is not independently verified as an official employer channel.",
+            "layer": "recruitment_risk_investigation",
+        })
+    if safe_features.get("payment_request_present") and not safe_features.get("credential_request_present"):
+        found.setdefault("payment_request_present", {
+            "code": "payment_request_present",
+            "reason": "A payment action is present. This is an investigation signal unless a harmful demand is established.",
+            "layer": "recruitment_risk_investigation",
+        })
+    return list(found.values())
+
+
+PAUSE_ACTION = (
+    "Pause and confirm the recruiter, vacancy and request through contact details obtained independently."
+)
+SIGNAL_ACTIONS = {
+    "task_recruitment": "Do not treat rating, liking or task work as a confirmed job, and do not pay to start it.",
+    "task_earnings_unlock": "Do not pay to unlock displayed task earnings, commission or a wallet withdrawal.",
+    "unrealistic_compensation": "Confirm unusually high pay claims on the employer's official careers page before you reply.",
+    "fake_interview_channel": "Confirm the interview through the employer's official careers page or published HR contact.",
+    "remote_access_request": "Do not install remote-access software or enable screen sharing for an unverified recruiter.",
+    "document_harvesting": "Do not send Aadhaar, PAN, passport scans or facial recordings to an unverified recruiter.",
+    "unverified_document_channel": "Do not send identity or financial documents through this unverified channel.",
+    "off_platform_joining": "Confirm the recruiter through contact details published by the employer, not only through Telegram or WhatsApp.",
+    "selected_without_process": "Confirm the vacancy independently. Selection without an application or interview still needs employer confirmation.",
+}
+
+
+def _append_unique(items: list, value) -> None:
+    if value not in items:
+        items.append(value)
+
+
+def _complete_investigation_report(investigation: dict) -> dict:
+    completed = dict(investigation)
+    completed.setdefault("three_questions", [dict(item) for item in THREE_QUESTIONS])
+    completed.setdefault(
+        "clue_note",
+        "Shared phone numbers, domains and UPI identifiers are clues, not proof.",
+    )
+    completed.setdefault(
+        "independence_note",
+        "A genuine employer does not automatically establish that the recruiter or offer is genuine.",
+    )
+    completed.setdefault(
+        "layers",
+        {
+            "communication_analysis": {
+                "harmful_demand_detection": "v1_preserved",
+                "recruitment_risk_investigation": "review_signals_only",
+            },
+            "evidence_and_intelligence": "local_ranking_graph_and_advisories",
+            "decision_and_guidance": "conservative_v1_result",
+        },
+    )
+    completed.setdefault(
+        "source_verification",
+        {
+            "links_in_message_opened": False,
+            "official_source_used": False,
+            "note": "Links supplied in the message are never opened and are not used as sole verification.",
+        },
+    )
+    completed["employer_verified"] = False
+    completed["recruiter_verified"] = False
+    completed["opportunity_verified"] = False
+    return completed
+
+
+def attach_investigation_signals(text: str, report: dict) -> dict:
+    """Combine the Priority 1 investigation report with Priority 2 review signals.
+
+    Detector V1 risk, evidence and classification stay unchanged.
+    """
+    attached = dict(report)
+    safe_features = extract_safe_features(text)
+    v2_signals = investigate_review_signals(text, safe_features)
+    investigation = _complete_investigation_report(attached.get("investigation") or {})
+    investigation["safe_features"] = safe_features
+    investigation["v2_review_signals"] = v2_signals
+    if (
+        v2_signals
+        and attached.get("risk") != "High Risk"
+        and investigation.get("outcome") in {None, "INSUFFICIENT EVIDENCE", "UNVERIFIED"}
+    ):
+        investigation["outcome"] = "SUSPICIOUS"
+    attached["investigation"] = investigation
+    if (
+        v2_signals
+        and attached.get("risk") != "High Risk"
+        and attached.get("status_label") == "Cannot confirm this offer"
+    ):
+        attached["status_label"] = "Elevated review signals"
+
+    actions = list(attached.get("actions") or [])
+    codes = {item["code"] for item in v2_signals}
+    for code, action in SIGNAL_ACTIONS.items():
+        if code in codes:
+            _append_unique(actions, action)
+    if v2_signals and attached.get("risk") != "High Risk":
+        _append_unique(actions, PAUSE_ACTION)
+    attached["actions"] = actions
+
+    checklist = [dict(item) for item in attached.get("checklist") or []]
+    checklist_ids = {item.get("id") for item in checklist}
+    if codes & {"task_recruitment", "task_earnings_unlock"} and "preserve_evidence" not in checklist_ids:
+        checklist.append({
+            "id": "preserve_evidence",
+            "label": "Capture uncropped screenshots, sender handles, and UTR/receipts if money was sent.",
+            "done": False,
+        })
+    if codes & {"document_harvesting", "unverified_document_channel", "fake_interview_channel"} and "refuse_documents" not in checklist_ids:
+        checklist.append({
+            "id": "refuse_documents",
+            "label": "Confirm that no identity documents, selfies or facial recordings are sent through this channel.",
+            "done": False,
+        })
+    if "remote_access_request" in codes and "refuse_remote_access" not in checklist_ids:
+        checklist.append({
+            "id": "refuse_remote_access",
+            "label": "Confirm that no remote-access tool or screen sharing is enabled for this recruiter.",
+            "done": False,
+        })
+    attached["checklist"] = checklist
+    attached["never_declared_safe"] = True
+    attached["classification_source"] = "v1_preserved"
+    return attached
+
 
 def inspect(text: str, *, rules_only: bool = False) -> dict:
-    report = inspect_v1(text, rules_only=rules_only)
-    investigation = dict(report.get("investigation") or {})
-    investigation["three_questions"] = [dict(item) for item in THREE_QUESTIONS]
-    investigation["clue_note"] = (
-        "Shared phone numbers, domains and UPI identifiers are clues, not proof."
-    )
-    investigation["independence_note"] = (
-        "A genuine employer does not automatically establish that the recruiter or offer is genuine."
-    )
-    report["investigation"] = investigation
+    report = attach_investigation_signals(text, inspect_v1(text, rules_only=rules_only))
     report["detector_version"] = "v2"
     report["baseline_version"] = "v1"
     report["never_declared_safe"] = True

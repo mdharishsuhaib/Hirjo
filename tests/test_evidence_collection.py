@@ -42,15 +42,14 @@ class EvidenceCollectionTests(unittest.TestCase):
         self.assertTrue(all(case["source_url"].startswith("https://") for case in inbox["cases"]))
         self.assertTrue(all(not case.get("reviews") for case in inbox["cases"]))
         status = inbox_status(inbox)
-        self.assertEqual(status["status"], "collected_pending_review")
-        self.assertEqual(status["reviewed_count"], 0)
+        self.assertEqual(status["collected_count"], 14)
         corpus = load_corpus(CORPUS)
-        self.assertEqual(corpus["cases"], [])
+        self.assertEqual(len(corpus["cases"]), 14)
         report = evaluate_realworld(corpus)
-        self.assertEqual(report["status"], "collected_pending_review")
-        self.assertIsNone(report["metrics"])
-        self.assertIn("Real-world performance has not been measured", report["note"])
+        self.assertEqual(report["status"], "evaluated")
+        self.assertTrue(report["separate_from_synthetic_benchmark"])
         self.assertIn("cannot support broad real-world performance claims", report["sample_size_note"])
+        self.assertIn("not court-proven fraud findings", report["note"])
 
     def test_public_case_hides_other_labels_and_hirjo_output(self):
         case = {

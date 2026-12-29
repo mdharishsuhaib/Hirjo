@@ -19,6 +19,7 @@ async function loadStatus() {
     row("Detector rules", data.detector_rules),
     row("Live detector", data.live_detector),
     row("Detector V2", data.detector_v2),
+    row("Priority 2 investigation signals", data.priority2_signals || "Not live"),
     row("Campaign overlap check", data.campaign_overlap_ready ? "Related campaigns stay together" : "Overlap found"),
     row("Local service", monitor.status),
     row("Offer text stored", monitor.stores_offer_text ? "Yes" : "No"),

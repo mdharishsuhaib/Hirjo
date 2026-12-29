@@ -129,6 +129,11 @@ def render_text_dossier(dossier: dict) -> str:
         f"Generated: {dossier['generated_at_utc']}",
         f"Verdict: {dossier['verdict']} ({dossier['status_label']})",
         "",
+        "Verification",
+        "  - Employer authenticity: Unverified",
+        "  - Recruiter authority: Unverified",
+        "  - Vacancy authenticity: Unverified",
+        "",
         "1. Findings & Evidence",
     ]
     if dossier["evidence"]:
@@ -136,9 +141,14 @@ def render_text_dossier(dossier: dict) -> str:
             lines.append(f"  - Line {item['line']} [{item['code']}]: {item['reason']}")
     else:
         lines.append("  - No direct harmful demand matched by deterministic rules.")
-    for item in dossier.get("review_signals", []):
-        lines.append(f"  - Review line {item['line']} [{item['code']}]: {item['reason']}")
     investigation = dossier.get("investigation") or {}
+    v2_signals = investigation.get("v2_review_signals") or []
+    if dossier.get("review_signals") or v2_signals:
+        lines.extend(["", "Investigation signals"])
+        for item in dossier.get("review_signals") or []:
+            lines.append(f"  - Review line {item['line']} [{item['code']}]: {item['reason']}")
+        for item in v2_signals:
+            lines.append(f"  - {item.get('reason', item.get('code', 'Investigation signal'))}")
     if investigation.get("unknowns"):
         lines.extend(["", "What remains unknown"])
         for unknown in investigation["unknowns"]:
@@ -193,6 +203,11 @@ def render_markdown_dossier(dossier: dict) -> str:
         "",
         f"> **Disclaimer:** {dossier['limitation']}",
         "",
+        "## Verification",
+        "- Employer authenticity: Unverified",
+        "- Recruiter authority: Unverified",
+        "- Vacancy authenticity: Unverified",
+        "",
         "## 1. Evidence & Rule Findings",
     ]
     if dossier["evidence"]:
@@ -200,6 +215,15 @@ def render_markdown_dossier(dossier: dict) -> str:
             lines.append(f"- **Line {item['line']}** (`{item['code']}`): {item['reason']}")
     else:
         lines.append("- No direct harmful recruitment demand matched by deterministic rules.")
+
+    investigation = dossier.get("investigation") or {}
+    v2_signals = investigation.get("v2_review_signals") or []
+    if dossier.get("review_signals") or v2_signals:
+        lines.extend(["", "## Investigation signals"])
+        for item in dossier.get("review_signals") or []:
+            lines.append(f"- **Line {item['line']}** (`{item['code']}`): {item['reason']}")
+        for item in v2_signals:
+            lines.append(f"- {item.get('reason', item.get('code', 'Investigation signal'))}")
 
     lines.extend(["", "## 2. Classifier & Privacy Safeguards"])
     if dossier["ranking"]:
@@ -282,6 +306,10 @@ def render_pdf_dossier(dossier: dict) -> bytes:
         ),
         Spacer(1, 4),
         Paragraph(f"<i>{esc(dossier['limitation'])}</i>", muted_style),
+        Paragraph("Verification", h2_style),
+        Paragraph("&bull; Employer authenticity: Unverified", body_style),
+        Paragraph("&bull; Recruiter authority: Unverified", body_style),
+        Paragraph("&bull; Vacancy authenticity: Unverified", body_style),
         Paragraph("1. Evidence &amp; Privacy Summary", h2_style),
     ]
 
@@ -295,6 +323,20 @@ def render_pdf_dossier(dossier: dict) -> bytes:
             )
     else:
         story.append(Paragraph("&bull; No direct harmful recruitment demand matched by deterministic rules.", body_style))
+
+    investigation = dossier.get("investigation") or {}
+    v2_signals = investigation.get("v2_review_signals") or []
+    if dossier.get("review_signals") or v2_signals:
+        story.append(Paragraph("Investigation signals", h2_style))
+        for item in dossier.get("review_signals") or []:
+            story.append(
+                Paragraph(
+                    f"&bull; <b>Line {item['line']} ({esc(item['code'])})</b>: {esc(item['reason'])}",
+                    body_style,
+                )
+            )
+        for item in v2_signals:
+            story.append(Paragraph(f"&bull; {esc(item.get('reason', item.get('code', 'Investigation signal')))}", body_style))
 
     priv = dossier.get("privacy_summary", {})
     story.append(

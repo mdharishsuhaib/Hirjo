@@ -15,6 +15,7 @@ from .benchmark import run_all
 from .campaign_check import campaign_overlap_report
 from .dataset import RESULTS
 from .detector import MAX_CHARS, inspect
+from .detector_v2 import attach_investigation_signals
 from .evidence_collection import (
     inbox_status,
     load_inbox,
@@ -22,7 +23,7 @@ from .evidence_collection import (
     record_adjudication,
     record_review,
 )
-from .evidence_validation import load_corpus
+from .evidence_validation import RESULTS_PATH, load_corpus
 from .privacy import redact_text
 from .report import OFFICIAL_REPORTING_CHANNELS, export_dossier
 from .store import backup_store, init_store, record_audit, register_or_login, session_secret
@@ -117,11 +118,11 @@ def _require_reviewer() -> str:
 
 def _run_inspection(text: str) -> dict:
     try:
-        return inspect(text)
+        report = inspect(text)
     except FileNotFoundError:
         report = inspect(text, rules_only=True)
         report["ranking_skipped"] = "Local model unavailable. Only message rules were checked."
-        return report
+    return attach_investigation_signals(text, report)
 
 
 def _validation_status() -> dict:
@@ -131,21 +132,41 @@ def _validation_status() -> dict:
     completed = 0
     for case in load_inbox().get("cases") or []:
         completed += min(len(case.get("reviews") or []), 2)
+    corpus_cases = corpus.get("cases") or []
+    if completed == 0 and corpus_cases:
+        completed = sum(len(case.get("reviewer_labels") or []) for case in corpus_cases)
+    scored = len(corpus_cases)
+    performance = "Not measured"
+    completion_note = (
+        "Hirjo is not complete. Independent reviewer labels and a separate "
+        "real-world report are still required."
+    )
+    if scored:
+        performance = "Preliminary holdout measurement"
+        completion_note = (
+            "Hirjo is not complete. A preliminary reviewer-referenced real-world "
+            "holdout measurement is available. It is not a general fraud-detection "
+            "accuracy claim."
+        )
+        try:
+            report = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+            if report.get("status") != "evaluated":
+                performance = "Not measured"
+        except (OSError, json.JSONDecodeError):
+            performance = "Preliminary holdout measurement"
     return {
         "synthetic_cases": 1000,
         "collected_count": inbox["collected_count"],
         "reviewer_labels_completed": completed,
         "reviewer_labels_required": inbox["collected_count"] * 2,
-        "scored_realworld_cases": len(corpus.get("cases") or []),
-        "realworld_performance": "Not measured",
+        "scored_realworld_cases": scored,
+        "realworld_performance": performance,
         "detector_rules": "Frozen",
         "live_detector": "v1",
         "detector_v2": "Non-live",
+        "priority2_signals": "Live",
         "campaign_overlap_ready": overlap["ready_for_split_assignment"],
-        "completion_note": (
-            "Hirjo is not complete. Independent reviewer labels and a separate "
-            "real-world report are still required."
-        ),
+        "completion_note": completion_note,
     }
 
 

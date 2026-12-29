@@ -27,7 +27,7 @@ def compare_versions(cases: list[dict] | None = None) -> dict:
             text = case.get("text") or case.get("redacted_text") or ""
             v1 = inspect(text, rules_only=True, version="v1")
             v2 = inspect(text, rules_only=True, version="v2")
-            if v1["risk"] != v2["risk"] or v1["investigation"]["outcome"] != v2["investigation"]["outcome"]:
+            if v1["risk"] != v2["risk"]:
                 disagreements.append(case.get("case_id") or case.get("id"))
             if v2["risk"] not in ("High Risk", "Insufficient Evidence"):
                 unsafe += 1

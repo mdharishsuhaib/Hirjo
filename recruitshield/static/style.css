@@ -213,14 +213,21 @@ li { margin-bottom: 10px; padding-left: 4px; }
 li::marker { color: #AEB9B5; font-weight: 700; }
 .back { transform: rotate(180deg); }
 #result { font-size: 16px; }
-#result h1 { text-align: left; font-size: clamp(34px, 4vw, 48px); margin: 28px 0 8px; outline: none; }
+.report-kicker { margin: 18px 0 0; color: #AEB9B5; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+#status-label { margin: 10px 0 0; color: #CBD3CF; font-size: 18px; }
+#result h1 { text-align: left; font-size: clamp(34px, 4vw, 48px); margin: 8px 0; outline: none; }
 #signal { margin: 0 0 14px; color: #CBD3CF; }
-#result h2 { font-size: 18px; margin: 24px 0 0; letter-spacing: 0; text-transform: none; }
+#result h2 { font-size: 18px; margin: 24px 0 10px; letter-spacing: 0; text-transform: none; }
 #result .high { color: var(--suspicious); }
 #result .unknown { color: var(--unknown); }
-#evidence { padding: 14px 18px; border-radius: 12px; background: #303A3D; color: #CBD3CF; }
-#evidence p { margin: 0; }
-#evidence p + p { margin-top: 10px; }
+.verification { display: grid; gap: 10px; margin: 18px 0 8px; }
+.verification article { padding: 12px 14px; border-radius: 12px; background: #303A3D; }
+.verification h3 { margin: 0 0 4px; font-size: 15px; }
+.verification p { margin: 0; color: #CBD3CF; }
+.independence-note { margin: 4px 0 0; color: #AEB9B5; font-size: 14px; }
+#evidence, #signals { padding: 14px 18px; border-radius: 12px; background: #303A3D; color: #CBD3CF; }
+#evidence p, #signals p { margin: 0; }
+#evidence p + p, #signals p + p { margin-top: 10px; }
 #risk.high ~ #evidence { background: #3a2426; color: #E8ECE9; border-left: 3px solid var(--suspicious); }
 #breakdown, #limitation { color: var(--muted); font-size: 14px; }
 #breakdown { border-top: 1px solid var(--line); padding-top: 16px; }

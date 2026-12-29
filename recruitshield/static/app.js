@@ -79,36 +79,69 @@ function modelExplanation(report) {
     : "The historical job-ad model did not flag this text. That does not make the offer safe.";
 }
 
+function verificationRows(report) {
+  const investigation = report.investigation || {};
+  return [
+    ["Employer authenticity", investigation.employer_verified ? "Verified" : "Unverified"],
+    ["Recruiter authority", investigation.recruiter_verified ? "Verified" : "Unverified"],
+    ["Vacancy authenticity", investigation.opportunity_verified ? "Verified" : "Unverified"],
+  ];
+}
+
 function showResult(report) {
   const risk = byId("risk");
   risk.textContent = report.risk;
   risk.classList.toggle("high", report.risk === "High Risk");
   risk.classList.toggle("unknown", report.risk !== "High Risk");
-  const outcome = report.investigation && report.investigation.outcome
-    ? report.investigation.outcome
-    : "INSUFFICIENT EVIDENCE";
+  byId("status-label").textContent = report.status_label || "Cannot confirm this offer";
   byId("signal").textContent = report.risk === "High Risk"
-    ? `Investigation signal: ${outcome}. A harmful demand was found. The employer, recruiter and vacancy are still unverified.`
-    : `Investigation signal: ${outcome}. This is not a confirmed scam finding.`;
+    ? "A harmful demand was found in the submitted communication. The employer, recruiter and vacancy are still unverified."
+    : "No explicit harmful demand was established in the submitted communication.";
   const findings = report.evidence.map(item => `Line ${item.line}: ${item.reason}`);
-  for (const item of report.review_signals || []) {
-    findings.push(`Line ${item.line}: ${item.reason}`);
+  if (!findings.length) {
+    findings.push("No explicit harmful demand was established.");
+  }
+  const signals = (report.review_signals || []).map(item => `Line ${item.line}: ${item.reason}`);
+  for (const item of report.investigation?.v2_review_signals || []) {
+    if (item.reason && !signals.includes(item.reason)) signals.push(item.reason);
   }
   if (report.investigation && report.investigation.unknowns) {
-    findings.push(...report.investigation.unknowns);
+    signals.push(...report.investigation.unknowns);
   }
   for (const clue of report.investigation?.relationship_clues || []) {
-    findings.push(clue.note);
+    signals.push(clue.note);
   }
-  if (!report.evidence.length && !(report.review_signals || []).length) {
-    findings.push("No direct harmful request was detected. Confirm the offer independently before acting.");
+  if (!signals.length) {
+    signals.push("Employer identity is not independently established. Additional vacancy verification is recommended.");
   }
+  byId("verification").replaceChildren();
   byId("evidence").replaceChildren();
+  byId("signals").replaceChildren();
   byId("advice").replaceChildren();
+  for (const [label, status] of verificationRows(report)) {
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+    heading.textContent = label;
+    const value = document.createElement("p");
+    value.textContent = `Verification: ${status}`;
+    article.append(heading, value);
+    byId("verification").append(article);
+  }
+  if (report.investigation?.independence_note) {
+    const note = document.createElement("p");
+    note.className = "independence-note";
+    note.textContent = report.investigation.independence_note;
+    byId("verification").append(note);
+  }
   for (const finding of findings) {
     const p = document.createElement("p");
     p.textContent = finding;
     byId("evidence").append(p);
+  }
+  for (const signal of signals) {
+    const p = document.createElement("p");
+    p.textContent = signal;
+    byId("signals").append(p);
   }
   for (const action of report.actions) {
     const li = document.createElement("li");
@@ -121,8 +154,29 @@ function showResult(report) {
   byId("limitation").textContent = report.limitation;
   byId("breakdown").open = false;
   byId("save").onclick = () => {
-    const lines = ["Hirjo — offer check", report.risk, byId("signal").textContent, "", ...findings,
-      "", modelExplanation(report), report.limitation, "", "Next steps", ...report.actions, "", report.india_guidance];
+    const lines = [
+      "Hirjo investigation report",
+      report.status_label || "",
+      report.risk,
+      byId("signal").textContent,
+      "",
+      "Verification",
+      ...verificationRows(report).map(([label, status]) => `${label}: ${status}`),
+      "",
+      "Findings",
+      ...findings,
+      "",
+      "Investigation signals",
+      ...signals,
+      "",
+      modelExplanation(report),
+      report.limitation,
+      "",
+      "Next steps",
+      ...report.actions,
+      "",
+      report.india_guidance,
+    ];
     const file = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);

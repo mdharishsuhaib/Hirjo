@@ -1,14 +1,190 @@
 {
-  "status": "collected_pending_review",
-  "case_count": 0,
-  "collected_count": 14,
-  "pending_review_count": 14,
-  "awaiting_adjudication_count": 0,
-  "campaign_count": 0,
-  "metrics": null,
+  "status": "evaluated",
+  "detector": "v1",
+  "detector_rules": "frozen",
+  "case_count": 14,
+  "campaign_count": 14,
+  "development_size": 0,
+  "holdout_size": 14,
+  "predictions": [
+    {
+      "case_id": "RW-0001",
+      "campaign_id": "camp-ludhiana-amazon-workfromhome-sms-2022",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    },
+    {
+      "case_id": "RW-0002",
+      "campaign_id": "camp-parveen-kaswan-unsolicited-resume-sms-2022",
+      "split": "holdout",
+      "reference_label": "suspicious",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0003",
+      "campaign_id": "camp-pmkvjy-fake-selection-sms-bengaluru-2022",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0004",
+      "campaign_id": "camp-indigo-groundstaff-fee-sms-2024",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0005",
+      "campaign_id": "camp-mumbai-postgrad-online-store-task-2022",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    },
+    {
+      "case_id": "RW-0006",
+      "campaign_id": "camp-mumbai-bankmanager-parttime-investment-ad-2022",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    },
+    {
+      "case_id": "RW-0009",
+      "campaign_id": "camp-kashmir-maleeha-whatsapp-rating-task-2024",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "High Risk",
+      "v1_status_label": "Warning sign found"
+    },
+    {
+      "case_id": "RW-0010",
+      "campaign_id": "camp-airasia-aircraft-engineer-offer-fee-2023",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0011",
+      "campaign_id": "camp-tata-motors-appointment-fee-2014",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    },
+    {
+      "case_id": "RW-0012",
+      "campaign_id": "camp-hcl-firstcareers-security-deposit-2022",
+      "split": "holdout",
+      "reference_label": "high_risk",
+      "v1_risk": "High Risk",
+      "v1_status_label": "Warning sign found"
+    },
+    {
+      "case_id": "RW-0013",
+      "campaign_id": "camp-noida-personal-assistant-recruiter-misconduct-2025",
+      "split": "holdout",
+      "reference_label": "suspicious",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    },
+    {
+      "case_id": "RW-0014",
+      "campaign_id": "camp-infosys-offer-docs-and-doj-updates-2022",
+      "split": "holdout",
+      "reference_label": "legitimate",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0015",
+      "campaign_id": "camp-infosys-virtual-onboarding-2021",
+      "split": "holdout",
+      "reference_label": "legitimate",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Cannot confirm this offer"
+    },
+    {
+      "case_id": "RW-0016",
+      "campaign_id": "camp-barclays-india-intern-onboarding-2023",
+      "split": "holdout",
+      "reference_label": "legitimate",
+      "v1_risk": "Insufficient Evidence",
+      "v1_status_label": "Elevated review signals"
+    }
+  ],
+  "metrics": {
+    "development": null,
+    "holdout": {
+      "campaign_count": 14,
+      "class_distribution": {
+        "high_risk": 9,
+        "suspicious": 2,
+        "legitimate": 3,
+        "unresolved": 0,
+        "mixed": 0
+      },
+      "harmful_campaigns": 9,
+      "high_risk_detected": 2,
+      "high_risk_recall": 0.2222222222222222,
+      "high_risk_recall_ci95": [
+        0.0632,
+        0.5474
+      ],
+      "legitimate_campaigns": 3,
+      "legitimate_false_high_risk_count": 0,
+      "legitimate_false_high_risk": 0.0,
+      "legitimate_false_high_risk_ci95": [
+        0.0,
+        0.5615
+      ],
+      "suspicious_campaigns": 2,
+      "suspicious_high_risk": 0,
+      "unresolved_campaigns": 0,
+      "unresolved_high_risk": 0,
+      "predicted_high_risk_campaigns": 2,
+      "precision": 1.0,
+      "precision_ci95": [
+        0.3424,
+        1.0
+      ],
+      "specificity": 1.0,
+      "specificity_ci95": [
+        0.4385,
+        1.0
+      ],
+      "f1": 0.3636363636363636,
+      "balanced_accuracy": 0.6111111111111112,
+      "confusion_counts": {
+        "reference_high_risk_predicted_high_risk": 2,
+        "reference_high_risk_predicted_insufficient_evidence": 7,
+        "reference_legitimate_predicted_high_risk": 0,
+        "reference_legitimate_predicted_insufficient_evidence": 3
+      },
+      "note": "Campaign-grouped scores only. Suspicious labels are reported separately and are not counted as confirmed fraud. A SUSPICIOUS or UNVERIFIED signal is not counted as a confirmed fraud finding."
+    }
+  },
   "separate_from_synthetic_benchmark": true,
   "synthetic_only": false,
-  "note": "Public cases have been collected and are waiting for two independent reviewer labels. Real-world performance has not been measured. Do not report synthetic metrics as real-world performance.",
+  "note": "This is a preliminary reviewer-referenced holdout measurement. Human labels are independent review decisions, not court-proven fraud findings. Complaint-site records remain allegations unless independently corroborated. A small sample cannot support broad real-world performance claims.",
   "signal_note": "Real-world metrics are reported separately from the synthetic benchmark. A SUSPICIOUS signal is not a confirmed scam finding.",
-  "sample_size_note": "14 collected cases are a starting sample only. They cannot support broad real-world performance claims."
+  "sample_size_note": "14 reviewed cases across 14 campaigns. Report sample size and uncertainty with any metric. A small sample cannot support broad real-world performance claims.",
+  "review_summary": {
+    "reviewer_labels_completed": 28,
+    "cases_agreed": 13,
+    "cases_adjudicated": 1,
+    "cases_unresolved": 0,
+    "held_cases": [
+      "RW-P-0007",
+      "RW-P-0008"
+    ],
+    "note": "Reviewer reasoning is kept in the private backup. Public files store finalized labels only."
+  }
 }

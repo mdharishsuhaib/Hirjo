@@ -161,6 +161,80 @@ def redact_text(text: str) -> RedactionResult:
     )
 
 
+AMOUNT_RE = re.compile(
+    r"(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
+    re.IGNORECASE,
+)
+CREDENTIAL_RE = re.compile(
+    r"\b(?:otp|one[- ]time (?:password|code)|upi pin|password|passcode|cvv)\b",
+    re.IGNORECASE,
+)
+PAYMENT_ACTION_RE = re.compile(
+    r"\b(?:pay|transfer|deposit|remit)\b"
+    r"|\b(?:send|submit)\b.{0,30}\b(?:fee|fees|deposit|payment|amount|upi|rs\.?|inr|₹)\b",
+    re.IGNORECASE,
+)
+DISCLAIMER_RE = re.compile(
+    r"\b(?:no|never|not|without|neither|avoid|beware|warning|scam|fraud|"
+    r"don['’]t|doesn['’]t|won['’]t|shouldn['’]t|mustn['’]t)\b",
+    re.IGNORECASE,
+)
+
+
+def extract_safe_features(text: str) -> dict:
+    """Keep non-identifying investigation features. Do not return raw identifiers."""
+    redaction = redact_text(text)
+    email_domains = []
+    url_hosts = []
+    for match in EMAIL_RE.finditer(text):
+        domain = match.group(2).lower()
+        if domain not in email_domains:
+            email_domains.append(domain)
+    for match in URL_RE.finditer(text):
+        raw = match.group(0)
+        while raw and raw[-1] in ".,);:!?":
+            raw = raw[:-1]
+        candidate = raw if raw.lower().startswith(("http://", "https://")) else f"https://{raw}"
+        host = (urlparse(candidate).hostname or "").lower().lstrip("www.")
+        if host and host not in url_hosts:
+            url_hosts.append(host)
+
+    amounts = []
+    credential_request_present = False
+    payment_request_present = "upi_handle_present" in redaction.forensic_tags
+    for line in text.splitlines() or [text]:
+        for clause in re.split(r"(?<!\d)\.|\.(?!\d)|[!?;。]+", line):
+            if DISCLAIMER_RE.search(clause):
+                continue
+            if CREDENTIAL_RE.search(clause):
+                credential_request_present = True
+            if PAYMENT_ACTION_RE.search(clause):
+                payment_request_present = True
+            for amount in AMOUNT_RE.findall(clause):
+                cleaned = amount.replace(",", "")
+                if cleaned not in amounts:
+                    amounts.append(cleaned)
+
+    requested_actions = []
+    if payment_request_present:
+        requested_actions.append("PAYMENT_REQUEST_PRESENT")
+    if credential_request_present:
+        requested_actions.append("CREDENTIAL_REQUEST_PRESENT")
+    if "upi_handle_present" in redaction.forensic_tags:
+        requested_actions.append("PAYMENT_HANDLE_PRESENT")
+
+    return {
+        "email_domains": email_domains,
+        "url_hosts": url_hosts,
+        "payment_handle_present": "upi_handle_present" in redaction.forensic_tags,
+        "payment_request_present": payment_request_present,
+        "credential_request_present": credential_request_present,
+        "amounts_requested": amounts,
+        "requested_actions": requested_actions,
+        "forensic_tags": list(redaction.forensic_tags),
+    }
+
+
 def strip_identifiers_for_model(text: str) -> str:
     """Redact PII before passing text to local statistical classifiers."""
     return redact_text(text).redacted_text

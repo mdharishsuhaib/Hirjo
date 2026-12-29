@@ -28,14 +28,22 @@ def _case(**overrides):
 
 
 class EvidenceValidationTests(unittest.TestCase):
-    def test_shipped_corpus_is_empty_and_unscored(self):
-        corpus = load_corpus(CORPUS)
-        self.assertEqual(corpus["cases"], [])
-        report = evaluate_realworld(corpus)
+    def test_empty_corpus_stays_unscored(self):
+        report = evaluate_realworld({"cases": []})
         self.assertIn(report["status"], {"not_collected", "collected_pending_review"})
         self.assertIsNone(report["metrics"])
         self.assertTrue(report["separate_from_synthetic_benchmark"])
         self.assertIn("Do not report synthetic metrics as real-world performance", report["note"])
+
+    def test_shipped_corpus_is_reviewed_and_scored_separately(self):
+        corpus = load_corpus(CORPUS)
+        self.assertEqual(len(corpus["cases"]), 14)
+        report = evaluate_realworld(corpus)
+        self.assertEqual(report["status"], "evaluated")
+        self.assertTrue(report["separate_from_synthetic_benchmark"])
+        self.assertEqual(report["metrics"]["holdout"]["campaign_count"], 14)
+        self.assertIn("cannot support broad real-world performance claims", report["sample_size_note"])
+        self.assertIn("not a confirmed scam finding", report["signal_note"])
 
     def test_synthetic_case_is_rejected(self):
         errors = validate_case(_case(is_synthetic=True))
@@ -87,6 +95,7 @@ class EvidenceValidationTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["holdout"]["campaign_count"], 2)
         self.assertEqual(report["metrics"]["holdout"]["high_risk_recall"], 1.0)
         self.assertEqual(report["metrics"]["holdout"]["legitimate_false_high_risk"], 0.0)
+        self.assertEqual(report["metrics"]["holdout"]["suspicious_campaigns"], 0)
         self.assertIn("not a confirmed scam finding", report["signal_note"])
 
 

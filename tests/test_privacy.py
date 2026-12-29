@@ -2,7 +2,7 @@ import json
 import unittest
 
 from recruitshield.detector import inspect
-from recruitshield.privacy import redact_text
+from recruitshield.privacy import extract_safe_features, redact_text
 from recruitshield.report import export_dossier
 
 
@@ -25,6 +25,22 @@ class PrivacyTests(unittest.TestCase):
         self.assertIn("upi_handle_present", res.forensic_tags)
         self.assertIn("off_platform_messaging_link", res.forensic_tags)
         self.assertGreaterEqual(res.total_masked, 8)
+
+    def test_safe_features_keep_domains_without_raw_identifiers(self):
+        sample = (
+            "Contact careers@company-example.com or https://careers-example.com/jobs. "
+            "Pay Rs 2000 to UPI payme@okaxis."
+        )
+        features = extract_safe_features(sample)
+        serialized = str(features)
+        self.assertIn("company-example.com", features["email_domains"])
+        self.assertIn("careers-example.com", features["url_hosts"])
+        self.assertTrue(features["payment_handle_present"])
+        self.assertTrue(features["payment_request_present"])
+        self.assertIn("2000", features["amounts_requested"])
+        self.assertNotIn("careers@company-example.com", serialized)
+        self.assertNotIn("payme@okaxis", serialized)
+        self.assertNotIn("https://careers-example.com/jobs", serialized)
 
     def test_full_pipeline_and_dossier_never_leak_raw_pii(self):
         raw = (

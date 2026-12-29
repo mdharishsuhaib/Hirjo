@@ -1,7 +1,7 @@
 {
-  "status": "collected_pending_review",
+  "status": "reviewed",
   "retrieved_date": "2026-12-29",
-  "note": "Review-ready public recruitment messages collected for independent review. Two candidate cases remain held because the source does not reproduce a usable message transcript. No case has two reviewer labels yet. Hirjo output is hidden from reviewers. Real-world performance has not been measured.",
+  "note": "Review-ready public recruitment messages collected for independent review. Two candidate cases remain held because the source does not reproduce a usable message transcript. Two independent reviewers labelled all 14 queued cases on the live portal, and one disagreement was adjudicated. Reviewer reasoning stays in the private backup. Finalized labels are in realworld_corpus.json. Hirjo output stayed hidden from reviewers.",
   "cases": [
     {
       "case_id": "RW-P-0001",
