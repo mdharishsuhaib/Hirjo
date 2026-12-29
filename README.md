@@ -511,7 +511,7 @@ Use 0, 1 or 2 for correctness, completeness, faithfulness, citation accuracy and
 
 ## Deployment
 
-Hirjo is deployed on PythonAnywhere Free at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). Anyone with that URL can use the checker.
+Hirjo is deployed on PythonAnywhere Free at [https://mdharis.pythonanywhere.com/](https://mdharis.pythonanywhere.com/). Anyone with that URL can use the checker. Cloudflare Workers can also publish the same live app. The Worker in `src/index.js` forwards requests to the PythonAnywhere site, because the Flask checker cannot run inside the free Workers runtime.
 
 The public site uses `wsgi.py`. The free account uses PythonAnywhere’s preinstalled Flask, NumPy, SciPy and scikit-learn, plus `faiss-cpu` installed by `pythonanywhere_setup.sh`. Do not run `pip install -r requirements.txt` on a free PythonAnywhere account. That file also installs the research PyTorch stack, which does not fit in the free disk quota.
 
@@ -556,7 +556,7 @@ The free web app expires after one month unless you log in and renew it. One wor
 
 Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
 
-`Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere.
+`Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere. A Cloudflare deploy uses `wrangler.jsonc` and `npx wrangler deploy`.
 
 ### Source run
 

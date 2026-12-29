@@ -34,3 +34,7 @@ backups/
 Thumbs.db
 .vscode/
 .idea/
+
+# Cloudflare local files
+node_modules/
+.wrangler/
