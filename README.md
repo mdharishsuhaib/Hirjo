@@ -28,7 +28,7 @@ Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com](http
 
 It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text. Pasted text is sent to the hosted checker for that request only.
 
-Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 classification is non-live. Every submitted offer or message gets an investigation report: `High Risk` or `Insufficient Evidence`, three unverified checks, findings kept separate from investigation signals, and Priority 2 review signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals do not by themselves become `High Risk`. A preliminary reviewer-referenced real-world holdout measurement is available. It is not a general fraud-detection accuracy claim.
+Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 classification is non-live. The public site uses both priorities together. Every submitted offer or message gets the Priority 1 investigation report: `High Risk` or `Insufficient Evidence`, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 review signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. A preliminary reviewer-referenced real-world holdout measurement is available. It is not a general fraud-detection accuracy claim.
 
 ---
 
@@ -67,7 +67,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 5. **Rank:** the saved TF-IDF bigram model scores the redacted text. The score is an uncalibrated review signal, not a fraud probability.
 6. **Graph:** extracted signals are mapped onto a local signal-typology-advisory graph. Shared phone numbers, emails or UPI IDs are clues, not proof of identity or affiliation.
 7. **Retrieve:** hybrid TF-IDF + FAISS retrieval returns cited local advisories. The live path is extractive. Generative answering is a separate research path.
-8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, shows employer, recruiter and vacancy as unverified, keeps harmful-demand findings separate from investigation signals, adds Priority 2 review signals for the submitted message, and can export a redacted dossier as TXT, Markdown, JSON or PDF.
+8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, shows employer, recruiter and vacancy as unverified, keeps harmful-demand findings separate from investigation signals, adds Priority 2 review signals and matching next steps for the submitted message, and can export a redacted dossier as TXT, Markdown, JSON or PDF. Review signals can set the status to `Elevated review signals` without changing the V1 risk.
 
 A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a valid result. Hirjo never files a complaint for you.
 
@@ -79,7 +79,7 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
-- **Frozen live detector** — Detector V1 is the live checker. Every submitted offer or message gets the Priority 1 investigation report: High Risk or Insufficient Evidence, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 investigation signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals do not by themselves become `High Risk`. Detector V2 classification remains non-live and preserves V1 decisions.
+- **Frozen live detector** — Detector V1 is the live checker. The public site uses both priorities on every submitted offer or message. The Priority 1 investigation report shows High Risk or Insufficient Evidence, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 investigation signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. Detector V2 classification remains non-live and preserves V1 decisions.
 - **Saved model ranking** — the live ranker is the TF-IDF bigram model, selected by validation average precision. BERT remains an experimental ranker.
 - **Cited local advisories** — hybrid retrieval over 14 official advisories, with citation checks. Links in the pasted message are never opened.
 - **Knowledge graph, not an identity graph** — the graph links signals, typologies and advisories. It does not create `SAME_AS`, `AFFILIATED_WITH` or `SAME_ENTITY` edges.
@@ -304,7 +304,7 @@ No separate frontend install is required. Flask serves `recruitshield/static/`.
 |---|---|---|
 | Checker | [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) | Paste an offer or message, view the investigation report, export a dossier |
 | Evidence review | [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review) | Two-person labelling of collected public cases |
-| Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Validation counts, live detector V1, non-live V2 classification, and Priority 2 investigation signals. Does not claim completion |
+| Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Validation counts, live detector V1, non-live V2 classification, Priority 1 investigation report, and Priority 2 investigation signals. Does not claim completion |
 
 The checker keeps the pasted text in the browser until you start a new case. It does not keep an offer-history database.
 
@@ -336,7 +336,7 @@ Request counts for the running checker. Offer text is not stored.
 
 The response includes `risk`, `status_label`, `evidence`, `review_signals`, `investigation`, redacted text, ranking, graph context, cited RAG guidance, a checklist, actions and India reporting channels.
 
-`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified. `investigation.v2_review_signals` holds Priority 2 review signals for the submitted text. Those signals can update the investigation status, outcome and next steps. They do not change the V1 risk.
+`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified. Employer authenticity, recruiter authority and vacancy authenticity stay unverified. `investigation.v2_review_signals` holds Priority 2 review signals for the submitted text. Those signals can update the investigation status, outcome and next steps, including `Elevated review signals`. They do not change the V1 risk.
 
 ### `POST /api/report/export`
 
@@ -449,8 +449,8 @@ These figures are the current saved measurements. They are not real-world Hirjo 
 | Real-world performance | Preliminary holdout measurement |
 | Detector rules | Frozen |
 | Live detector | V1 |
-| Priority 1 investigation report | Live for every submitted offer or message |
-| Priority 2 investigation signals | Live on the investigation report |
+| Priority 1 investigation report | Live on the public site for every submitted offer or message |
+| Priority 2 investigation signals | Live on the same public investigation report |
 | Detector V2 | Non-live classification. V1 decisions stay unchanged |
 
 The 200-case holdout uses unseen wording from related templates, not independent fraud campaigns.
@@ -577,7 +577,7 @@ The free web app expires after one month unless you log in and renew it. One wor
 
 Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
 
-The public site already shows the investigation report and Priority 2 investigation signals. After this repository is updated, upload the current checker files to `/home/mdharis/Hirjo` and reload the web app so the live report also uses the combined next steps for those signals. Do not upload `data/`, `backups/`, `data/hirjo.db` or `data/session.key`.
+The public site at [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) uses both priorities. Every submitted offer or message gets the Priority 1 investigation report and Priority 2 investigation signals, including the matching next steps for those signals. Detector V1 remains the live classifier, `v2_promoted` stays false, and Hirjo still never declares an offer safe. Do not upload `data/`, `backups/`, `data/hirjo.db` or `data/session.key`.
 
 `Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere. A Cloudflare deploy uses `wrangler.jsonc` and `npx wrangler deploy`.
 
@@ -677,7 +677,7 @@ Suggested reading order:
 
 1. `recruitshield/privacy.py` — identifier redaction and privacy-safe investigation features.
 2. `recruitshield/detector_v1.py` — frozen live classification and the never-safe outcome.
-3. `recruitshield/detector_v2.py` — Priority 2 investigation signals attached after V1, without promoting V2 classification.
+3. `recruitshield/detector_v2.py` — Priority 1 investigation-report fields and Priority 2 investigation signals attached after V1, without promoting V2 classification.
 4. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
 5. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
 6. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
@@ -685,7 +685,7 @@ Suggested reading order:
 8. `results/` — saved synthetic, retrieval, graph, generative and real-world measurements.
 9. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
-**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, three unverified checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
+**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **Elevated review signals** — review-only signals were found and the V1 risk stayed Insufficient Evidence. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, three unverified checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
 
 ---
 
