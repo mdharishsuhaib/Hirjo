@@ -11,6 +11,7 @@ from .privacy import redact_text
 
 ROOT = Path(__file__).resolve().parent
 INBOX_PATH = ROOT / "knowledge" / "evidence_inbox.json"
+BATCH2_PATH = ROOT / "knowledge" / "evidence_inbox_batch2.json"
 AUDIT_PATH = ROOT.parent / "results" / "evidence_audit.json"
 
 PENDING_NOTE = (
@@ -25,6 +26,27 @@ def load_inbox(path: Path | None = None) -> dict:
     if not target.exists():
         return {"status": "not_collected", "cases": []}
     return json.loads(target.read_text(encoding="utf-8"))
+
+
+def load_batch2(path: Path | None = None) -> dict:
+    target = path or BATCH2_PATH
+    if not target.exists():
+        return {"status": "not_collected", "cases": []}
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
+def review_queue_cases() -> list[dict]:
+    return list(load_inbox().get("cases") or []) + list(load_batch2().get("cases") or [])
+
+
+def _locate_writable_inbox(case_id: str) -> tuple[dict, Path]:
+    primary = load_inbox()
+    if any(item.get("case_id") == case_id for item in primary.get("cases") or []):
+        return primary, INBOX_PATH
+    batch = load_batch2()
+    if any(item.get("case_id") == case_id for item in batch.get("cases") or []):
+        return batch, BATCH2_PATH
+    raise ValueError(f"Unknown case {case_id}.")
 
 
 def save_inbox(inbox: dict, path: Path | None = None) -> Path:
@@ -147,7 +169,13 @@ def record_review(
         raise ValueError("A reviewer identifier is required.")
     if label not in ALLOWED_LABELS:
         raise ValueError(f"Label must be one of {sorted(ALLOWED_LABELS)}.")
-    data = inbox if inbox is not None else load_inbox(path)
+    save_path = path
+    if inbox is not None:
+        data = inbox
+    elif path is not None:
+        data = load_inbox(path)
+    else:
+        data, save_path = _locate_writable_inbox(case_id)
     case = next((item for item in data.get("cases") or [] if item["case_id"] == case_id), None)
     if case is None:
         raise ValueError(f"Unknown case {case_id}.")
@@ -167,7 +195,7 @@ def record_review(
         "saw_other_review": False,
     })
     if inbox is None:
-        save_inbox(data, path)
+        save_inbox(data, save_path)
         _append_audit({
             "event": "review_recorded",
             "case_id": case_id,
@@ -192,7 +220,13 @@ def record_adjudication(
         raise ValueError("An adjudicator identifier is required.")
     if label not in ALLOWED_LABELS:
         raise ValueError(f"Label must be one of {sorted(ALLOWED_LABELS)}.")
-    data = inbox if inbox is not None else load_inbox(path)
+    save_path = path
+    if inbox is not None:
+        data = inbox
+    elif path is not None:
+        data = load_inbox(path)
+    else:
+        data, save_path = _locate_writable_inbox(case_id)
     case = next((item for item in data.get("cases") or [] if item["case_id"] == case_id), None)
     if case is None:
         raise ValueError(f"Unknown case {case_id}.")
@@ -210,7 +244,7 @@ def record_adjudication(
         "saw_hirjo_output": False,
     }
     if inbox is None:
-        save_inbox(data, path)
+        save_inbox(data, save_path)
         _append_audit({
             "event": "adjudication_recorded",
             "case_id": case_id,

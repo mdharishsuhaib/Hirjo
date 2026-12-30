@@ -221,6 +221,7 @@ li::marker { color: #AEB9B5; font-weight: 700; }
 #signal { margin: 0 0 14px; color: #CBD3CF; }
 #result h2 { font-size: 18px; margin: 24px 0 10px; letter-spacing: 0; text-transform: none; }
 #result .high { color: var(--suspicious); }
+#result .review { color: #E2C48A; }
 #result .unknown { color: var(--unknown); }
 .verification, #categories { display: grid; gap: 10px; margin: 18px 0 8px; }
 .verification article, #categories article { padding: 12px 14px; border-radius: 12px; background: #303A3D; }

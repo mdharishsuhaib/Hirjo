@@ -122,8 +122,10 @@ def build_dossier_payload(report: dict, checklist: list[dict] | None = None) -> 
     return {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "tool": "Hirjo Local Investigation Workbench",
-        "verdict": report.get("risk", "Insufficient Evidence"),
-        "status_label": report.get("status_label", "Review Required"),
+        "verdict": report.get("user_outcome") or report.get("risk", "Insufficient Evidence"),
+        "status_label": report.get("recommended_action") or report.get("status_label", "Review Required"),
+        "internal_risk": report.get("risk", "Insufficient Evidence"),
+        "internal_status_label": report.get("status_label", "Review Required"),
         "limitation": report.get("limitation", ""),
         "privacy_summary": report.get("privacy", {}),
         "redacted_excerpt": redacted_offer[:4000],
@@ -156,7 +158,8 @@ def render_text_dossier(dossier: dict) -> str:
     lines = [
         "Hirjo — Local Fraud Investigation Dossier",
         f"Generated: {dossier['generated_at_utc']}",
-        f"Verdict: {dossier['verdict']} ({dossier['status_label']})",
+        f"Result: {dossier['verdict']}",
+        f"Recommended action: {dossier['status_label']}",
         "",
         "What was found",
     ]
@@ -241,7 +244,8 @@ def render_markdown_dossier(dossier: dict) -> str:
     lines = [
         "# Hirjo — Local Fraud Investigation Dossier",
         f"**Generated:** {dossier['generated_at_utc']}  ",
-        f"**Verdict:** `{dossier['verdict']}` ({dossier['status_label']})",
+        f"**Result:** `{dossier['verdict']}`  ",
+        f"**Recommended action:** {dossier['status_label']}",
         "",
         f"> **Disclaimer:** {dossier['limitation']}",
         "",
@@ -356,7 +360,8 @@ def render_pdf_dossier(dossier: dict) -> bytes:
         Paragraph("Hirjo — Fraud Investigation Dossier", title_style),
         Paragraph(
             f"Generated: {esc(dossier['generated_at_utc'])} &nbsp;|&nbsp; "
-            f"Verdict: <b>{esc(dossier['verdict'])}</b> ({esc(dossier['status_label'])})",
+            f"Result: <b>{esc(dossier['verdict'])}</b><br/>"
+            f"Recommended action: {esc(dossier['status_label'])}",
             body_style,
         ),
         Spacer(1, 4),

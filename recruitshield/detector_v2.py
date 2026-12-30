@@ -406,7 +406,32 @@ def attach_investigation_signals(text: str, report: dict) -> dict:
     attached["checklist"] = checklist
     attached["never_declared_safe"] = True
     attached["classification_source"] = "v1_preserved"
+    attached.update(user_facing_outcome(attached))
     return attached
+
+
+def user_facing_outcome(report: dict) -> dict:
+    """Map the frozen V1 result and review status to a candidate-facing outcome."""
+    if report.get("risk") == "High Risk":
+        return {
+            "user_outcome": "High Risk",
+            "recommended_action": (
+                "Stop. Do not pay, share credentials or follow the requested harmful instruction."
+            ),
+        }
+    if report.get("status_label") == "Elevated review signals":
+        return {
+            "user_outcome": "Verification Needed",
+            "recommended_action": (
+                "Independently verify the employer, recruiter and vacancy before proceeding."
+            ),
+        }
+    return {
+        "user_outcome": "Unable to Verify",
+        "recommended_action": (
+            "Obtain additional information and verify the offer through official company channels."
+        ),
+    }
 
 
 def inspect(text: str, *, rules_only: bool = False) -> dict:

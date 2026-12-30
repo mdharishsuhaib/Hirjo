@@ -1,0 +1,228 @@
+{
+  "status": "collected_pending_review",
+  "retrieved_date": "2026-12-30",
+  "note": "Second public collection batch. These cases are waiting for two independent reviewer labels. Hirjo output stays hidden. The original 14 scored cases remain the existing holdout and are not part of this batch. No labels have been assigned.",
+  "held": [
+    {
+      "case_id": "RW-P-0007",
+      "reason": "The public source still does not reproduce a usable message transcript."
+    },
+    {
+      "case_id": "RW-P-0008",
+      "reason": "The public source still quotes only a partial direct-message opening."
+    },
+    {
+      "source_url": "https://www.ibtimes.co.in/fortis-job-scam-fake-interview-call-letter-demands-candidates-deposit-rs-9880-812974",
+      "reason": "The article quotes fragments of a call letter and does not reproduce the full letter text."
+    },
+    {
+      "source_url": "https://english.factcrescendo.com/2024/05/21/amazon-work-from-home-job-message-viral-on-social-media-is-a-scam/",
+      "reason": "The fact-check paraphrases the ad and does not reproduce a full copyable message."
+    },
+    {
+      "source_url": "https://indianexpress.com/article/technology/inside-india-job-scam-racket-the-safe-side-11019699/",
+      "reason": "The article describes interviews and a payment demand without reproducing the original offer or message text."
+    },
+    {
+      "source_url": "https://www.fssai.gov.in/upload/advisories/2025/01/679388013b4f9Beware%20of%20Fraudulent%20Job%20Offers%20Impersonating%20FSSAI.pdf",
+      "reason": "The advisory describes fake FSSAI recruitment offers and does not reproduce the original message."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "RW-P-0017",
+      "is_synthetic": false,
+      "campaign_id": "camp-linkedin-hdfc-operations-manager-fee-2023",
+      "source_url": "https://www.linkedin.com/posts/shudhir-kumar-5371b7243_hdfc-activity-7136282822146670593-HvrS",
+      "source_title": "Recruitment email",
+      "source_authority": "Public social post",
+      "message_date": null,
+      "publication_date": "2023-12-01",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Dear Candidate Your profile is shortlisted for the profile of operation manager in HDFC BANK We need your documents i.e.; Educational Certificates, Work Experience Certificates, ID Proof and an updated CV. So that they can be forwarded to the bank for further processing and verification. In case you are eligible and a valid candidate you just need to register with us. We will complete your profile and application from our end on your behalf. For registration you will be paying a nominal fee of Rs. 2500. These charges are completely refundable. After the selection the bank will be liable to the reimbursement and in case you are not selected or you withdraw your profile we will be reimbursing your registration fee within the next 24hrs. The job description & salary package provided by the bank's end are attached to the mail. In case you have any queries regarding the profile feel free to contact us: [NAME REDACTED] Hr. Executive Contact No: [PHONE REDACTED] Email ID: [EMAIL REDACTED]",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0018",
+      "is_synthetic": false,
+      "campaign_id": "camp-publicis-whatsapp-parttime-2023",
+      "source_url": "https://www.storyboard18.com/how-it-works/agencies-on-alert-as-scammers-posing-as-agency-reps-offer-jobs-wfh-opportunities-7363.htm",
+      "source_title": "Recruitment WhatsApp message",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2023-04-21",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Hello. I am HR [NAME REDACTED] of Publicis (India) Communication Private, can I have a minute of your time? I would like to offer you a part-time job. This is a simple job and you are not required to pay any joining fee. And you can earn 5000-55,000 $ a day in your free time. I can't call you right now Sir because we have too many employees to accommodate.",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0019",
+      "is_synthetic": false,
+      "campaign_id": "camp-gozoop-whatsapp-youtube-like-2023",
+      "source_url": "https://www.storyboard18.com/how-it-works/agencies-on-alert-as-scammers-posing-as-agency-reps-offer-jobs-wfh-opportunities-7363.htm",
+      "source_title": "Recruitment WhatsApp message sequence",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2023-04-21",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "I am Ms. [NAME REDACTED] from Gozoop Marketing. Our recruitment partners at the job website sent us your number. I hope it will not disturb you, because we cooperate with Naukri.com and they will send your contact information for us to contact you.\n\nWe are hiring freelancers who can \"work from home\". The role is to Follow/Like Indian YouTube pages to increase their fanbase (10 - 15 YouTube pages, 15 mins daily). Payment is Rs 1500 - 3500 per day via UPI, Gpay or account depending on your choice. (This is totally free of charge).",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0020",
+      "is_synthetic": false,
+      "campaign_id": "camp-ipg-whatsapp-parttime-2023",
+      "source_url": "https://www.storyboard18.com/how-it-works/agencies-on-alert-as-scammers-posing-as-agency-reps-offer-jobs-wfh-opportunities-7363.htm",
+      "source_title": "Recruitment WhatsApp message",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2023-04-21",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "I am the personnel manager of IPG company and I am currently recruiting part-time staff. You can work from home using your smartphone. A part-time job takes 30-60 minutes! Daily salary: 2000-9000 rupees. This job requires you to be at least 20 years old (Click the link to contact customer service WhatsApp).",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0021",
+      "is_synthetic": false,
+      "campaign_id": "camp-news18-whatsapp-8000-day-2022",
+      "source_url": "https://www.indiatoday.in/technology/news/story/scammers-are-using-whatsapp-to-send-fake-job-offers-don-t-be-fooled-1988936-2022-08-17",
+      "source_title": "Recruitment message",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2022-08-17",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Dear you have passed our interview, wage is Rs 8000/ day. Please contact discuss detail: [LINK REDACTED] SSBO.",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0022",
+      "is_synthetic": false,
+      "campaign_id": "camp-who-whatsapp-home-job-2020",
+      "source_url": "https://www.boomlive.in/world/no-who-is-not-advertising-home-based-jobs-to-fight-covid-19-9073",
+      "source_title": "Recruitment message",
+      "source_authority": "Public fact-check report",
+      "message_date": null,
+      "publication_date": "2020-07-28",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Help us fight CORONAVIRUS by working from home - no experience required... Work 2-3 hours daily on mobile and earn $5- $100 daily,",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0023",
+      "is_synthetic": false,
+      "campaign_id": "camp-nestle-social-factory-job-2024",
+      "source_url": "https://english.factcrescendo.com/2024/12/11/nestle-company-job-offer-ad-on-social-media-is-a-clickbait-and-scam/",
+      "source_title": "Recruitment social-media post",
+      "source_authority": "Public fact-check report",
+      "message_date": null,
+      "publication_date": "2024-12-11",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Nestle Pure Life Factory (Big Company)\nSalary: SGD$2300-$3400/Month++\n-Men & women are welcome to apply | Age: under 60 | Foreigners can apply\n-No educational requirements | no experience | Training is provided\n-Working: 5 Working days/week | Working hours: Monday – Friday, 9:00 – 17:00\nBenefit:\n-$300/month, $250 transportation allowance\n-meal plans, annual leave, sick leave, 13 days annual leave\n-bonuses, lots of PL opportunities (see private)\n[LINK REDACTED]",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0024",
+      "is_synthetic": false,
+      "campaign_id": "camp-tcs-monster-interview-email-2011",
+      "source_url": "https://www.business-standard.com/article/technology/you-ve-got-mail-it-has-a-fake-job-offer-111101900064_1.html",
+      "source_title": "Recruitment email",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2011-10-19",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Your resume has been selected from Monster Jobs for our new job recruitment. Tata Consultancy Services (TCS) is involved for senior engineer, IT, administration, production, marketing, retail and general service departments, India. Our company is recruiting candidates for our new offices in Delhi, Bangalore, Pune, Hyderabad, Kolkata, Chennai, Nagpur and Mumbai. Your interview will be held at our corporate office in New Delhi on the 25th of October 2011 at 11.30 am. Your offer letter with air ticket will be sent to you via courier before the date of the interview. Our company can offer you a salary with benefits for this post of 65,000 to 200,000 per month + HRA + DA + conveyance and other company benefits. The designation and job location will be fixed by the company HRD at the time of the final process.",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0025",
+      "is_synthetic": false,
+      "campaign_id": "camp-tcs-interview-security-complaint-2009",
+      "source_url": "https://www.consumercomplaints.in/complaints/tcs-fake-offer-letter-c310292.html",
+      "source_title": "Recruitment SMS and email",
+      "source_authority": "Public complaint page",
+      "message_date": null,
+      "publication_date": "2009-12-26",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "TCS Groups has been selected your Resume. Send new Resume this Email Sand this id: [EMAIL REDACTED] No [PHONE REDACTED].\n\nDear Applicant, Ref: TCS Software Services. It is our good pleasure to inform you that your Resume has been selected for our new plant. The Company selected 32 candidates list for IT, Administration and Production Departments, as well as Company offered you to join as an Executive/Manager post in respective department. You are selected according to your resume in which Project you have worked on according to that you have been selected in Company. The Company is dealing in Electronics manufacturing business in India The Company is recruiting the candidates for new plants in NEW DELHI,PUNE,MUMBAI AND GURGAON. Your interview will held at Company Corporate office on –10th January 2010 at 11.30 in Gurgaon. You will be pleased to know that Company has advise you in the selection panel that your Application can be progress to final stage. You will come to Company corporate office in Hyderabad. Your offer latter with Air Ticket will be send to you by courier before date of interview. The Company can be offer you as salary with benefits for this post 28,000/- to 1,20,000/- P.M. + (HRA + D.A + Conveyance and other Company benefits. The designation and Job Location will be fix by Company HRD. At time of final process. You have to come with photo-copies of all required documents. REQUIRED DOCUMENTS BY THE COMPANY HRD. 1) Photo-copies of Qualification Documents. 2) 2) Photo-copies of Experience Certificates (If any) 3) 3) Photo-copies of Address Proof 4) 4) Two Passport Size Photograph You have to deposit the (Cash) as an initial amount in favor of Company HRD. Department. for Rs. 6,800/- through any [HDFC BANK] Branch from your Home City to Company Senior HRD. Account NO [ACCOUNT REDACTED] - Name of -. [NAME REDACTED]. This is refundable interview security. Your offer latter with Air tickets will be send to your Home Address by courier after receiving the confirmation of interview security deposited in HDFC BANK. Company will pay all the expenditure to you at the time of face-to-face meeting with you in Company. The Job profile, salary offer, and date -time of interview will be mention in your offer latter. Your offer latter will dispatch very shortly after receiving your confirmation of cash deposited in HDFC BANK. We wish you the best of luck for the subsequent and remaining stage. The last date of security deposited in bank - 05/01/2010 You have to give the information after deposited the security money in bank to Company HRD – direct recruitment email ID: [EMAIL REDACTED] Your Latter with supporting documents will be dispatch same time by courier to your postal address after recd. Your security deposited confirmation in bank. The interview process and arrangement expenditure will be pay by Company. Lodging, traveling and local conveyance actual will be paid by Company as per bills. The candidate has to deposit the initial refundable security as mentioned by HRD. If the candidate wants to come with his parents or friends, the Company will arrange all facilities only for female candidate. The information regarding security deposited in bank to email: [EMAIL REDACTED] is must with scan copy of bank deposit slip. The HRD Will do the next process, regarding your latter dispatch on behalf of this information to same email ID. Thanks [NAME REDACTED] - (Executive - HRD) Tata Consultancy Services [ADDRESS REDACTED] Contact HR No. [PHONE REDACTED]",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0026",
+      "is_synthetic": false,
+      "campaign_id": "camp-task-whatsapp-opening-2024",
+      "source_url": "https://www.business-standard.com/finance/personal-finance/mumbai-women-lose-rs-53-lakh-to-task-fraud-latest-scam-decoded-124052100319_1.html",
+      "source_title": "Recruitment message",
+      "source_authority": "Public news report",
+      "message_date": null,
+      "publication_date": "2024-05-21",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Hello, I've a job opportunity for you. I would like to offer you a part-time job. This is a simple job and you are not required to pay any joining fee. And you can earn Rs 150-5,000 in a day in your account.",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0027",
+      "is_synthetic": false,
+      "campaign_id": "camp-wipro-campus-offer-email-2022",
+      "source_url": "https://resources.itmuniversity.ac.in/naac/criteria5/5.2/5.2.1/placement/2021-2022/4%20Samrat%20Gupta.pdf",
+      "source_title": "Recruitment email",
+      "source_authority": "College-hosted placement record",
+      "message_date": "2022-05-13",
+      "publication_date": "2022-05-13",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "Dear [NAME REDACTED],\n\nCongratulations! We are pleased to offer you the position of Scholar Trainee - Work Integrated Learning Program at Wipro.\n\nPlease click on the below link to review and accept your offer letter at the earliest using a desktop/laptop.\n\nNote: You will not be able to save offer letter copy if you open the below link through a Mobile Phone.\n\nWe request you to accept the iCIMS Offer Letter within 15 days from the receipt of the offer Letter, failing which we will be forced to infer that you are no longer interested to be a part of Wipro fresher hiring process.\n\nPlease click on the link below to review and accept your enrollment letter at the earliest using a desktop/laptop. [LINK REDACTED]\n\nYour Login Information:\nLogin Name: [EMAIL REDACTED]\n\nIf you have any questions about the details of your offer or about employment at Wipro, please reach out to [EMAIL REDACTED]\n\nThanks and Regards, Campus Offer Generation Team |Global Campus Hiring Team| Wipro Limited|",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0028",
+      "is_synthetic": false,
+      "campaign_id": "camp-envestnet-preliminary-offer-2020",
+      "source_url": "https://sctce.ac.in/uploads/naac-5/Proof-Placement%202020-21.pdf",
+      "source_title": "Recruitment offer letter",
+      "source_authority": "College-hosted placement record",
+      "message_date": "2020-12-01",
+      "publication_date": "2020-12-01",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "01-December2020\n\nPRELIMINARY OFFER LETTER\n\nDear [NAME REDACTED], CONGRATULATIONS!!\n\nln furtherance to your remarkable performance during our interview process on 27-November 2020, we are pleased to offer you an employment with ENVESTNET Asset Management lndia Pvt Ltd.\nThe salient points of the offer are given below:\n1. You will be designated as Engineer - Product Development.\n2. You will be entitled to receive a CTC of INR 5,80,000/-per annum.\n3. Your work location will be at ENVESTNET, Trivandrum office.\n4. The acceptance of this offer can be communicated to us within seven days of the receipt of this offer by signing and sending us the soft copy of this letter.\n5. Upon your acceptance of the preliminary offer letter, we will be issuing a detailed offer letter stating the terms and conditions of employment and date of joining.\n6. The validity of this offer of Employment is subject to your successful completion of all curricular requirements as laid down by the university/ institution for the award of degree.\n\nWe look fonryard for a long standing relationship For Envestnet Asset Management lndia Pvt. Ltd.,\n\n[NAME REDACTED] Vice President - Human Resources\n\nRegistered Office: [ADDRESS REDACTED]",
+      "reviews": []
+    },
+    {
+      "case_id": "RW-P-0029",
+      "is_synthetic": false,
+      "campaign_id": "camp-ibm-software-developer-offer-2022",
+      "source_url": "https://chitturcollege.ac.in/wp-content/uploads/2024/06/Placement-19-20_signed.pdf",
+      "source_title": "Recruitment offer letter",
+      "source_authority": "College-hosted placement record",
+      "message_date": "2022-06-08",
+      "publication_date": "2022-06-08",
+      "retrieved_date": "2026-12-30",
+      "proposed_split": "unassigned",
+      "pii_removed": true,
+      "redacted_text": "June 8, 2022\n\nIBM India Private Limited [ADDRESS REDACTED] Tel: [PHONE REDACTED] [LINK REDACTED]\n\nDear [NAME REDACTED]\n\nAt IBM you can innovate breakthroughs and help make life changing impact. We are experts in nearly every technical, scientific and business field. As IBMers, we are proud to apply our expertise in countries we are citizens of; all united by a single purpose: to be essential.\n\nWe invite you to join us as a Software Developer, in band 06G and experience an inclusive, collaborative and learning culture with the support of technical & business experts, mentors, leaders and colleagues worldwide. You will thrive in an environment that cultivates creativity and individuality; and; be part of projects that help make the world work better.\n\nYour letter of employment is attached, for your review and acceptance. Please do not hesitate to reach out to us in case of queries or concerns. We look forward to hearing from you soon and welcome you to be a part of our team.\n\nDear [NAME REDACTED]\n\nWe are pleased to offer you the position of Software Developer, in band 06G at IBM India Pvt Ltd (IBM or Company). The terms and conditions of your employment contract at IBM are detailed below. Please read these important details carefully, including your compensation and benefits.\n\nInitially, you will have to undergo an IBM trainee program specially designed for all college campus hires. This training is to enable you to acclimatize to the industry and post qualifying, accelerate your transition to a live project.\n\nYour appointment will be effective on your joining date i.e., July 11, 2022. Please contact us immediately if you require an alternative joining date. If you do not confirm your acceptance or we are unable to set an alternative date, this offer will be withdrawn. You must complete your formal course of education, including final semester examinations to establish your qualifications, before joining. Further, this offer is contingent upon your obtaining the degree, consistent academic performance, minimum aggregate or equivalent of 70%, failing which IBM may, at its sole discretion, withdraw this offer of employment.",
+      "reviews": []
+    }
+  ]
+}

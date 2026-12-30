@@ -20,7 +20,8 @@ async function loadInbox() {
   byId("signed-in").textContent = data.signed_in_as
     ? `Signed in as ${data.signed_in_as}. Other reviewer labels stay hidden.`
     : "Sign in before recording a label.";
-  byId("status").textContent = `${status.collected_count || 0} collected cases. ${status.pending_review_count || 0} still need two independent labels. ${status.awaiting_adjudication_count || 0} await adjudication. Real-world performance has not been measured.`;
+  const pendingBatch = status.pending_batch_count || 0;
+  byId("status").textContent = `${status.collected_count || 0} scored-queue cases. ${pendingBatch} new collected cases still need two independent labels. ${status.awaiting_adjudication_count || 0} await adjudication. Hirjo output stays hidden.`;
   const root = byId("cases");
   root.replaceChildren();
   for (const item of data.cases || []) {

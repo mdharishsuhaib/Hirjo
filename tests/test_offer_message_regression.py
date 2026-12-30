@@ -219,6 +219,8 @@ class OfferMessageRegressionTests(unittest.TestCase):
         report = self._live(TEST_1)
         self.assertEqual(report["risk"], "High Risk")
         self.assertEqual(report["status_label"], "Warning sign found")
+        self.assertEqual(report["user_outcome"], "High Risk")
+        self.assertIn("Stop.", report["recommended_action"])
         self.assertIn("fee_request", {item["code"] for item in report["evidence"]})
         self.assertIn("JF-01", _category_ids(report))
         fee_category = next(item for item in report["investigation"]["categories"] if item["id"] == "JF-01")
@@ -230,6 +232,7 @@ class OfferMessageRegressionTests(unittest.TestCase):
         report = self._live(TEST_2)
         self.assertEqual(report["risk"], "Insufficient Evidence")
         self.assertEqual(report["status_label"], "Elevated review signals")
+        self.assertEqual(report["user_outcome"], "Verification Needed")
         self.assertIn("credential_list_request", _codes(report))
         self.assertIn("JF-02", _category_ids(report))
         self.assertEqual(
@@ -251,6 +254,7 @@ class OfferMessageRegressionTests(unittest.TestCase):
         report = self._live(TEST_4)
         self.assertEqual(report["risk"], "Insufficient Evidence")
         self.assertEqual(report["status_label"], "Cannot confirm this offer")
+        self.assertEqual(report["user_outcome"], "Unable to Verify")
         self.assertNotIn("credential_list_request", _codes(report))
         self.assertNotIn("JF-02", _category_ids(report))
         self.assertEqual(report["evidence"], [])
@@ -294,6 +298,8 @@ class OfferMessageRegressionTests(unittest.TestCase):
         report = self._live(TEST_8)
         self.assertEqual(report["risk"], "Insufficient Evidence")
         self.assertEqual(report["status_label"], "Cannot confirm this offer")
+        self.assertEqual(report["user_outcome"], "Unable to Verify")
+        self.assertIn("official company channels", report["recommended_action"])
         self.assertEqual(report["evidence"], [])
         self.assertEqual(_category_ids(report), [])
 

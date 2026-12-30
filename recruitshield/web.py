@@ -19,7 +19,9 @@ from .detector_v2 import attach_investigation_signals
 from .source_verification import apply_source_verification
 from .evidence_collection import (
     inbox_status,
+    load_batch2,
     load_inbox,
+    review_queue_cases,
     public_case,
     record_adjudication,
     record_review,
@@ -272,10 +274,14 @@ def evidence_logout():
 def evidence_inbox():
     reviewer_id = session.get("reviewer_id")
     inbox = load_inbox()
+    batch = inbox_status(load_batch2())
+    status = inbox_status(inbox)
+    status["pending_batch_count"] = batch["collected_count"]
+    status["pending_batch_review_count"] = batch["pending_review_count"]
     return jsonify({
-        "status": inbox_status(inbox),
+        "status": status,
         "signed_in_as": reviewer_id,
-        "cases": [public_case(case, reviewer_id) for case in inbox.get("cases") or []],
+        "cases": [public_case(case, reviewer_id) for case in review_queue_cases()],
     })
 
 

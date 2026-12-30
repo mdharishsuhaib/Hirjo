@@ -7,11 +7,13 @@ import json
 
 from .evidence_collection import (
     inbox_status,
+    load_batch2,
     load_inbox,
     promote_reviewed_cases,
     public_case,
     record_adjudication,
     record_review,
+    review_queue_cases,
 )
 
 
@@ -29,9 +31,13 @@ def main() -> None:
 
     if args.list:
         inbox = load_inbox()
+        batch = inbox_status(load_batch2())
+        status = inbox_status(inbox)
+        status["pending_batch_count"] = batch["collected_count"]
+        status["pending_batch_review_count"] = batch["pending_review_count"]
         payload = {
-            "status": inbox_status(inbox),
-            "cases": [public_case(case, args.reviewer) for case in inbox.get("cases") or []],
+            "status": status,
+            "cases": [public_case(case, args.reviewer) for case in review_queue_cases()],
         }
         print(json.dumps(payload, indent=2))
         return

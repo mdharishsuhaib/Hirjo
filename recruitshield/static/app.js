@@ -97,16 +97,24 @@ function verificationRows(report) {
 }
 
 function showResult(report) {
+  const outcome = report.user_outcome
+    || (report.risk === "High Risk"
+      ? "High Risk"
+      : report.status_label === "Elevated review signals"
+        ? "Verification Needed"
+        : "Unable to Verify");
+  const action = report.recommended_action
+    || (outcome === "High Risk"
+      ? "Stop. Do not pay, share credentials or follow the requested harmful instruction."
+      : outcome === "Verification Needed"
+        ? "Independently verify the employer, recruiter and vacancy before proceeding."
+        : "Obtain additional information and verify the offer through official company channels.");
   const risk = byId("risk");
-  risk.textContent = report.risk;
-  risk.classList.toggle("high", report.risk === "High Risk");
-  risk.classList.toggle("unknown", report.risk !== "High Risk");
-  const statusCopy = {
-    "Elevated review signals": "Needs closer review",
-    "Warning sign found": "Warning sign found",
-    "Cannot confirm this offer": "Cannot confirm this offer",
-  };
-  byId("status-label").textContent = statusCopy[report.status_label] || report.status_label || "Cannot confirm this offer";
+  risk.textContent = outcome;
+  risk.classList.toggle("high", outcome === "High Risk");
+  risk.classList.toggle("review", outcome === "Verification Needed");
+  risk.classList.toggle("unknown", outcome === "Unable to Verify");
+  byId("status-label").textContent = action;
   const investigation = report.investigation || {};
   const unverified = [
     investigation.employer_verified ? "" : "employer",
@@ -116,9 +124,11 @@ function showResult(report) {
   const unverifiedText = unverified.length
     ? ` Unconfirmed checks: ${unverified.join(", ")}.`
     : "";
-  byId("signal").textContent = report.risk === "High Risk"
+  byId("signal").textContent = outcome === "High Risk"
     ? `A harmful demand was found in the submitted communication.${unverifiedText}`
-    : `No explicit harmful demand was established in the submitted communication.${unverifiedText}`;
+    : outcome === "Verification Needed"
+      ? `Suspicious recruitment signals were found, but High Risk was not established.${unverifiedText}`
+      : `There is not enough information to assess this offer reliably.${unverifiedText}`;
   const findings = report.evidence.map(item => `Line ${item.line}: ${item.reason}`);
   if (!findings.length) {
     findings.push("No explicit harmful demand was established.");
