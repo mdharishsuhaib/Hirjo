@@ -28,7 +28,7 @@ Hirjo is a public job offer checker at [https://mdharis.pythonanywhere.com](http
 
 It redacts personal identifiers, applies frozen Detector V1 rules, ranks the text with a saved TF-IDF model, maps extracted signals onto a signal-typology-advisory graph, and retrieves cited advisories. It never declares an offer safe, never opens links in submitted text, and does not store offer text. Pasted text is sent to the hosted checker for that request only.
 
-Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 classification is non-live. The public site uses both priorities together. Every submitted offer or message gets the Priority 1 investigation report: `High Risk` or `Insufficient Evidence`, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 review signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. A preliminary reviewer-referenced real-world holdout measurement is available. It is not a general fraud-detection accuracy claim.
+Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, and V2 classification is non-live. The public site uses both priorities together. Every submitted offer or message gets the Priority 1 investigation report: `High Risk` or `Insufficient Evidence`, independent employer, recruiter and vacancy checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 review signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. The report names each concern in plain language, such as Recruitment Payment Fraud, and explains what was found and how it was found. Employer authenticity, recruiter authority and vacancy authenticity are checked independently against public sources. Each check is `Verified` or `Unverified`. A verified employer does not verify the recruiter or the vacancy. If public details are missing or conflicting, the check stays `Unverified`. A preliminary reviewer-referenced real-world holdout measurement is available. It is not a general fraud-detection accuracy claim.
 
 ---
 
@@ -67,7 +67,7 @@ Hirjo is **not complete**. Detector rules are frozen, V1 is the live detector, a
 5. **Rank:** the saved TF-IDF bigram model scores the redacted text. The score is an uncalibrated review signal, not a fraud probability.
 6. **Graph:** extracted signals are mapped onto a local signal-typology-advisory graph. Shared phone numbers, emails or UPI IDs are clues, not proof of identity or affiliation.
 7. **Retrieve:** hybrid TF-IDF + FAISS retrieval returns cited local advisories. The live path is extractive. Generative answering is a separate research path.
-8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, shows employer, recruiter and vacancy as unverified, keeps harmful-demand findings separate from investigation signals, adds Priority 2 review signals and matching next steps for the submitted message, and can export a redacted dossier as TXT, Markdown, JSON or PDF. Review signals can set the status to `Elevated review signals` without changing the V1 risk.
+8. **Report:** Hirjo returns `High Risk` or `Insufficient Evidence`, names each concern in plain language, explains what was found and how it was found, checks employer authenticity, recruiter authority and vacancy authenticity independently, keeps harmful-demand findings separate from investigation signals, adds Priority 2 review signals and matching next steps for the submitted message, and can export a redacted dossier as TXT, Markdown, JSON or PDF. Review signals can set the status to `Elevated review signals` without changing the V1 risk.
 
 A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a valid result. Hirjo never files a complaint for you.
 
@@ -79,11 +79,30 @@ A `SUSPICIOUS` investigation signal is unconfirmed. `Insufficient Evidence` is a
 - **Two outcomes, never mixed up** — harmful demands can produce `High Risk`. Everything else stays `Insufficient Evidence`.
 - **Never declares an offer safe** — a clean-looking process is not treated as proof that the employer, recruiter or vacancy is genuine.
 - **Privacy first** — raw identifiers are redacted before the API response, RAG query, graph nodes or exported dossier.
-- **Frozen live detector** — Detector V1 is the live checker. The public site uses both priorities on every submitted offer or message. The Priority 1 investigation report shows High Risk or Insufficient Evidence, three unverified checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 investigation signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. Detector V2 classification remains non-live and preserves V1 decisions.
+- **Frozen live detector** — Detector V1 is the live checker. The public site uses both priorities on every submitted offer or message. The Priority 1 investigation report shows High Risk or Insufficient Evidence, independent employer, recruiter and vacancy checks, findings kept separate from investigation signals, and matching next steps. The same report also shows Priority 2 investigation signals for task scams, unofficial interviews, remote-access requests and document harvesting. Those signals can raise `Elevated review signals`. They do not by themselves become `High Risk`. Detector V2 classification remains non-live and preserves V1 decisions.
+- **Plain-language concern names** — the report shows names such as Recruitment Payment Fraud. Each card explains what the concern covers and how it was found. These names describe the type of concern. They do not change the main result.
+
+The live report can name these concerns:
+
+| Concern name | What it covers |
+|---|---|
+| Recruitment Payment Fraud | Registration, interview, training, deposit, and job-security payments |
+| Credential and Account Theft | OTP, UPI PIN, password, banking credentials, account access |
+| Task and Commission Scams | Rating, liking, reviewing, task unlocking, wallet recharge, pay-to-withdraw |
+| Identity and Document Harvesting | Aadhaar, PAN, passport, selfie, salary slip, KYC pack |
+| Employer Impersonation | Copied company identity, lookalike domain, unauthorised brand use |
+| Recruiter Impersonation | Fake HR, unauthorised recruiter, unverifiable sender |
+| Fake Vacancy and Offer | Non-existent vacancy, fabricated offer, false selection |
+| Remote Access and Software Abuse | AnyDesk, TeamViewer, screen sharing, suspicious interview software |
+| Malicious Links and Attachments | Fake portals, credential links, suspicious downloads |
+| Deceptive Recruitment Practices | Unrealistic pay, guaranteed selection, urgency, unusual process |
+
+Investigation signals can also catch a secret listed after a share instruction, a deposit to unlock task work, fee wording, and remote-access software such as AnyDesk. Those signals stay review-only unless frozen Detector V1 already found a harmful demand. Telegram or WhatsApp alone no longer maps to a task-job scam on the live graph.
+- **Independent public-source checks** — claimed employer, recruiter and vacancy details are checked separately against public search results. Each check is `Verified` or `Unverified`. Links in the submitted message are never opened.
 - **Saved model ranking** — the live ranker is the TF-IDF bigram model, selected by validation average precision. BERT remains an experimental ranker.
-- **Cited local advisories** — hybrid retrieval over 14 official advisories, with citation checks. Links in the pasted message are never opened.
+- **Cited local advisories** — hybrid retrieval over 14 official advisories, with citation checks. Links in the pasted message are never opened. Public search is used only for claimed employer, recruiter and vacancy details.
 - **Knowledge graph, not an identity graph** — the graph links signals, typologies and advisories. It does not create `SAME_AS`, `AFFILIATED_WITH` or `SAME_ENTITY` edges.
-- **Redacted dossier export** — TXT, Markdown, JSON and PDF reports include India reporting channels.
+- **Redacted dossier export** — TXT, Markdown, JSON and PDF reports include the plain-language concern names, the three independent checks, and India reporting channels. The checker offers TXT, Markdown and PDF download buttons.
 - **Independent evidence review** — collected public cases receive two reviewer labels. Reviewers do not see Hirjo output. Labels are never manufactured.
 - **Research kept off the live checker** — neural retrieval, campaign-separated GraphRAG v2 scoring and generative RAG are evaluated separately and are not promoted into Detector V1.
 
@@ -107,6 +126,8 @@ flowchart TD
         Privacy["privacy.py<br/>PII redaction"]
         Rules["detector_v1.py<br/>frozen rules"]
         Signals["detector_v2.py<br/>investigation signals"]
+        Categories["investigation_categories.py<br/>plain-language concern names"]
+        Verify["source_verification.py<br/>independent public-source checks"]
         Rank["bigram ranker<br/>artifacts/bigram"]
         Graph["graph.py<br/>signal-typology-advisory graph"]
         RAG["rag.py<br/>hybrid TF-IDF + FAISS"]
@@ -125,7 +146,9 @@ flowchart TD
     Graph --> RAG
     Privacy --> RAG
     Rules --> Signals
-    Signals --> UI
+    Signals --> Categories
+    Categories --> Verify
+    Verify --> UI
     Evidence --> Store
     Inspect -- "redacted report" --> UI
 ```
@@ -137,7 +160,7 @@ flowchart TD
 
 ### Project Pipeline
 
-Every live check runs Detector V1 first, then attaches investigation signals without changing the V1 risk.
+Every live check runs Detector V1 first, then attaches investigation signals and independent public-source checks without changing the V1 risk.
 
 ```mermaid
 flowchart LR
@@ -148,7 +171,8 @@ flowchart LR
     D --> E
     E --> F["6. Cited advisories"]
     F --> G["7. Investigation signals"]
-    G --> H["8. Result and export"]
+    G --> H["8. Public-source checks"]
+    H --> I["9. Result and export"]
 ```
 
 | # | Step | What happens | Engine | Output |
@@ -158,14 +182,16 @@ flowchart LR
 | 3 | Rank | Scores the redacted description with the saved bigram model | `artifacts/bigram/` | Uncalibrated review score, or a skip reason |
 | 4 | Graph | Extracts signals and retrieves typology and advisory paths | NetworkX graph | Active signals, matched typologies, subgraph |
 | 5 | Retrieve | Hybrid TF-IDF + FAISS retrieval with graph boosts | `rag.py`, mode `hybrid_graph` | Cited advisory guidance |
-| 6 | Investigate | Adds Priority 2 review signals and matching next steps | `detector_v2.py` | Investigation signals that do not change V1 risk |
-| 7 | Report | Separates findings from investigation signals and never verifies the employer | `web.py` / `report.py` | Investigation report and optional dossier |
+| 6 | Investigate | Adds Priority 2 review signals, plain-language concern names, and matching next steps | `detector_v2.py`, `investigation_categories.py` | Investigation signals and named concerns that do not change V1 risk |
+| 7 | Verify | Checks claimed employer, recruiter and vacancy details independently against public sources | `source_verification.py` | `Verified` or `Unverified` for each check |
+| 8 | Report | Separates findings from investigation signals and shows what was found and how it was found | `web.py` / `report.py` | Investigation report and optional dossier |
 
 **When something is skipped or limited:**
 
 - If the saved ranker is missing, the web checker falls back to rules-only mode and says so.
 - If the text has too little Latin-script prose, ranking is skipped.
 - If no harmful demand is found, the result stays `Insufficient Evidence` even when review signals are present.
+- If public details for the employer, recruiter or vacancy are missing, conflicting, or not found, that check stays `Unverified`.
 - Research modes such as neural retrieval and generative answering are not part of this live path.
 
 ---
@@ -179,6 +205,7 @@ Hirjo/
 ├── Dockerfile
 ├── wsgi.py
 ├── pythonanywhere_setup.sh
+├── .env.example
 ├── .gitignore
 ├── artifacts/
 │   ├── bigram/                  # Live TF-IDF ranker
@@ -190,6 +217,8 @@ Hirjo/
 │   ├── detector_v1.py           # Live frozen detector
 │   ├── detector_v2.py           # Investigation signals; V2 classification stays non-live
 │   ├── detector.py              # Detector selector
+│   ├── investigation_categories.py  # Plain-language concern names for the report
+│   ├── source_verification.py   # Independent employer, recruiter and vacancy checks
 │   ├── privacy.py               # Identifier redaction
 │   ├── threats.py               # Threat catalogue matching
 │   ├── graph.py                 # Live knowledge graph
@@ -209,7 +238,7 @@ Hirjo/
 └── tests/                       # Automated tests
 ```
 
-`data/`, `backups/`, `data/hirjo.db` and `data/session.key` stay off GitHub. They are runtime or downloadable inputs, not public source files. On the live site they are created on the PythonAnywhere account.
+`data/`, `backups/`, `data/hirjo.db`, `data/session.key` and `.env` stay off GitHub. They are runtime, secret or downloadable inputs, not public source files. On the live site they are created on the PythonAnywhere account. `.env.example` shows the optional `TAVILY_API_KEY` name with an empty value.
 
 ---
 
@@ -222,7 +251,7 @@ To run or develop the project from source:
 - **64-bit Python 3.13**. This project was tested on Python 3.13.5, Windows, CPU.
 - About 8 GB RAM is enough for the live checker. BERT training and generative research use more memory.
 - The live checker uses the saved files in `artifacts/`. Retraining needs the downloadable EMSCAD CSV and the pinned BERT checkpoint.
-- No API keys are required. Hirjo does not call a paid model or search API.
+- The live checker can search Wikipedia, Wikidata, DuckDuckGo and Bing without an API key. An optional `TAVILY_API_KEY` in the environment or a gitignored `.env` file adds Tavily Search as an extra public-search source. Hirjo does not call a paid generation model.
 
 ---
 
@@ -250,13 +279,15 @@ python -m recruitshield.web
 
 Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
 
+To add Tavily as an extra public-search source, copy `.env.example` to `.env` and set `TAVILY_API_KEY`. Keep `.env` private. The checker still works without that key.
+
 ### Terminal check
 
 ```powershell
 'Pay INR 2500 as a refundable onboarding fee to confirm your position.' | python -m recruitshield --rules-only
 ```
 
-That fee-request text should return `High Risk`. Hirjo still does not verify the employer.
+That fee-request text should return `High Risk`. The command-line rules check does not run the public-source verification used by the web checker.
 
 ### Download training inputs
 
@@ -266,7 +297,7 @@ The live checker does not need this step. Retraining or neural research retrieva
 python -m recruitshield.fetch all
 ```
 
-Only `recruitshield.fetch` accesses the network, and only to download the public EMSCAD CSV and the pinned `google/bert_uncased_L-2_H-128_A-2` checkpoint into `data/`.
+`recruitshield.fetch` downloads the public EMSCAD CSV and the pinned `google/bert_uncased_L-2_H-128_A-2` checkpoint into `data/`. The web checker also uses the network for independent public-source checks. It never opens links from the submitted message.
 
 ---
 
@@ -306,6 +337,8 @@ No separate frontend install is required. Flask serves `recruitshield/static/`.
 | Evidence review | [https://mdharis.pythonanywhere.com/evidence-review](https://mdharis.pythonanywhere.com/evidence-review) | Two-person labelling of collected public cases |
 | Status | [https://mdharis.pythonanywhere.com/status](https://mdharis.pythonanywhere.com/status) | Validation counts, live detector V1, non-live V2 classification, Priority 1 investigation report, and Priority 2 investigation signals. Does not claim completion |
 
+The checker report shows **What was found**, plain-language concern names, **Harmful demands found**, **Other warning signs**, and the three independent checks. `Elevated review signals` is shown as **Needs closer review**.
+
 The checker keeps the pasted text in the browser until you start a new case. It does not keep an offer-history database.
 
 ---
@@ -336,7 +369,7 @@ Request counts for the running checker. Offer text is not stored.
 
 The response includes `risk`, `status_label`, `evidence`, `review_signals`, `investigation`, redacted text, ranking, graph context, cited RAG guidance, a checklist, actions and India reporting channels.
 
-`risk` is `High Risk` or `Insufficient Evidence`. The response always states that no employer, vacancy or sender was verified. Employer authenticity, recruiter authority and vacancy authenticity stay unverified. `investigation.v2_review_signals` holds Priority 2 review signals for the submitted text. Those signals can update the investigation status, outcome and next steps, including `Elevated review signals`. They do not change the V1 risk.
+`risk` is `High Risk` or `Insufficient Evidence`. `investigation.categories` holds the plain-language concern names found in the submitted text, with what each name covers and how it was found. `investigation.three_questions` holds the independent employer, recruiter and vacancy checks. Each check is `Verified` or `Unverified`. Verifying one check does not verify the other two. `investigation.v2_review_signals` holds Priority 2 review signals for the submitted text. Those signals can update the investigation status, outcome and next steps, including `Elevated review signals`. They do not change the V1 risk.
 
 ### `POST /api/report/export`
 
@@ -344,7 +377,7 @@ The response includes `risk`, `status_label`, `evidence`, `review_signals`, `inv
 { "report": { "...": "inspect result" }, "format": "pdf" }
 ```
 
-`format` may be `txt`, `md`, `json` or `pdf`. TXT, Markdown and PDF exports keep findings separate from investigation signals and include the three unverified checks.
+`format` may be `txt`, `md`, `json` or `pdf`. TXT, Markdown and PDF exports keep findings separate from investigation signals, show the plain-language concern names, and include the three independent checks.
 
 ### Evidence review
 
@@ -397,7 +430,7 @@ Hirjo has a small SQLite database for reviewer workflow only. Submitted offer te
 
 - **Host allow-list.** The public site accepts `*.pythonanywhere.com`. A source run also accepts `127.0.0.1` and `localhost`.
 - **Offer text is not stored.** The checker receives the pasted message for that request, processes it in memory, and does not keep an offer history.
-- **No link fetching.** URLs in a submitted message are counted or classified by hostname and never requested.
+- **Message links are never opened.** URLs in a submitted message are counted or classified by hostname and never requested. Independent checks search public sources for claimed employer, recruiter and vacancy details. Page fetches are limited to public global addresses.
 - **Redaction before reuse.** Identifiers are masked before API display, retrieval, graph use or export.
 - **Security headers.** Responses set a strict Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and `Cache-Control: no-store`.
 - **Origin checks and rate limits.** Inspect is limited to 30 requests per minute. Reviewer login is limited to 10 requests per minute.
@@ -419,6 +452,8 @@ Hirjo has a small SQLite database for reviewer workflow only. Submitted offer te
 | Reviewer identifier | 3 to 60 characters | `recruitshield/store.py` |
 | Reviewer passphrase | At least 8 characters | `recruitshield/store.py` |
 | Live detector | V1 | `recruitshield/detector_v1.py` |
+| Public-source checks | Independent employer, recruiter and vacancy searches | `recruitshield/source_verification.py` |
+| Optional search key | `TAVILY_API_KEY` | Environment or gitignored `.env` |
 | Live ranker | TF-IDF bigram | `artifacts/bigram/` |
 | Live retrieval | Hybrid TF-IDF + FAISS, extractive | `recruitshield/rag.py` |
 | Advisory corpus | 14 local advisories | `recruitshield/knowledge/advisories.json` |
@@ -451,6 +486,8 @@ These figures are the current saved measurements. They are not real-world Hirjo 
 | Live detector | V1 |
 | Priority 1 investigation report | Live on the public site for every submitted offer or message |
 | Priority 2 investigation signals | Live on the same public investigation report |
+| Plain-language concern names | Live on the investigation report and exports |
+| Independent public-source checks | Live. Each check is Verified or Unverified |
 | Detector V2 | Non-live classification. V1 decisions stay unchanged |
 
 The 200-case holdout uses unseen wording from related templates, not independent fraud campaigns.
@@ -576,7 +613,7 @@ The free web app expires after one month unless you log in and renew it. One wor
 
 Pasted offer text is sent to the checker for that request and is not stored. Remove personal details before checking. Hirjo still does not claim real-world fraud-detection accuracy.
 
-The public site at [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) uses both priorities. Every submitted offer or message gets the Priority 1 investigation report and Priority 2 investigation signals, including the matching next steps for those signals. Detector V1 remains the live classifier, `v2_promoted` stays false, and Hirjo still never declares an offer safe. Do not upload `data/`, `backups/`, `data/hirjo.db` or `data/session.key`.
+The public site at [https://mdharis.pythonanywhere.com](https://mdharis.pythonanywhere.com) uses both priorities. Every submitted offer or message gets the Priority 1 investigation report, Priority 2 investigation signals, plain-language concern names, and independent employer, recruiter and vacancy checks. Detector V1 remains the live classifier, `v2_promoted` stays false, and Hirjo still never declares an offer safe. An optional Tavily key can live in `/home/mdharis/Hirjo/.env` on the PythonAnywhere account. Do not upload `data/`, `backups/`, `data/hirjo.db`, `data/session.key` or `.env`.
 
 `Dockerfile` remains in the repository for a container host. The current public site runs on PythonAnywhere. A Cloudflare deploy uses `wrangler.jsonc` and `npx wrangler deploy`.
 
@@ -596,7 +633,7 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The development server bi
 python -m unittest discover -s tests -v
 ```
 
-The current suite is 75 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
+The current suite is 95 tests. One artifact-reproduction test is skipped unless `CHECK_MODELS=1` is set.
 
 Reproduce the saved evaluations with:
 
@@ -616,7 +653,7 @@ python -m recruitshield.rag_cost
 
 | Command | Covers | Needs downloaded inputs |
 |---|---|---|
-| `python -m unittest discover -s tests -v` | Privacy, rules, web API, evidence workflow, RAG, graph and research checks | No, if saved artifacts are present |
+| `python -m unittest discover -s tests -v` | Privacy, rules, web API, investigation report, public-source checks, evidence workflow, RAG, graph and research checks | No, if saved artifacts are present |
 | `python -m recruitshield.threat_eval` | Synthetic 1,000-case detector evaluation | No |
 | `python -m recruitshield.rag_eval` | 50-question retrieval benchmark | Neural modes need `data/bert-small/` |
 | `python -m recruitshield.graph_eval_v2` | Campaign-separated GraphRAG v2 edge and retrieval scoring | No |
@@ -664,6 +701,10 @@ Inspect is limited to 30 requests per minute and reviewer login to 10 requests p
 
 Reviewer accounts live in `data/hirjo.db` on the machine or PythonAnywhere account that is running Hirjo. That folder is git-ignored. Restore from a private backup if you have one. Do not publish the database or `data/session.key`.
 
+### A public-source check stays Unverified
+
+That is expected when the message does not name a checkable employer, recruiter contact or vacancy, when public search finds no matching official source, or when more than one possible official website is found. A verified employer does not verify the recruiter or the vacancy. Confirm the company yourself before you reply or pay.
+
 ### `/status` still says Hirjo is not complete
 
 That is expected. Hirjo remains incomplete even after the preliminary real-world holdout measurement and the campaign-separated GraphRAG research holdout. Independent human grading of generated RAG answers and a larger campaign-separated real-world sample are still open.
@@ -677,14 +718,16 @@ Suggested reading order:
 1. `recruitshield/privacy.py` — identifier redaction and privacy-safe investigation features.
 2. `recruitshield/detector_v1.py` — frozen live classification and the never-safe outcome.
 3. `recruitshield/detector_v2.py` — Priority 1 investigation-report fields and Priority 2 investigation signals attached after V1, without promoting V2 classification.
-4. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
-5. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues.
-6. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
-7. `recruitshield/web.py`, `recruitshield/report.py`, `wsgi.py` and `recruitshield/static/` — checker API, investigation report, exports, PythonAnywhere entry and UI.
-8. `results/` — saved synthetic, retrieval, campaign-separated GraphRAG, generative and real-world measurements.
-9. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
+4. `recruitshield/investigation_categories.py` — plain-language concern names such as Recruitment Payment Fraud. These names do not change the main result.
+5. `recruitshield/source_verification.py` — independent employer, recruiter and vacancy checks against public sources. Missing details stay Unverified.
+6. `recruitshield/threats.py` and `recruitshield/knowledge/threat_catalogue.json` — scenarios, review signals and investigation unknowns.
+7. `recruitshield/graph.py` — signal, typology and advisory graph. Shared identifiers stay clues. Telegram or WhatsApp alone does not map to a task-job scam.
+8. `recruitshield/rag.py` — live hybrid retrieval and citation checks.
+9. `recruitshield/web.py`, `recruitshield/report.py`, `wsgi.py` and `recruitshield/static/` — checker API, investigation report, exports, PythonAnywhere entry and UI.
+10. `results/` — saved synthetic, retrieval, campaign-separated GraphRAG, generative and real-world measurements.
+11. `research/rag_generation/human_review_sheet.json` — pending independent grading of generated answers.
 
-**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **Elevated review signals** — review-only signals were found and the V1 risk stayed Insufficient Evidence. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, three unverified checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
+**Glossary:** **High Risk** — a harmful demand was found in the message. **Insufficient Evidence** — Hirjo cannot confirm the offer and does not call it safe. **Elevated review signals** — review-only signals were found and the V1 risk stayed Insufficient Evidence. The checker shows this status as Needs closer review. **SUSPICIOUS** — an unconfirmed investigation signal. **Detector V1** — the live frozen checker. **Detector V2** — a non-live classification path that preserves V1 decisions. **Priority 1 investigation report** — the live result layout: two outcomes, independent employer, recruiter and vacancy checks, and findings kept separate from investigation signals. **Priority 2 investigation signals** — live review-only signals for task scams, fake interviews, remote-access requests and document harvesting. **Plain-language concern name** — a report label such as Recruitment Payment Fraud that describes the type of concern found. **Verified** — a public official source independently confirmed that claimed employer, recruiter or vacancy detail. **Unverified** — public details were missing, conflicting, or not found. **Average precision** — the validation metric used to choose the live ranker. **GraphRAG** — retrieval over a local signal-typology-advisory graph, not an employer-identity graph. **Extractive RAG** — guidance taken from retrieved advisories. **Generative RAG** — a research path that drafts an answer with FLAN-T5-small and then completes it from retrieved evidence.
 
 ---
 

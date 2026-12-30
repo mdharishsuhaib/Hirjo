@@ -14,7 +14,7 @@ SIGNAL_PATTERNS = {
         re.IGNORECASE,
     ),
     "task_scam_signal": re.compile(
-        r"\b(?:part[- ]time|daily\s+(?:payout|income|earning)|like\s+videos|rate\s+(?:hotels|apps)|prepaid\s+task|recharge|telegram|whatsapp)\b",
+        r"\b(?:part[- ]time|daily\s+(?:payout|income|earning)|like\s+videos|liking\s+\w+\s+videos|rate\s+(?:hotels|apps|products)|rating\s+(?:hotels|apps|products)|prepaid\s+task|recharge)\b",
         re.IGNORECASE,
     ),
     "overseas_offer": re.compile(
@@ -116,7 +116,6 @@ EDGES = [
     ("sig:secret_request", "typ:credential_harvesting", "INDICATES"),
     ("sig:government_id_request", "typ:credential_harvesting", "EXPLOITS"),
     ("sig:upi_handle_present", "typ:credential_harvesting", "COERCED_WITH"),
-    ("sig:off_platform_messaging_link", "typ:task_job_scam", "CHANNELS"),
     ("sig:task_scam_signal", "typ:task_job_scam", "INDICATES"),
     ("sig:unrealistic_pay", "typ:task_job_scam", "LURES_WITH"),
     ("sig:urgency_pressure", "typ:task_job_scam", "PRESSURE_TACTIC"),

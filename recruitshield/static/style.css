@@ -128,6 +128,8 @@ h1 {
 label { font-size: 18px; letter-spacing: -.5px; color: #CBD3CF; }
 label svg { color: var(--accent); }
 summary, #result button:not(.primary), dialog button:not(.close) { font-size: 14px; color: #AEB9B5; }
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-actions button { border: 1px solid #303A3D; border-radius: 9px; padding: 6px 11px; background: #20292C; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary:hover, #result button:not(.primary):hover, .privacy:hover { text-decoration: underline; }
@@ -220,10 +222,11 @@ li::marker { color: #AEB9B5; font-weight: 700; }
 #result h2 { font-size: 18px; margin: 24px 0 10px; letter-spacing: 0; text-transform: none; }
 #result .high { color: var(--suspicious); }
 #result .unknown { color: var(--unknown); }
-.verification { display: grid; gap: 10px; margin: 18px 0 8px; }
-.verification article { padding: 12px 14px; border-radius: 12px; background: #303A3D; }
-.verification h3 { margin: 0 0 4px; font-size: 15px; }
-.verification p { margin: 0; color: #CBD3CF; }
+.verification, #categories { display: grid; gap: 10px; margin: 18px 0 8px; }
+.verification article, #categories article { padding: 12px 14px; border-radius: 12px; background: #303A3D; }
+.verification h3, #categories h3 { margin: 0 0 4px; font-size: 15px; }
+.verification p, #categories p { margin: 0; color: #CBD3CF; }
+#categories > p { padding: 14px 18px; border-radius: 12px; background: #303A3D; color: #CBD3CF; }
 .independence-note { margin: 4px 0 0; color: #AEB9B5; font-size: 14px; }
 #evidence, #signals { padding: 14px 18px; border-radius: 12px; background: #303A3D; color: #CBD3CF; }
 #evidence p, #signals p { margin: 0; }

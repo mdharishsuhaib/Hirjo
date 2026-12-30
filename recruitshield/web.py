@@ -16,6 +16,7 @@ from .campaign_check import campaign_overlap_report
 from .dataset import RESULTS
 from .detector import MAX_CHARS, inspect
 from .detector_v2 import attach_investigation_signals
+from .source_verification import apply_source_verification
 from .evidence_collection import (
     inbox_status,
     load_inbox,
@@ -122,7 +123,15 @@ def _run_inspection(text: str) -> dict:
     except FileNotFoundError:
         report = inspect(text, rules_only=True)
         report["ranking_skipped"] = "Local model unavailable. Only message rules were checked."
-    return attach_investigation_signals(text, report)
+    attached = attach_investigation_signals(text, report)
+    if app.testing:
+        return apply_source_verification(
+            text,
+            attached,
+            search=lambda _query: [],
+            fetch=lambda _url: "",
+        )
+    return apply_source_verification(text, attached)
 
 
 def _validation_status() -> dict:

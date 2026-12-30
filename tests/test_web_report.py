@@ -77,9 +77,9 @@ class WebWorkbenchTests(unittest.TestCase):
 
         exported = self.client.post("/api/report/export", json={"report": report, "format": "txt"})
         self.assertEqual(exported.status_code, 200)
-        self.assertIn(b"Investigation signals", exported.data)
+        self.assertIn(b"Other warning signs", exported.data)
         self.assertIn(b"rating, liking or task work", exported.data)
-        findings_block = exported.data.split(b"Investigation signals")[0]
+        findings_block = exported.data.split(b"Other warning signs")[0]
         self.assertNotIn(b"task_earnings", findings_block)
 
     @patch("recruitshield.detector.score", return_value={"model": "bigram", "uncalibrated_score": 0.22, "review_threshold": 0.48, "flagged_for_review": False})
@@ -134,8 +134,13 @@ class WebWorkbenchTests(unittest.TestCase):
                 self.assertIn(b"Employer authenticity: Unverified", exported.data)
                 self.assertIn(b"Recruiter authority: Unverified", exported.data)
                 self.assertIn(b"Vacancy authenticity: Unverified", exported.data)
-                self.assertIn(b"## Investigation signals", exported.data)
+                self.assertIn(b"## What was found", exported.data)
+                self.assertIn(b"## Other warning signs", exported.data)
+                self.assertNotIn(b"JF-0", exported.data)
                 self.assertIn(b"No direct harmful recruitment demand matched", exported.data)
+                self.assertTrue(investigation.get("categories"))
+                self.assertTrue(all(item.get("label_only") for item in investigation["categories"]))
+                self.assertFalse(any(item.get("changes_risk") for item in investigation["categories"]))
 
     def test_origin_enforcement_and_pilot_feedback_validation(self):
         bad_origin = self.client.post(

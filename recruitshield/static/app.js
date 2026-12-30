@@ -5,6 +5,7 @@ const offer = byId("offer");
 const check = byId("analysis");
 const submit = byId("submit");
 const menu = byId("nav-toggle");
+let currentReport = null;
 
 function toggleMenu(open) {
   byId("links").classList.toggle("open", open);
@@ -81,10 +82,17 @@ function modelExplanation(report) {
 
 function verificationRows(report) {
   const investigation = report.investigation || {};
+  const questions = investigation.three_questions || [];
+  const questionsById = Object.fromEntries(questions.map(item => [item.id, item]));
+  const statusFor = (id, verified) => {
+    const item = questionsById[id] || {};
+    const status = item.status || (verified ? "Verified" : "Unverified");
+    return item.detail ? `${status}. ${item.detail}` : status;
+  };
   return [
-    ["Employer authenticity", investigation.employer_verified ? "Verified" : "Unverified"],
-    ["Recruiter authority", investigation.recruiter_verified ? "Verified" : "Unverified"],
-    ["Vacancy authenticity", investigation.opportunity_verified ? "Verified" : "Unverified"],
+    ["Employer authenticity", statusFor("employer", investigation.employer_verified)],
+    ["Recruiter authority", statusFor("recruiter", investigation.recruiter_verified)],
+    ["Vacancy authenticity", statusFor("opportunity", investigation.opportunity_verified)],
   ];
 }
 
@@ -93,17 +101,32 @@ function showResult(report) {
   risk.textContent = report.risk;
   risk.classList.toggle("high", report.risk === "High Risk");
   risk.classList.toggle("unknown", report.risk !== "High Risk");
-  byId("status-label").textContent = report.status_label || "Cannot confirm this offer";
+  const statusCopy = {
+    "Elevated review signals": "Needs closer review",
+    "Warning sign found": "Warning sign found",
+    "Cannot confirm this offer": "Cannot confirm this offer",
+  };
+  byId("status-label").textContent = statusCopy[report.status_label] || report.status_label || "Cannot confirm this offer";
+  const investigation = report.investigation || {};
+  const unverified = [
+    investigation.employer_verified ? "" : "employer",
+    investigation.recruiter_verified ? "" : "recruiter",
+    investigation.opportunity_verified ? "" : "vacancy",
+  ].filter(Boolean);
+  const unverifiedText = unverified.length
+    ? ` Unconfirmed checks: ${unverified.join(", ")}.`
+    : "";
   byId("signal").textContent = report.risk === "High Risk"
-    ? "A harmful demand was found in the submitted communication. The employer, recruiter and vacancy are still unverified."
-    : "No explicit harmful demand was established in the submitted communication.";
+    ? `A harmful demand was found in the submitted communication.${unverifiedText}`
+    : `No explicit harmful demand was established in the submitted communication.${unverifiedText}`;
   const findings = report.evidence.map(item => `Line ${item.line}: ${item.reason}`);
   if (!findings.length) {
     findings.push("No explicit harmful demand was established.");
   }
   const signals = (report.review_signals || []).map(item => `Line ${item.line}: ${item.reason}`);
   for (const item of report.investigation?.v2_review_signals || []) {
-    if (item.reason && !signals.includes(item.reason)) signals.push(item.reason);
+    const label = item.excerpt ? `${item.reason} Evidence: ${item.excerpt}` : item.reason;
+    if (label && !signals.includes(label)) signals.push(label);
   }
   if (report.investigation && report.investigation.unknowns) {
     signals.push(...report.investigation.unknowns);
@@ -114,16 +137,45 @@ function showResult(report) {
   if (!signals.length) {
     signals.push("Employer identity is not independently established. Additional vacancy verification is recommended.");
   }
+  byId("categories").replaceChildren();
   byId("verification").replaceChildren();
   byId("evidence").replaceChildren();
   byId("signals").replaceChildren();
   byId("advice").replaceChildren();
+  const categories = report.investigation?.categories || [];
+  byId("category-note").textContent = report.investigation?.category_note
+    || "Each name describes the type of concern found in the message. These names do not change the main result.";
+  if (!categories.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No named concern was identified from the submitted communication.";
+    byId("categories").append(empty);
+  }
+  for (const item of categories) {
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+    heading.textContent = item.name;
+    const found = document.createElement("p");
+    found.textContent = `What this covers: ${item.found || item.recognises || item.name}.`;
+    const how = document.createElement("p");
+    const howText = (item.how || []).join(" ");
+    how.textContent = howText
+      ? `How it was found: ${howText}`
+      : (item.note || "");
+    const meaning = document.createElement("p");
+    meaning.textContent = item.treatment === "finding"
+      ? "A harmful demand was found."
+      : "This needs review. It does not by itself change the main result.";
+    article.append(heading, found, how, meaning);
+    byId("categories").append(article);
+  }
   for (const [label, status] of verificationRows(report)) {
     const article = document.createElement("article");
     const heading = document.createElement("h3");
     heading.textContent = label;
     const value = document.createElement("p");
-    value.textContent = `Verification: ${status}`;
+    value.textContent = status.startsWith("Verified") || status.startsWith("Unverified")
+      ? status
+      : `Verification: ${status}`;
     article.append(heading, value);
     byId("verification").append(article);
   }
@@ -153,37 +205,7 @@ function showResult(report) {
   byId("contacts").textContent = `Estimated contacts: ${counts.email} email addresses, ${counts.url} links, ${counts.phone_like} phone numbers.`;
   byId("limitation").textContent = report.limitation;
   byId("breakdown").open = false;
-  byId("save").onclick = () => {
-    const lines = [
-      "Hirjo investigation report",
-      report.status_label || "",
-      report.risk,
-      byId("signal").textContent,
-      "",
-      "Verification",
-      ...verificationRows(report).map(([label, status]) => `${label}: ${status}`),
-      "",
-      "Findings",
-      ...findings,
-      "",
-      "Investigation signals",
-      ...signals,
-      "",
-      modelExplanation(report),
-      report.limitation,
-      "",
-      "Next steps",
-      ...report.actions,
-      "",
-      report.india_guidance,
-    ];
-    const file = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(file);
-    link.download = "hirjo-report.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  };
+  currentReport = report;
   byId("checker").hidden = true;
   byId("result").hidden = false;
   risk.focus({ preventScroll: true });
@@ -221,9 +243,31 @@ byId("edit").onclick = () => {
   offer.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 };
+async function downloadExport(format) {
+  if (!currentReport) return;
+  const response = await fetch("/api/report/export", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ report: currentReport, format })
+  });
+  if (!response.ok) {
+    byId("error").textContent = "Couldn’t export the report. Try again in a moment.";
+    return;
+  }
+  const blob = await response.blob();
+  const link = document.createElement("a");
+  const names = { txt: "hirjo-report.txt", md: "hirjo-report.md", pdf: "hirjo-report.pdf" };
+  link.href = URL.createObjectURL(blob);
+  link.download = names[format] || "hirjo-report.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+byId("save").onclick = () => downloadExport("txt");
+byId("save-md").onclick = () => downloadExport("md");
+byId("save-pdf").onclick = () => downloadExport("pdf");
 byId("restart").onclick = () => {
   byId("edit").click();
   setText("");
-  byId("save").onclick = null;
+  currentReport = null;
 };
 refresh();

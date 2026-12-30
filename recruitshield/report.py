@@ -86,6 +86,35 @@ def _safe_checklist(checklist: list[dict] | None) -> list[dict]:
     return cleaned
 
 
+def _category_heading(item: dict) -> str:
+    return item.get("name") or "Concern found"
+
+
+def _category_detail(item: dict) -> str:
+    treatment = (
+        "A harmful demand was found."
+        if item.get("treatment") == "finding"
+        else "This needs review."
+    )
+    how = "; ".join(item.get("how") or [])
+    found = item.get("found") or item.get("recognises") or ""
+    parts = [treatment]
+    if found:
+        parts.append(f"What this covers: {found}.")
+    if how:
+        parts.append(f"How it was found: {how}")
+    elif item.get("note"):
+        parts.append(item["note"])
+    return " ".join(parts)
+
+
+def _verification_line(investigation: dict, key: str, verified_key: str, label: str) -> str:
+    checks = (investigation.get("source_verification") or {}).get(key) or {}
+    status = checks.get("status") or ("Verified" if investigation.get(verified_key) else "Unverified")
+    detail = checks.get("detail") or ""
+    return f"{label}: {status}" + (f" — {detail}" if detail else "")
+
+
 def build_dossier_payload(report: dict, checklist: list[dict] | None = None) -> dict:
     """Create a redaction-safe structured investigation dossier from an inspection report."""
     redacted_offer = redact_text(str(report.get("redacted_text", ""))).redacted_text
@@ -129,26 +158,39 @@ def render_text_dossier(dossier: dict) -> str:
         f"Generated: {dossier['generated_at_utc']}",
         f"Verdict: {dossier['verdict']} ({dossier['status_label']})",
         "",
+        "What was found",
+    ]
+    investigation = dossier.get("investigation") or {}
+    categories = investigation.get("categories") or []
+    if categories:
+        for item in categories:
+            lines.append(f"  - {_category_heading(item)}: {_category_detail(item)}")
+        lines.append("  - These names describe the type of concern. They do not change the main result.")
+    else:
+        lines.append("  - No named concern was identified from the submitted communication.")
+    lines.extend([
+        "",
         "Verification",
-        "  - Employer authenticity: Unverified",
-        "  - Recruiter authority: Unverified",
-        "  - Vacancy authenticity: Unverified",
+        "  - " + _verification_line(investigation, "employer", "employer_verified", "Employer authenticity"),
+        "  - " + _verification_line(investigation, "recruiter", "recruiter_verified", "Recruiter authority"),
+        "  - " + _verification_line(investigation, "opportunity", "opportunity_verified", "Vacancy authenticity"),
         "",
         "1. Findings & Evidence",
-    ]
+    ])
     if dossier["evidence"]:
         for item in dossier["evidence"]:
-            lines.append(f"  - Line {item['line']} [{item['code']}]: {item['reason']}")
+            lines.append(f"  - Line {item['line']}: {item['reason']}")
     else:
         lines.append("  - No direct harmful demand matched by deterministic rules.")
-    investigation = dossier.get("investigation") or {}
     v2_signals = investigation.get("v2_review_signals") or []
     if dossier.get("review_signals") or v2_signals:
-        lines.extend(["", "Investigation signals"])
+        lines.extend(["", "Other warning signs"])
         for item in dossier.get("review_signals") or []:
-            lines.append(f"  - Review line {item['line']} [{item['code']}]: {item['reason']}")
+            lines.append(f"  - Line {item['line']}: {item['reason']}")
         for item in v2_signals:
-            lines.append(f"  - {item.get('reason', item.get('code', 'Investigation signal'))}")
+            reason = item.get("reason", item.get("code", "Investigation signal"))
+            excerpt = item.get("excerpt")
+            lines.append(f"  - {reason}" + (f" Evidence: {excerpt}" if excerpt else ""))
     if investigation.get("unknowns"):
         lines.extend(["", "What remains unknown"])
         for unknown in investigation["unknowns"]:
@@ -203,27 +245,40 @@ def render_markdown_dossier(dossier: dict) -> str:
         "",
         f"> **Disclaimer:** {dossier['limitation']}",
         "",
+        "## What was found",
+    ]
+    investigation = dossier.get("investigation") or {}
+    categories = investigation.get("categories") or []
+    if categories:
+        for item in categories:
+            lines.append(f"- **{_category_heading(item)}**: {_category_detail(item)}")
+        lines.append("- These names describe the type of concern. They do not change the main result.")
+    else:
+        lines.append("- No named concern was identified from the submitted communication.")
+    lines.extend([
+        "",
         "## Verification",
-        "- Employer authenticity: Unverified",
-        "- Recruiter authority: Unverified",
-        "- Vacancy authenticity: Unverified",
+        "- " + _verification_line(investigation, "employer", "employer_verified", "Employer authenticity"),
+        "- " + _verification_line(investigation, "recruiter", "recruiter_verified", "Recruiter authority"),
+        "- " + _verification_line(investigation, "opportunity", "opportunity_verified", "Vacancy authenticity"),
         "",
         "## 1. Evidence & Rule Findings",
-    ]
+    ])
     if dossier["evidence"]:
         for item in dossier["evidence"]:
-            lines.append(f"- **Line {item['line']}** (`{item['code']}`): {item['reason']}")
+            lines.append(f"- **Line {item['line']}**: {item['reason']}")
     else:
         lines.append("- No direct harmful recruitment demand matched by deterministic rules.")
 
-    investigation = dossier.get("investigation") or {}
     v2_signals = investigation.get("v2_review_signals") or []
     if dossier.get("review_signals") or v2_signals:
-        lines.extend(["", "## Investigation signals"])
+        lines.extend(["", "## Other warning signs"])
         for item in dossier.get("review_signals") or []:
-            lines.append(f"- **Line {item['line']}** (`{item['code']}`): {item['reason']}")
+            lines.append(f"- **Line {item['line']}**: {item['reason']}")
         for item in v2_signals:
-            lines.append(f"- {item.get('reason', item.get('code', 'Investigation signal'))}")
+            reason = item.get("reason", item.get("code", "Investigation signal"))
+            excerpt = item.get("excerpt")
+            lines.append(f"- {reason}" + (f" Evidence: {excerpt}" if excerpt else ""))
 
     lines.extend(["", "## 2. Classifier & Privacy Safeguards"])
     if dossier["ranking"]:
@@ -306,37 +361,59 @@ def render_pdf_dossier(dossier: dict) -> bytes:
         ),
         Spacer(1, 4),
         Paragraph(f"<i>{esc(dossier['limitation'])}</i>", muted_style),
-        Paragraph("Verification", h2_style),
-        Paragraph("&bull; Employer authenticity: Unverified", body_style),
-        Paragraph("&bull; Recruiter authority: Unverified", body_style),
-        Paragraph("&bull; Vacancy authenticity: Unverified", body_style),
-        Paragraph("1. Evidence &amp; Privacy Summary", h2_style),
+        Paragraph("What was found", h2_style),
     ]
+    investigation = dossier.get("investigation") or {}
+    categories = investigation.get("categories") or []
+    if categories:
+        for item in categories:
+            story.append(Paragraph(
+                f"&bull; <b>{esc(_category_heading(item))}</b>: {esc(_category_detail(item))}",
+                body_style,
+            ))
+        story.append(Paragraph(
+            "&bull; These names describe the type of concern. They do not change the main result.",
+            body_style,
+        ))
+    else:
+        story.append(Paragraph(
+            "&bull; No named concern was identified from the submitted communication.",
+            body_style,
+        ))
+    story.extend([
+        Paragraph("Verification", h2_style),
+        Paragraph("&bull; " + esc(_verification_line(investigation, "employer", "employer_verified", "Employer authenticity")), body_style),
+        Paragraph("&bull; " + esc(_verification_line(investigation, "recruiter", "recruiter_verified", "Recruiter authority")), body_style),
+        Paragraph("&bull; " + esc(_verification_line(investigation, "opportunity", "opportunity_verified", "Vacancy authenticity")), body_style),
+        Paragraph("1. Evidence &amp; Privacy Summary", h2_style),
+    ])
 
     if dossier["evidence"]:
         for item in dossier["evidence"]:
             story.append(
                 Paragraph(
-                    f"&bull; <b>Line {item['line']} ({esc(item['code'])})</b>: {esc(item['reason'])}",
+                    f"&bull; <b>Line {item['line']}</b>: {esc(item['reason'])}",
                     body_style,
                 )
             )
     else:
         story.append(Paragraph("&bull; No direct harmful recruitment demand matched by deterministic rules.", body_style))
 
-    investigation = dossier.get("investigation") or {}
     v2_signals = investigation.get("v2_review_signals") or []
     if dossier.get("review_signals") or v2_signals:
-        story.append(Paragraph("Investigation signals", h2_style))
+        story.append(Paragraph("Other warning signs", h2_style))
         for item in dossier.get("review_signals") or []:
             story.append(
                 Paragraph(
-                    f"&bull; <b>Line {item['line']} ({esc(item['code'])})</b>: {esc(item['reason'])}",
+                    f"&bull; <b>Line {item['line']}</b>: {esc(item['reason'])}",
                     body_style,
                 )
             )
         for item in v2_signals:
-            story.append(Paragraph(f"&bull; {esc(item.get('reason', item.get('code', 'Investigation signal')))}", body_style))
+            reason = item.get("reason", item.get("code", "Investigation signal"))
+            excerpt = item.get("excerpt")
+            text = f"&bull; {esc(reason)}" + (f" Evidence: {esc(excerpt)}" if excerpt else "")
+            story.append(Paragraph(text, body_style))
 
     priv = dossier.get("privacy_summary", {})
     story.append(

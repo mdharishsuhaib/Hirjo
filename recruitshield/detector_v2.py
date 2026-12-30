@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from .detector_v1 import inspect as inspect_v1
+from .investigation_categories import identify_categories
 from .privacy import extract_safe_features, redact_text
 
 WARNING_RE = re.compile(
@@ -37,7 +38,8 @@ REVIEW_PATTERNS = (
     (
         "selected_without_process",
         re.compile(
-            r"\b(?:selected|shortlisted|hired)\b.{0,40}\bwithout\b.{0,20}\b(?:interview|application|assessment)\b"
+            r"\b(?:selected|shortlisted|hired|approved)\b.{0,120}\bwithout\b.{0,30}\b(?:interview|application|assessment)\b"
+            r"|\bwithout (?:an |a )?(?:interview|application|assessment)\b"
             r"|\bno interview\b",
             re.IGNORECASE,
         ),
@@ -77,6 +79,8 @@ REVIEW_PATTERNS = (
         "unrealistic_compensation",
         re.compile(
             r"\b(?:earn|salary|income)\b.{0,40}\b(?:per day|daily|a day)\b.{0,20}\b(?:rs\.?|inr|₹)?\s*[0-9,]{4,}"
+            r"|\bdaily earnings\b.{0,30}\b(?:rs\.?|inr|₹)?\s*[0-9,]{4,}"
+            r"|\b(?:rs\.?|inr|₹)\s*[0-9,]{4,}.{0,24}\b(?:per day|daily|a day)\b"
             r"|\bwork from home\b.{0,40}\b(?:rs\.?|inr|₹)\s*[0-9,]{4,}",
             re.IGNORECASE,
         ),
@@ -85,7 +89,9 @@ REVIEW_PATTERNS = (
     (
         "unverified_document_channel",
         re.compile(
-            r"\b(?:send|share|submit|upload|provide|whatsapp)\b.{0,50}\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|marksheet|mark sheet|bank statements?|salary slips?|id proof|identity documents?|identification documents?)\b",
+            r"\b(?:send|share|submit|upload|provide|whatsapp)\b.{0,80}\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|marksheet|mark sheet|bank statements?|salary slips?|passbook|id proof|identity documents?|identification documents?)\b"
+            r"|\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|salary slips?|passbook)\b.{0,80}\b(?:whatsapp|telegram)\b"
+            r"|\b(?:whatsapp|telegram)\b.{0,80}\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|salary slips?|passbook|documents?)\b",
             re.IGNORECASE,
         ),
         "The message asks for identity or financial documents through the current channel.",
@@ -93,9 +99,9 @@ REVIEW_PATTERNS = (
     (
         "document_harvesting",
         re.compile(
-            r"\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|id proof)\b.{0,40}\b(?:selfie|photo|scan|copy|front and back)\b"
-            r"|\b(?:selfie|photo)\b.{0,30}\b(?:with )?(?:aadhaar|aadhar|pan|passport|id)\b"
-            r"|\b(?:submit|send|share|upload)\b.{0,40}\b(?:kyc|identity pack|full kyc)\b",
+            r"\b(?:aadhaar|aadhar|pan(?:\s+card)?|passport|id proof)\b.{0,80}\b(?:selfie|photo|photograph|scan|copy|front and back)\b"
+            r"|\b(?:selfie|photo|photograph)\b.{0,40}\b(?:with )?(?:aadhaar|aadhar|pan|passport|id)\b"
+            r"|\b(?:submit|send|share|upload)\b.{0,80}\b(?:kyc|identity pack|full kyc|following documents)\b",
             re.IGNORECASE,
         ),
         "The message asks for identity documents, selfies or a KYC pack before the employer is verified.",
@@ -134,6 +140,32 @@ REVIEW_PATTERNS = (
 )
 
 
+INSTRUCTION_RE = re.compile(
+    r"\b(?:share|provide|send|submit|forward|disclose)\b.{0,48}\b(?:following|these|below|information|details)\b"
+    r"|\bplease share\b",
+    re.IGNORECASE,
+)
+CREDENTIAL_ITEM_RE = re.compile(
+    r"\b(?:otp|one[- ]time (?:password|code)|upi pin|password|passcode|cvv)\b",
+    re.IGNORECASE,
+)
+TASK_PAYMENT_RE = re.compile(
+    r"\b(?:deposit|pay|recharge|payment)\b.{0,80}\b(?:access|activate|unlock|start|withdraw)\b.{0,40}\b(?:tasks?|work|wallet|earnings)\b"
+    r"|\b(?:access|activate|unlock|start)\b.{0,40}\b(?:premium |company )?tasks?\b.{0,80}\b(?:deposit|pay|recharge|payment)\b"
+    r"|\b(?:deposit|pay|recharge)\b.{0,40}\b(?:wallet|activation fee)\b",
+    re.IGNORECASE,
+)
+FEE_WORDING_RE = re.compile(
+    r"\b(?:software activation|technical assessment|assessment|activation|interview|registration|onboarding)\s+fee\b"
+    r"|\bpay\b.{0,40}\b(?:assessment|activation|software)\b.{0,24}\bfee\b",
+    re.IGNORECASE,
+)
+PORTAL_RE = re.compile(
+    r"\b(?:portal|upload|candidate verification form|secure portal)\b",
+    re.IGNORECASE,
+)
+
+
 def _clauses(text: str) -> list[str]:
     clauses = []
     for line in text.splitlines() or [text]:
@@ -141,15 +173,82 @@ def _clauses(text: str) -> list[str]:
     return clauses
 
 
+def _windows(text: str) -> list[str]:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    windows = []
+    for index in range(len(lines)):
+        chunk = []
+        for line in lines[index:index + 10]:
+            if WARNING_RE.search(line):
+                break
+            chunk.append(line)
+        if chunk:
+            windows.append(" ".join(chunk))
+    return windows
+
+
+def _signal(code: str, reason: str, excerpt: str = "") -> dict:
+    item = {"code": code, "reason": reason, "layer": "recruitment_risk_investigation"}
+    if excerpt:
+        item["excerpt"] = excerpt[:240]
+    return item
+
+
+def _credential_list_signal(text: str) -> dict | None:
+    lines = text.splitlines() or [text]
+    for index, line in enumerate(lines):
+        if WARNING_RE.search(line) or not INSTRUCTION_RE.search(line):
+            continue
+        excerpts = []
+        for follow in lines[index:index + 12]:
+            if WARNING_RE.search(follow):
+                continue
+            if CREDENTIAL_ITEM_RE.search(follow):
+                excerpts.append(follow.strip())
+        if excerpts:
+            return _signal(
+                "credential_list_request",
+                "The message asks the candidate to share an OTP, UPI PIN or other secret listed after the instruction.",
+                "; ".join(excerpts),
+            )
+    return None
+
+
 def investigate_review_signals(text: str, safe_features: dict) -> list[dict]:
     found = {}
     redacted = redact_text(text).redacted_text
-    for clause in _clauses(redacted):
+    search_spans = _clauses(redacted) + _windows(redacted)
+    for clause in search_spans:
         if WARNING_RE.search(clause):
             continue
         for code, pattern, reason in REVIEW_PATTERNS:
             if pattern.search(clause):
-                found.setdefault(code, {"code": code, "reason": reason, "layer": "recruitment_risk_investigation"})
+                found.setdefault(code, _signal(code, reason, clause))
+    credential_list = _credential_list_signal(redacted)
+    if credential_list:
+        found.setdefault(credential_list["code"], credential_list)
+    collapsed = re.sub(r"\s+", " ", redacted)
+    if not WARNING_RE.search(collapsed) or TASK_PAYMENT_RE.search(collapsed):
+        task_payment = TASK_PAYMENT_RE.search(collapsed)
+        if task_payment and not WARNING_RE.search(task_payment.group(0)):
+            found.setdefault("task_payment_to_access", _signal(
+                "task_payment_to_access",
+                "The message requires a deposit or payment to access, activate or start task work.",
+                task_payment.group(0),
+            ))
+    fee_wording = None
+    for clause in search_spans:
+        if WARNING_RE.search(clause):
+            continue
+        fee_wording = FEE_WORDING_RE.search(clause)
+        if fee_wording:
+            break
+    if fee_wording:
+        found.setdefault("fee_wording_present", _signal(
+            "fee_wording_present",
+            "The message names a recruitment, assessment or software-activation fee.",
+            fee_wording.group(0),
+        ))
     tags = set(safe_features.get("forensic_tags") or [])
     if "lookalike_recruitment_domain" in tags:
         found.setdefault("lookalike_domain", {
@@ -166,7 +265,7 @@ def investigate_review_signals(text: str, safe_features: dict) -> list[dict]:
     if safe_features.get("payment_request_present") and not safe_features.get("credential_request_present"):
         found.setdefault("payment_request_present", {
             "code": "payment_request_present",
-            "reason": "A payment action is present. This is an investigation signal unless a harmful demand is established.",
+            "reason": "The message asks for a payment. This needs review unless a harmful payment demand is already established.",
             "layer": "recruitment_risk_investigation",
         })
     return list(found.values())
@@ -185,6 +284,9 @@ SIGNAL_ACTIONS = {
     "unverified_document_channel": "Do not send identity or financial documents through this unverified channel.",
     "off_platform_joining": "Confirm the recruiter through contact details published by the employer, not only through Telegram or WhatsApp.",
     "selected_without_process": "Confirm the vacancy independently. Selection without an application or interview still needs employer confirmation.",
+    "credential_list_request": "Do not share an OTP, UPI PIN, password or other secret with this recruiter.",
+    "task_payment_to_access": "Do not deposit money or recharge a wallet to access, activate or start task work.",
+    "fee_wording_present": "Do not pay a recruitment, assessment or software-activation fee to continue.",
 }
 
 
@@ -235,6 +337,12 @@ def attach_investigation_signals(text: str, report: dict) -> dict:
     Detector V1 risk, evidence and classification stay unchanged.
     """
     attached = dict(report)
+    review_signals = []
+    for item in attached.get("review_signals") or []:
+        if item.get("code") == "background_portal" and not PORTAL_RE.search(text):
+            continue
+        review_signals.append(item)
+    attached["review_signals"] = review_signals
     safe_features = extract_safe_features(text)
     v2_signals = investigate_review_signals(text, safe_features)
     investigation = _complete_investigation_report(attached.get("investigation") or {})
@@ -247,12 +355,18 @@ def attach_investigation_signals(text: str, report: dict) -> dict:
     ):
         investigation["outcome"] = "SUSPICIOUS"
     attached["investigation"] = investigation
-    if (
-        v2_signals
-        and attached.get("risk") != "High Risk"
-        and attached.get("status_label") == "Cannot confirm this offer"
-    ):
-        attached["status_label"] = "Elevated review signals"
+    investigation["categories"] = identify_categories(attached)
+    investigation["category_note"] = (
+        "Each name describes the type of concern found in the message. "
+        "These names do not change the main result."
+    )
+    if attached.get("risk") != "High Risk":
+        ranking_flagged = bool((attached.get("ranking") or {}).get("flagged_for_review"))
+        graph_hit = bool((attached.get("graph") or {}).get("matched_typologies"))
+        if attached.get("review_signals") or v2_signals or ranking_flagged or graph_hit:
+            attached["status_label"] = "Elevated review signals"
+        else:
+            attached["status_label"] = "Cannot confirm this offer"
 
     actions = list(attached.get("actions") or [])
     codes = {item["code"] for item in v2_signals}
@@ -265,7 +379,7 @@ def attach_investigation_signals(text: str, report: dict) -> dict:
 
     checklist = [dict(item) for item in attached.get("checklist") or []]
     checklist_ids = {item.get("id") for item in checklist}
-    if codes & {"task_recruitment", "task_earnings_unlock"} and "preserve_evidence" not in checklist_ids:
+    if codes & {"task_recruitment", "task_earnings_unlock", "task_payment_to_access"} and "preserve_evidence" not in checklist_ids:
         checklist.append({
             "id": "preserve_evidence",
             "label": "Capture uncropped screenshots, sender handles, and UTR/receipts if money was sent.",
@@ -275,6 +389,12 @@ def attach_investigation_signals(text: str, report: dict) -> dict:
         checklist.append({
             "id": "refuse_documents",
             "label": "Confirm that no identity documents, selfies or facial recordings are sent through this channel.",
+            "done": False,
+        })
+    if "credential_list_request" in codes and "refuse_credentials" not in checklist_ids:
+        checklist.append({
+            "id": "refuse_credentials",
+            "label": "Confirm that no OTP, UPI PIN or password is shared through this channel.",
             "done": False,
         })
     if "remote_access_request" in codes and "refuse_remote_access" not in checklist_ids:
